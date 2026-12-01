@@ -1,6 +1,6 @@
 {
-  "generated_at": "Mon, 30 Nov 2026 03:05:22 +0000",
-  "generated_at_iso": "2026-11-30T03:05:22.866615+00:00",
+  "generated_at": "Tue, 01 Dec 2026 10:20:45 +0000",
+  "generated_at_iso": "2026-12-01T10:20:45.462829+00:00",
   "config_source": "file",
   "topics": [
     {
@@ -180,6 +180,86 @@
       "retained_from_previous_run": true
     },
     {
+      "id": "2611.40970v1",
+      "source": "arXiv",
+      "title": "Towards True Multispectral Vision-Language Models for Earth Observation",
+      "authors": [
+        "Filip Wolf",
+        "Blaž Rolih",
+        "Luka Čehovin Zajc"
+      ],
+      "summary": "Vision-language models (VLMs) are highly attractive for Earth Observation (EO), where labeled data are scarce and tasks are diverse, as they allow downstream tasks to be specified in natural language. However, general-purpose VLMs such as dino.txt operate only on RGB inputs, ignoring the rich spectral information captured by EO sensors. Moreover, we show that existing multispectral (MS) EO VLMs perform no better with MS than with RGB inputs alone. To address this, we propose LEO, a multispectral EO VLM. We first train an MS visual backbone aligned with DINOv3 during pretraining, so that its MS features can be interpreted by the frozen dino.txt text encoder without any image-text alignment. We then adapt only the vision-side class projection heads on MS image-text pairs, improving zero-shot classification while preserving dense capabilities. Optionally, a patch loss derived from land-cover maps adds dense guidance, yielding LEO$_\\text{LC}$. On seven MS open-vocabulary semantic segmentation and zero-shot classification datasets, LEO outperforms the best competing method trained without auxiliary semantic guidance by 7.8 points and DOFA-CLIP, the best competing method trained with it, by 3.1 points, while gaining 5.2 points from MS over RGB inputs. LEO$_\\text{LC}$ further extends this lead. Code and models will be released upon acceptance.",
+      "published": "2026-11-30T11:50:08Z",
+      "updated": "2026-11-30T11:50:08Z",
+      "paper_url": "http://arxiv.org/abs/2611.40970v1",
+      "pdf_url": "https://arxiv.org/pdf/2611.40970v1",
+      "categories": [
+        "cs.CV"
+      ],
+      "seed_topic": "remote_sensing_land_use",
+      "matches": [
+        {
+          "topic_id": "remote_sensing_land_use",
+          "topic_name": "遥感土地利用分类",
+          "score": 0.663,
+          "level": "medium",
+          "reason": "关键词命中：semantic segmentation、earth observation；arXiv 分类重合：cs.CV",
+          "keyword_hits": [
+            "semantic segmentation",
+            "earth observation"
+          ],
+          "llm_reason": "论文直接面向遥感对地观测的多光谱影像，涉及开放词汇语义分割与零样本场景/土地利用分类，属于遥感土地覆盖分类与语义分割方向，并与深度学习及视觉语言模型方法相关。"
+        },
+        {
+          "topic_id": "glacier_segmentation",
+          "topic_name": "冰川分割与冰湖提取",
+          "score": 0.177,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.CV",
+          "keyword_hits": []
+        },
+        {
+          "topic_id": "foundation_models_remote_sensing",
+          "topic_name": "遥感基础模型",
+          "score": 0.177,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.CV",
+          "keyword_hits": []
+        },
+        {
+          "topic_id": "change_detection",
+          "topic_name": "遥感变化检测",
+          "score": 0.146,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.CV",
+          "keyword_hits": []
+        }
+      ],
+      "best_match": {
+        "topic_id": "remote_sensing_land_use",
+        "topic_name": "遥感土地利用分类",
+        "score": 0.663,
+        "level": "medium",
+        "reason": "关键词命中：semantic segmentation、earth observation；arXiv 分类重合：cs.CV",
+        "keyword_hits": [
+          "semantic segmentation",
+          "earth observation"
+        ],
+        "llm_reason": "论文直接面向遥感对地观测的多光谱影像，涉及开放词汇语义分割与零样本场景/土地利用分类，属于遥感土地覆盖分类与语义分割方向，并与深度学习及视觉语言模型方法相关。"
+      },
+      "chinese_summary": {
+        "problem": "通用视觉语言模型（如 dino.txt）仅处理 RGB 输入，忽略了遥感传感器捕获的丰富光谱信息；而现有多光谱遥感视觉语言模型使用多光谱输入时并不比仅用 RGB 输入表现更好。",
+        "method": "提出 LEO 多光谱遥感视觉语言模型：预训练阶段训练与 DINOv3 对齐的多光谱视觉骨干，使其多光谱特征可被冻结的 dino.txt 文本编码器解读，无需图文对齐；随后仅在多光谱图文对上适配视觉侧类别投影头以提升零样本分类并保留稠密能力；可选地加入由土地覆盖图导出的 patch 损失得到 LEO_LC。",
+        "innovation": "1) 通过将多光谱视觉骨干与 DINOv3 对齐，使冻结的文本编码器无需图文对齐即可解读多光谱特征；2) 仅适配视觉侧类别投影头，在提升零样本分类的同时保留稠密预测能力；3) 可选引入土地覆盖图导出的 patch 损失提供稠密监督（LEO_LC）。",
+        "evidence": "在七个多光谱开放词汇语义分割与零样本分类数据集上，LEO 比未使用辅助语义指导的最佳对比方法高 7.8 分，比使用该指导的最佳对比方法 DOFA-CLIP 高 3.1 分，且多光谱相对 RGB 输入带来 5.2 分提升；LEO_LC 进一步提升。摘要未给出具体数据集名称与逐数据集数值。",
+        "limitations": "摘要未说明具体数据集、骨干网络规模、训练数据来源与计算成本；未报告与 RGB 基线在分类与分割任务上的分项结果；patch 损失依赖土地覆盖图，其可得性与质量影响未知；代码与模型尚未发布，需阅读全文确认实验细节与泛化性。",
+        "why_relevant": "论文直接面向遥感对地观测的多光谱影像，涉及开放词汇语义分割与零样本场景/土地利用分类，属于遥感土地覆盖分类与语义分割方向，并与深度学习及视觉语言模型方法相关。"
+      },
+      "first_seen_at": "2026-12-01T10:20:45.462829+00:00",
+      "last_seen_at": "2026-12-01T10:20:45.462829+00:00",
+      "retained_from_previous_run": false
+    },
+    {
       "id": "2610.09317v1",
       "source": "arXiv",
       "title": "SAREO-FM: Decoupled Semantic Supervision for SAR-EO Foundation Models",
@@ -257,6 +337,95 @@
       "first_seen_at": "2026-10-08T01:31:40.206477+00:00",
       "last_seen_at": "2026-10-08T01:31:40.206477+00:00",
       "retained_from_previous_run": true
+    },
+    {
+      "id": "2611.40887v1",
+      "source": "arXiv",
+      "title": "TellusLoom: Weaving Knowledge into Synthetic Worlds for Dense Prediction in Remote Sensing",
+      "authors": [
+        "Jian Song",
+        "Hongruixuan Chen",
+        "Pengyu Dai",
+        "Yuzeng Chen",
+        "Yafei Ou",
+        "Weihao Xuan",
+        "Jiaqi Yang",
+        "Yiming Zhang",
+        "Junshi Xia",
+        "Naoto Yokoya"
+      ],
+      "summary": "Dense prediction in very-high-resolution (VHR) optical remote sensing requires costly manual annotations. Synthetic worlds provide scalable supervision, yet indiscriminate 3D asset and rendering complexity is costly and does not alone guarantee transfer to real imagery. We introduce TellusLoom, a knowledge-driven framework that encodes domain knowledge as executable world rules--priors, conditional dependencies, and constraints--across five coupled dimensions of world design. Two independent generators, the asset-rich TellusLoom-Detailed (TL-D) and the lightweight, CPU-only TellusLoom-Mini (TL-M), generate imagery with aligned labels for land-cover mapping, height estimation, building change detection, and building instance segmentation, at approximately 9.7x and 382x the generation throughput of SynRS3D, respectively. Their equal mixture (TL-Mix) improves synthetic-only transfer over SynRS3D by 9.15 mIoU in land-cover mapping, reduces height mean absolute error (MAE) by 1.252 m, improves building-change F1 by 10.99 points, and reaches 37.11 mask AP for building instances; it also improves downstream performance when real training labels are scarce. Beyond a fixed dataset, the throughput of TL-M turns procedural generation into an extensible and controllable platform. Extensibility: when new object categories are requested, lightweight category cards generate supervision on demand within hours, without manual 3D modeling or real labels; specialists for 15 such categories exceed the per-category best training-free open-vocabulary method by 13.0 mean IoU on iSAID. Controllability: rule ablations and targeted interventions show how executable rules, texture strength, scene-composition coverage, and observation geometry shape transfer. Together, these findings favor preserving task-relevant world structure over indiscriminately scaling asset complexity. Code and datasets will be released.",
+      "published": "2026-11-30T10:35:48Z",
+      "updated": "2026-11-30T10:35:48Z",
+      "paper_url": "http://arxiv.org/abs/2611.40887v1",
+      "pdf_url": "https://arxiv.org/pdf/2611.40887v1",
+      "categories": [
+        "cs.CV"
+      ],
+      "seed_topic": "remote_sensing_land_use",
+      "matches": [
+        {
+          "topic_id": "remote_sensing_land_use",
+          "topic_name": "遥感土地利用分类",
+          "score": 0.623,
+          "level": "medium",
+          "reason": "关键词命中：remote sensing；arXiv 分类重合：cs.CV",
+          "keyword_hits": [
+            "remote sensing"
+          ],
+          "llm_reason": "论文面向遥感影像的密集预测（土地覆盖制图、建筑变化检测与实例分割），属于土地利用/覆盖分类与语义分割范畴，且以合成数据缓解标注瓶颈，与我的遥感LULC、语义分割和深度学习方法方向直接相关；但摘要聚焦光学VHR，未涉及多光谱、高光谱或SAR。"
+        },
+        {
+          "topic_id": "glacier_segmentation",
+          "topic_name": "冰川分割与冰湖提取",
+          "score": 0.342,
+          "level": "low",
+          "reason": "关键词命中：change detection；arXiv 分类重合：cs.CV",
+          "keyword_hits": [
+            "change detection"
+          ]
+        },
+        {
+          "topic_id": "change_detection",
+          "topic_name": "遥感变化检测",
+          "score": 0.258,
+          "level": "low",
+          "reason": "关键词命中：change detection；arXiv 分类重合：cs.CV",
+          "keyword_hits": [
+            "change detection"
+          ]
+        },
+        {
+          "topic_id": "foundation_models_remote_sensing",
+          "topic_name": "遥感基础模型",
+          "score": 0.177,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.CV",
+          "keyword_hits": []
+        }
+      ],
+      "best_match": {
+        "topic_id": "remote_sensing_land_use",
+        "topic_name": "遥感土地利用分类",
+        "score": 0.623,
+        "level": "medium",
+        "reason": "关键词命中：remote sensing；arXiv 分类重合：cs.CV",
+        "keyword_hits": [
+          "remote sensing"
+        ],
+        "llm_reason": "论文面向遥感影像的密集预测（土地覆盖制图、建筑变化检测与实例分割），属于土地利用/覆盖分类与语义分割范畴，且以合成数据缓解标注瓶颈，与我的遥感LULC、语义分割和深度学习方法方向直接相关；但摘要聚焦光学VHR，未涉及多光谱、高光谱或SAR。"
+      },
+      "chinese_summary": {
+        "problem": "甚高分辨率光学遥感密集预测任务依赖昂贵的人工标注，而现有合成数据方法不加区分地增加3D资产与渲染复杂度，成本高且不能保证向真实影像迁移。",
+        "method": "提出知识驱动的合成世界框架TellusLoom，将领域知识编码为可执行的世界规则（先验、条件依赖、约束），覆盖五个耦合的世界设计维度；包含资产丰富的TL-D与仅用CPU的轻量TL-M两个独立生成器，生成带对齐标签的影像，并以其等比例混合TL-Mix用于训练。",
+        "innovation": "1）以可执行规则而非单纯堆叠资产复杂度来组织合成世界，强调保留任务相关的世界结构；2）提供TL-D与TL-M两种吞吐差异极大的生成器（约为SynRS3D的9.7倍与382倍），TL-M使程序化生成成为可扩展、可控的平台；3）支持按需扩展新类别（轻量类别卡片数小时内生成监督）并通过规则消融与定向干预分析纹理强度、场景组成覆盖、观测几何对迁移的影响。",
+        "evidence": "摘要给出可核验结果：TL-Mix相对SynRS3D在土地覆盖制图上提升9.15 mIoU，高度MAE降低1.252 m，建筑变化F1提升10.99点，建筑实例达37.11 mask AP；真实标签稀缺时也改善下游性能；15个新类别专家在iSAID上超过逐类别最佳免训练开放词汇方法13.0 mean IoU；吞吐为SynRS3D的约9.7倍和382倍。",
+        "limitations": "摘要未给出具体数据集规模、真实域测试协议、与全监督方法的对比细节及规则设计的人工成本；TL-D与TL-M的资产/规则差异对结果贡献需读全文确认；代码与数据集尚未发布，复现性待验证。",
+        "why_relevant": "论文面向遥感影像的密集预测（土地覆盖制图、建筑变化检测与实例分割），属于土地利用/覆盖分类与语义分割范畴，且以合成数据缓解标注瓶颈，与我的遥感LULC、语义分割和深度学习方法方向直接相关；但摘要聚焦光学VHR，未涉及多光谱、高光谱或SAR。"
+      },
+      "first_seen_at": "2026-12-01T10:20:45.462829+00:00",
+      "last_seen_at": "2026-12-01T10:20:45.462829+00:00",
+      "retained_from_previous_run": false
     },
     {
       "id": "2607.27969v1",
@@ -345,6 +514,91 @@
       "first_seen_at": "2026-08-12T00:45:57.921378+00:00",
       "last_seen_at": "2026-08-12T00:45:57.921378+00:00",
       "retained_from_previous_run": true
+    },
+    {
+      "id": "2611.41412v1",
+      "source": "arXiv",
+      "title": "Less Is More: Semantic Curation of Earth Observation Data for Self-Supervised Learning",
+      "authors": [
+        "Guillaume Astruc",
+        "Nicolas Gonthier",
+        "Clément Mallet",
+        "Loic Landrieu"
+      ],
+      "summary": "Earth-observation (EO) foundation models are pretrained on large satellite archives with substantial spatial redundancy. While these archives are often sampled using hand-designed geographic and metadata-based rules, they are rarely curated semantically, despite the success of this approach in computer vision. We investigate the impact of data curation on self-supervised EO pretraining and introduce GeoSelect, a simple, training-free semantic curation method tailored to EO. In a single pass over the features of a frozen EO foundation model, GeoSelect selects a fixed-size subset that promotes both global diversity, across observations, and local diversity, within each observation, measured from its patch features. To evaluate curation independently of the pretrained representation used for selection, we establish a common protocol in which a new model is pretrained from scratch on each selected subset and evaluated by linear probing across an array of classification and segmentation benchmarks. On the global Sentinel-2 Major-TOM archive, pretraining on only $1\\%$ of the data improves mean performance by $+2.4$ points in classification and $+2.2$ mIoU in segmentation, outperforming geographic, metadata-based, and standard semantic curation baselines. These gains persist across curation budgets and SSL objectives, and extend across sensing modalities. GeoSelect also generalizes to the multi-temporal archive S2-NAIP, where it also retains its performance with only $1\\%$ of the data. Our results show that semantic curation can improve EO representation quality while reducing the pretraining archive by two orders of magnitude. The curation pipeline and curated subsets are available at https://github.com/gastruc/GeoSelect.",
+      "published": "2026-11-30T15:33:55Z",
+      "updated": "2026-11-30T15:33:55Z",
+      "paper_url": "http://arxiv.org/abs/2611.41412v1",
+      "pdf_url": "https://arxiv.org/pdf/2611.41412v1",
+      "categories": [
+        "cs.CV"
+      ],
+      "seed_topic": "foundation_models_remote_sensing",
+      "matches": [
+        {
+          "topic_id": "foundation_models_remote_sensing",
+          "topic_name": "遥感基础模型",
+          "score": 0.598,
+          "level": "high",
+          "reason": "关键词命中：foundation model、SAM、self-supervised learning；arXiv 分类重合：cs.CV",
+          "keyword_hits": [
+            "foundation model",
+            "SAM",
+            "self-supervised learning"
+          ],
+          "llm_reason": "论文直接针对遥感基础模型的自监督预训练数据筛选问题，使用冻结EO基础模型特征进行语义筛选，涉及自监督学习、地球观测基础模型和遥感智能解译评估，与研究方向高度相关。"
+        },
+        {
+          "topic_id": "remote_sensing_land_use",
+          "topic_name": "遥感土地利用分类",
+          "score": 0.373,
+          "level": "low",
+          "reason": "关键词命中：earth observation；arXiv 分类重合：cs.CV",
+          "keyword_hits": [
+            "earth observation"
+          ]
+        },
+        {
+          "topic_id": "change_detection",
+          "topic_name": "遥感变化检测",
+          "score": 0.208,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.CV",
+          "keyword_hits": []
+        },
+        {
+          "topic_id": "glacier_segmentation",
+          "topic_name": "冰川分割与冰湖提取",
+          "score": 0.177,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.CV",
+          "keyword_hits": []
+        }
+      ],
+      "best_match": {
+        "topic_id": "foundation_models_remote_sensing",
+        "topic_name": "遥感基础模型",
+        "score": 0.598,
+        "level": "high",
+        "reason": "关键词命中：foundation model、SAM、self-supervised learning；arXiv 分类重合：cs.CV",
+        "keyword_hits": [
+          "foundation model",
+          "SAM",
+          "self-supervised learning"
+        ],
+        "llm_reason": "论文直接针对遥感基础模型的自监督预训练数据筛选问题，使用冻结EO基础模型特征进行语义筛选，涉及自监督学习、地球观测基础模型和遥感智能解译评估，与研究方向高度相关。"
+      },
+      "chinese_summary": {
+        "problem": "地球观测（EO）基础模型在预训练时使用的大型卫星档案存在大量空间冗余，现有采样多依赖人工设计的地理和元数据规则，很少进行语义层面的筛选，论文研究数据筛选对自监督EO预训练的影响。",
+        "method": "提出GeoSelect，一种无需训练、面向EO的语义筛选方法：在冻结的EO基础模型特征上单次遍历，基于patch特征同时促进观测间全局多样性和观测内局部多样性，选出固定大小的子集；随后在每个子集上从头预训练新模型，并通过线性探测在分类和分割基准上评估。",
+        "innovation": "1）提出无需训练、单次遍历的语义筛选方法GeoSelect，同时考虑全局与局部多样性；2）建立独立于筛选所用预训练表示的通用评估协议，在每个筛选子集上从头预训练并线性探测评估；3）在Sentinel-2 Major-TOM档案上仅用1%数据即提升分类平均性能+2.4点、分割+2.2 mIoU，优于地理、元数据和标准语义筛选基线，且收益跨筛选预算、SSL目标和传感模态保持，并在多时相S2-NAIP上以1%数据保持性能。",
+        "evidence": "摘要报告：在Sentinel-2 Major-TOM档案上，仅用1%数据预训练使分类平均性能提升+2.4点、分割mIoU提升+2.2，优于地理、元数据和标准语义筛选基线；收益在筛选预算和SSL目标变化下持续，并跨传感模态；在S2-NAIP多时相档案上仅用1%数据仍保持性能；预训练档案减少两个数量级。",
+        "limitations": "摘要未说明GeoSelect对冻结EO基础模型特征的依赖程度、不同基础模型选择对筛选效果的影响、计算开销细节，以及分类和分割基准的具体构成；需阅读全文确认方法在更多模态和任务上的泛化性及统计显著性。",
+        "why_relevant": "论文直接针对遥感基础模型的自监督预训练数据筛选问题，使用冻结EO基础模型特征进行语义筛选，涉及自监督学习、地球观测基础模型和遥感智能解译评估，与研究方向高度相关。"
+      },
+      "first_seen_at": "2026-12-01T10:20:45.462829+00:00",
+      "last_seen_at": "2026-12-01T10:20:45.462829+00:00",
+      "retained_from_previous_run": false
     },
     {
       "id": "2611.22273v1",
@@ -1104,6 +1358,178 @@
       "first_seen_at": "2026-08-28T05:55:04.065300+00:00",
       "last_seen_at": "2026-08-28T05:55:04.065300+00:00",
       "retained_from_previous_run": true
+    },
+    {
+      "id": "2611.40899v1",
+      "source": "arXiv",
+      "title": "SynSAR: A Scene-Scale Physics-Based SAR Simulator and Dataset for Remote Sensing",
+      "authors": [
+        "Jian Song",
+        "Hongruixuan Chen",
+        "Hao Zheng",
+        "Pengyu Dai",
+        "Yafei Ou",
+        "Yuzeng Chen",
+        "Songxiao Yang",
+        "Junjue Wang",
+        "Junshi Xia",
+        "Ryo Natsuaki",
+        "Naoto Yokoya"
+      ],
+      "summary": "Synthetic aperture radar (SAR) images the Earth by day and night and through clouds, but very-high-resolution (VHR) SAR analysis remains limited by scarce reliable supervision. Synthetic data offer a remedy, but SAR appearance is determined by 3D structure, acquisition geometry, and microwave scattering: optical-to-SAR translation typically models none of these explicitly, and many physics-based simulators focus on isolated targets or predefined scenes. We present SynSAR, a scene-scale physics-based SAR simulator for generating deep-learning training data. It builds procedural 3D worlds, square synthetic scenes of terrain, buildings, roads, and vegetation, and forms X-band SAR images through GPU ray tracing, explicit coherent multi-bounce returns, statistical sub-resolution scattering, and band-limited image formation. It agrees with analytic and statistical references for layover, radar cross sections, and speckle. Each world provides paired optical imagery, land cover maps, height, and validity-aware dense SAR-optical correspondences. Our dataset comprises 11,847 worlds of 154 x 154 m for land cover mapping and height estimation and 198 of 512 x 512 m for registration, with typical resolutions of 0.25-1.4 m. Trained only on SynSAR and tested on real benchmarks, five SAR-optical matchers outperform their counterparts trained on co-registered real pairs by at least 3.5 points in success rate within 10 pixels, and height models outperform cross-city real-trained baselines by 0.74-1.32 m in MAE. Adding SynSAR to limited real supervision improves all three tasks. Controlled experiments reveal how imaging mechanisms affect each task, and digital twins show that SynSAR, unlike a translation baseline, follows the real acquisition geometry. We will release the synthetic dataset and the training and evaluation code.",
+      "published": "2026-11-30T10:49:56Z",
+      "updated": "2026-11-30T10:49:56Z",
+      "paper_url": "http://arxiv.org/abs/2611.40899v1",
+      "pdf_url": "https://arxiv.org/pdf/2611.40899v1",
+      "categories": [
+        "cs.CV"
+      ],
+      "seed_topic": "remote_sensing_land_use",
+      "matches": [
+        {
+          "topic_id": "remote_sensing_land_use",
+          "topic_name": "遥感土地利用分类",
+          "score": 0.533,
+          "level": "medium",
+          "reason": "关键词命中：remote sensing、SAR image；arXiv 分类重合：cs.CV",
+          "keyword_hits": [
+            "remote sensing",
+            "SAR image"
+          ],
+          "llm_reason": "该工作面向遥感SAR图像，提供带土地覆盖图与光学配对的合成数据，直接服务于SAR遥感土地利用/土地覆盖分类与多模态遥感深度学习训练数据稀缺问题，并与语义分割、配准等任务相关。"
+        },
+        {
+          "topic_id": "glacier_segmentation",
+          "topic_name": "冰川分割与冰湖提取",
+          "score": 0.24,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.CV",
+          "keyword_hits": []
+        },
+        {
+          "topic_id": "foundation_models_remote_sensing",
+          "topic_name": "遥感基础模型",
+          "score": 0.208,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.CV",
+          "keyword_hits": []
+        },
+        {
+          "topic_id": "change_detection",
+          "topic_name": "遥感变化检测",
+          "score": 0.208,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.CV",
+          "keyword_hits": []
+        }
+      ],
+      "best_match": {
+        "topic_id": "remote_sensing_land_use",
+        "topic_name": "遥感土地利用分类",
+        "score": 0.533,
+        "level": "medium",
+        "reason": "关键词命中：remote sensing、SAR image；arXiv 分类重合：cs.CV",
+        "keyword_hits": [
+          "remote sensing",
+          "SAR image"
+        ],
+        "llm_reason": "该工作面向遥感SAR图像，提供带土地覆盖图与光学配对的合成数据，直接服务于SAR遥感土地利用/土地覆盖分类与多模态遥感深度学习训练数据稀缺问题，并与语义分割、配准等任务相关。"
+      },
+      "chinese_summary": {
+        "problem": "甚高分辨率SAR分析受限于稀缺且可靠的监督数据；现有光学到SAR转换方法未显式建模三维结构、成像几何与微波散射，而多数物理仿真器只针对孤立目标或预定义场景。",
+        "method": "提出SynSAR场景级物理SAR仿真器：构建程序化三维世界（地形、建筑、道路、植被），通过GPU光线追踪、显式相干多次散射、统计亚分辨率散射和带限成像生成X波段SAR图像，并输出配对光学影像、土地覆盖图、高度图及有效感知的密集SAR-光学对应关系。",
+        "innovation": "一是实现场景尺度、显式建模三维结构与多径散射的物理SAR仿真，而非光学到SAR的隐式转换；二是同时提供光学、土地覆盖、高度与密集对应关系等多模态配对标注，支持土地覆盖制图、高度估计与配准三类任务；三是构建大规模数据集（11,847个154×154米场景及198个512×512米场景，分辨率0.25-1.4米），并验证仿真遵循真实成像几何。",
+        "evidence": "摘要称仿真在叠掩、雷达截面积和斑点噪声上与解析及统计参考一致；仅用SynSAR训练、在真实基准测试时，五种SAR-光学匹配器在10像素内成功率比用真实配准对训练的对应方法高至少3.5个百分点，高度模型MAE优于跨城市真实训练基线0.74-1.32米；加入SynSAR可提升三项任务；数字孪生实验显示其遵循真实采集几何。",
+        "limitations": "摘要仅覆盖X波段与程序化合成场景，未说明真实复杂地物、非X波段或不同极化条件下的泛化能力；数据集与代码尚未发布，具体实验规模、基线设置和统计显著性需阅读全文确认；对语义分割、场景分类等任务的直接验证未在摘要中体现。",
+        "why_relevant": "该工作面向遥感SAR图像，提供带土地覆盖图与光学配对的合成数据，直接服务于SAR遥感土地利用/土地覆盖分类与多模态遥感深度学习训练数据稀缺问题，并与语义分割、配准等任务相关。"
+      },
+      "first_seen_at": "2026-12-01T10:20:45.462829+00:00",
+      "last_seen_at": "2026-12-01T10:20:45.462829+00:00",
+      "retained_from_previous_run": false
+    },
+    {
+      "id": "2611.40521v1",
+      "source": "arXiv",
+      "title": "HyperGPT: Toward Hyperspectral Image Understanding via Multimodal Large Language Models",
+      "authors": [
+        "Mingzhen Xu",
+        "Chunyao Wu",
+        "Liqing Yang",
+        "Dongchen Si",
+        "Di Wang",
+        "Haonan Guo",
+        "Bo Du"
+      ],
+      "summary": "Multimodal large language models (MLLMs) have made substantial advances in visual understanding and natural language interaction, but they make limited use of the rich spectral information in hyperspectral imagery (HSI). Existing models cannot directly process HSI and typically rely on a three-channel input or a compressed spectral representation. Such adaptations weaken fine-grained spectral features and obscure their correspondence with spatial locations, thereby hindering accurate HSI interpretation. We introduce HyperGPT, an MLLM for HSI understanding, together with HyperInstruct (100,918 training QA pairs) and HyperBench (20,000 QA pairs). The dataset comprises 34 fine-grained task groups that assess models' abilities to interpret spectral characteristics, reason about scene semantics and spatial relationships, and infer material composition and abundance. HyperGPT treats HSIs as video data varying along the spectral-channel dimension. It models spectral variation and spatial structure through wavelength-aware spectral positional encoding, spectral-difference residual embeddings, and cross-spectral attention that preserves spatial correspondence. Experimental results show that HyperGPT outperforms existing general-purpose and remote sensing MLLMs on both HyperBench and public benchmarks. Code will be released at https://github.com/Azhenmiddleblock/HyperGPT.",
+      "published": "2026-11-30T06:02:16Z",
+      "updated": "2026-11-30T06:02:16Z",
+      "paper_url": "http://arxiv.org/abs/2611.40521v1",
+      "pdf_url": "https://arxiv.org/pdf/2611.40521v1",
+      "categories": [
+        "cs.CV"
+      ],
+      "seed_topic": "remote_sensing_land_use",
+      "matches": [
+        {
+          "topic_id": "remote_sensing_land_use",
+          "topic_name": "遥感土地利用分类",
+          "score": 0.532,
+          "level": "medium",
+          "reason": "关键词命中：remote sensing、hyperspectral image；arXiv 分类重合：cs.CV",
+          "keyword_hits": [
+            "remote sensing",
+            "hyperspectral image"
+          ],
+          "llm_reason": "论文面向高光谱遥感影像理解，属于多光谱/高光谱遥感与深度学习方法范畴，与研究方向中的高光谱影像、遥感影像解译和深度学习高度相关；但其核心是多模态大语言模型的影像理解与问答，而非土地利用/土地覆盖分类或语义分割，与LULC分类任务的直接关联有限。"
+        },
+        {
+          "topic_id": "glacier_segmentation",
+          "topic_name": "冰川分割与冰湖提取",
+          "score": 0.177,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.CV",
+          "keyword_hits": []
+        },
+        {
+          "topic_id": "foundation_models_remote_sensing",
+          "topic_name": "遥感基础模型",
+          "score": 0.177,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.CV",
+          "keyword_hits": []
+        },
+        {
+          "topic_id": "change_detection",
+          "topic_name": "遥感变化检测",
+          "score": 0.177,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.CV",
+          "keyword_hits": []
+        }
+      ],
+      "best_match": {
+        "topic_id": "remote_sensing_land_use",
+        "topic_name": "遥感土地利用分类",
+        "score": 0.532,
+        "level": "medium",
+        "reason": "关键词命中：remote sensing、hyperspectral image；arXiv 分类重合：cs.CV",
+        "keyword_hits": [
+          "remote sensing",
+          "hyperspectral image"
+        ],
+        "llm_reason": "论文面向高光谱遥感影像理解，属于多光谱/高光谱遥感与深度学习方法范畴，与研究方向中的高光谱影像、遥感影像解译和深度学习高度相关；但其核心是多模态大语言模型的影像理解与问答，而非土地利用/土地覆盖分类或语义分割，与LULC分类任务的直接关联有限。"
+      },
+      "chinese_summary": {
+        "problem": "现有多模态大语言模型无法直接处理高光谱影像，通常依赖三通道输入或压缩光谱表示，导致细粒度光谱特征被削弱且与空间位置的对应关系模糊，阻碍了准确的高光谱影像解译。",
+        "method": "提出HyperGPT，将高光谱影像视为沿光谱通道维度变化的视频数据，通过波长感知光谱位置编码、光谱差分残差嵌入和保持空间对应关系的跨光谱注意力来建模光谱变化与空间结构；同时构建HyperInstruct（100,918训练问答对）和HyperBench（20,000问答对）数据集。",
+        "innovation": "一是让MLLM直接以视频范式处理高光谱数据，避免三通道或压缩光谱表示造成的信息损失；二是设计波长感知光谱位置编码、光谱差分残差嵌入与跨光谱注意力，显式建模光谱变化并保持空间对应；三是构建覆盖34个细粒度任务组、面向光谱特性理解与场景语义/空间关系推理的高光谱指令数据集与评测基准。",
+        "evidence": "摘要报告HyperGPT在HyperBench和公开基准上均优于现有通用及遥感MLLM；数据集规模为HyperInstruct 100,918训练问答对、HyperBench 20,000问答对，含34个细粒度任务组。具体数值指标摘要未给出，需阅读全文确认。",
+        "limitations": "摘要未给出具体性能数值、对比模型清单和公开基准名称；HyperBench由作者自建，其评测独立性需全文核实；方法将HSI按视频处理，对波段数、计算开销和训练数据依赖的影响未说明；代码尚未发布。",
+        "why_relevant": "论文面向高光谱遥感影像理解，属于多光谱/高光谱遥感与深度学习方法范畴，与研究方向中的高光谱影像、遥感影像解译和深度学习高度相关；但其核心是多模态大语言模型的影像理解与问答，而非土地利用/土地覆盖分类或语义分割，与LULC分类任务的直接关联有限。"
+      },
+      "first_seen_at": "2026-12-01T10:20:45.462829+00:00",
+      "last_seen_at": "2026-12-01T10:20:45.462829+00:00",
+      "retained_from_previous_run": false
     },
     {
       "id": "2611.30215v1",
@@ -2886,6 +3312,91 @@
       "retained_from_previous_run": true
     },
     {
+      "id": "2611.41201v1",
+      "source": "arXiv",
+      "title": "Remote Sensing Vision-Language Models for Zero-Shot Multi-Retrieval",
+      "authors": [
+        "Roy Hachnochi",
+        "Bolous Jaber",
+        "Vered Silverman",
+        "Yotam Gigi",
+        "George Leifman",
+        "Tomer Shekel",
+        "Genady Beryozkin"
+      ],
+      "summary": "Contrastive Vision-Language Models (VLMs) have shown remarkable success in general visual understanding. However, reusing these methods without adapting them to the unique properties of Remote Sensing (RS) tasks undermines their real-world utility. Benchmarks capture the essence of these unique RS tasks and, beyond quantifying downstream utility, critically steer a model's optimization trajectory. Yet, while many RS models use in-domain training data, they are rarely evaluated on the multi-retrieval nature of Earth observation, where a single satellite tile contains multiple co-occurring geographic entities satisfying diverse queries, and a localized query matches numerous instances across a global archive. Benchmarks based on classification and single-instance retrieval provide valuable metrics, but sole reliance on them rewards macroscopic scene heuristics over granular visual analysis, steering models away from optimal real-world performance. Moreover, the contrastive CLIP-style objective favors holistic, scene-level descriptions over the localized, object-centric queries common in multi-retrieval tasks. To optimize contrastive VLMs for real-world performance, we establish a new benchmark suite closely aligned with Earth observation tasks, formalizing evaluation as a continuous precision-ranked retrieval task. In tandem, we present a remote-sensing foundation VLM trained on over 200 million examples. By combining Gemini-generated dense captions, landmark metadata, and localization cues, our setup recognizes fine-grained spatial configurations across dense candidate pools. Evaluations across 224x224 and native 512x512 resolutions show that our model substantially outperforms state-of-the-art baselines on multi-retrieval benchmarks while matching or surpassing leading models on canonical classification and single-instance retrieval datasets.",
+      "published": "2026-11-30T13:47:49Z",
+      "updated": "2026-11-30T13:47:49Z",
+      "paper_url": "http://arxiv.org/abs/2611.41201v1",
+      "pdf_url": "https://arxiv.org/pdf/2611.41201v1",
+      "categories": [
+        "cs.CV",
+        "cs.AI"
+      ],
+      "seed_topic": "remote_sensing_land_use",
+      "matches": [
+        {
+          "topic_id": "remote_sensing_land_use",
+          "topic_name": "遥感土地利用分类",
+          "score": 0.413,
+          "level": "low",
+          "reason": "关键词命中：remote sensing、earth observation；arXiv 分类重合：cs.CV",
+          "keyword_hits": [
+            "remote sensing",
+            "earth observation"
+          ],
+          "llm_reason": "论文聚焦遥感视觉-语言模型与地球观测检索基准，属于遥感影像理解与深度学习方法范畴，与研究方向中的遥感影像分析、卫星影像和深度学习相关；但其核心是多检索与零样本检索，而非土地利用/土地覆盖分类或语义分割，因此相关性偏间接。"
+        },
+        {
+          "topic_id": "foundation_models_remote_sensing",
+          "topic_name": "遥感基础模型",
+          "score": 0.385,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.AI、cs.CV",
+          "keyword_hits": []
+        },
+        {
+          "topic_id": "glacier_segmentation",
+          "topic_name": "冰川分割与冰湖提取",
+          "score": 0.177,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.CV",
+          "keyword_hits": []
+        },
+        {
+          "topic_id": "change_detection",
+          "topic_name": "遥感变化检测",
+          "score": 0.177,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.CV",
+          "keyword_hits": []
+        }
+      ],
+      "best_match": {
+        "topic_id": "remote_sensing_land_use",
+        "topic_name": "遥感土地利用分类",
+        "score": 0.413,
+        "level": "low",
+        "reason": "关键词命中：remote sensing、earth observation；arXiv 分类重合：cs.CV",
+        "keyword_hits": [
+          "remote sensing",
+          "earth observation"
+        ],
+        "llm_reason": "论文聚焦遥感视觉-语言模型与地球观测检索基准，属于遥感影像理解与深度学习方法范畴，与研究方向中的遥感影像分析、卫星影像和深度学习相关；但其核心是多检索与零样本检索，而非土地利用/土地覆盖分类或语义分割，因此相关性偏间接。"
+      },
+      "chinese_summary": {
+        "problem": "现有对比式视觉-语言模型（VLM）未针对遥感任务的独特性质进行适配，且现有基准多基于分类和单实例检索，无法评估地球观测中多检索（单个卫星瓦片含多个共现实体、局部查询匹配全球档案中多个实例）的真实性能，导致模型偏向宏观场景启发式而忽视细粒度视觉分析。",
+        "method": "作者构建了与地球观测任务紧密对齐的新基准套件，将评估形式化为连续精度排序的检索任务；同时提出一个在超过2亿样本上训练的遥感基础VLM，结合Gemini生成的密集描述、地标元数据和定位线索，以识别密集候选池中的细粒度空间配置。",
+        "innovation": "一是提出面向遥感多检索特性的新基准套件，将评估形式化为连续精度排序检索，弥补分类与单实例检索基准的不足；二是构建大规模（超2亿样本）遥感基础VLM，融合Gemini密集描述、地标元数据与定位线索以支持细粒度空间配置识别；三是指出对比式CLIP目标偏向整体场景描述、不利于局部对象中心查询，并针对该问题优化模型。",
+        "evidence": "摘要报告在224x224和原生512x512分辨率下，模型在多检索基准上显著优于当前最优基线，并在标准分类和单实例检索数据集上达到或超过领先模型；但未给出具体数值、数据集名称或消融细节。",
+        "limitations": "摘要未披露基准套件的具体构成、数据集来源与规模、评价指标细节、基线列表及定量结果，也未说明模型架构、训练成本与推理开销；多检索性能提升是否可迁移到土地利用/土地覆盖语义分割等密集预测任务需阅读全文确认。",
+        "why_relevant": "论文聚焦遥感视觉-语言模型与地球观测检索基准，属于遥感影像理解与深度学习方法范畴，与研究方向中的遥感影像分析、卫星影像和深度学习相关；但其核心是多检索与零样本检索，而非土地利用/土地覆盖分类或语义分割，因此相关性偏间接。"
+      },
+      "first_seen_at": "2026-12-01T10:20:45.462829+00:00",
+      "last_seen_at": "2026-12-01T10:20:45.462829+00:00",
+      "retained_from_previous_run": false
+    },
+    {
       "id": "2611.22351v1",
       "source": "arXiv",
       "title": "Scaling Laws for Vision-Language Fusion",
@@ -3132,6 +3643,84 @@
       "retained_from_previous_run": true
     },
     {
+      "id": "2611.41533v1",
+      "source": "arXiv",
+      "title": "OOD Generalization using Confidence Aware Multi-Teacher Knowledge Distillation",
+      "authors": [
+        "Abdullah Hashmat"
+      ],
+      "summary": "Our project explores the challenge of OOD generalization in student models for two dominant cues -texture and shape- which often limit generalization in cue-conflict scenarios or under distributional shifts during image classification. We propose a multi-teacher single-student knowledge distillation framework where each teacher model is explicitly biased towards a specific visual cue. By combining the strengths of diverse architectures, such as Convolutional Neural Networks (CNNs) for texture, Vision Transformers (ViTs) for shape, and other models for additional biases, the student model learns to integrate and balance these biases. The framework incorporates weighted ensembling of multiple teacher models and intermediate level KD, enabling effective knowledge transfer. The goal is to train a compact and efficient student model that balances these competing biases, rather than inheriting the dominant bias of a single teacher, achieving more consistent generalization across cue-conflict and out-of-distribution variants than any individual teacher or a naively-averaged multi-teacher baseline. This work aims to provide new insights into reconciling architectural diversity and bias-aware training in Machine Learning.",
+      "published": "2026-11-30T16:17:21Z",
+      "updated": "2026-11-30T16:17:21Z",
+      "paper_url": "http://arxiv.org/abs/2611.41533v1",
+      "pdf_url": "https://arxiv.org/pdf/2611.41533v1",
+      "categories": [
+        "cs.CV",
+        "cs.AI",
+        "cs.LG"
+      ],
+      "seed_topic": "foundation_models_remote_sensing",
+      "matches": [
+        {
+          "topic_id": "foundation_models_remote_sensing",
+          "topic_name": "遥感基础模型",
+          "score": 0.384,
+          "level": "low",
+          "reason": "关键词命中：vision transformer；arXiv 分类重合：cs.AI、cs.CV、cs.LG",
+          "keyword_hits": [
+            "vision transformer"
+          ],
+          "llm_reason": "与研究方向仅在视觉基础模型架构层面相关：涉及ViT等视觉骨干及知识蒸馏式模型压缩与偏置平衡，可为主题相近的通用方法参考；但论文不涉及遥感大模型、SAM/GeoSAM、多模态遥感或遥感自监督预训练，与遥感基础模型核心议题关联较弱。"
+        },
+        {
+          "topic_id": "remote_sensing_land_use",
+          "topic_name": "遥感土地利用分类",
+          "score": 0.26,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.CV、cs.LG",
+          "keyword_hits": []
+        },
+        {
+          "topic_id": "change_detection",
+          "topic_name": "遥感变化检测",
+          "score": 0.229,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.CV、cs.LG",
+          "keyword_hits": []
+        },
+        {
+          "topic_id": "glacier_segmentation",
+          "topic_name": "冰川分割与冰湖提取",
+          "score": 0.198,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.CV、cs.LG",
+          "keyword_hits": []
+        }
+      ],
+      "best_match": {
+        "topic_id": "foundation_models_remote_sensing",
+        "topic_name": "遥感基础模型",
+        "score": 0.384,
+        "level": "low",
+        "reason": "关键词命中：vision transformer；arXiv 分类重合：cs.AI、cs.CV、cs.LG",
+        "keyword_hits": [
+          "vision transformer"
+        ],
+        "llm_reason": "与研究方向仅在视觉基础模型架构层面相关：涉及ViT等视觉骨干及知识蒸馏式模型压缩与偏置平衡，可为主题相近的通用方法参考；但论文不涉及遥感大模型、SAM/GeoSAM、多模态遥感或遥感自监督预训练，与遥感基础模型核心议题关联较弱。"
+      },
+      "chinese_summary": {
+        "problem": "论文关注图像分类中学生模型在纹理与形状线索冲突场景及分布偏移下的分布外（OOD）泛化问题，即单一模型往往继承某一种主导偏置而难以稳定泛化。",
+        "method": "提出多教师单学生知识蒸馏框架：分别用偏向纹理的CNN、偏向形状的ViT等架构作为教师，通过加权集成与中间层知识蒸馏，使学生模型整合并平衡多种视觉偏置。",
+        "innovation": "一是按视觉线索（纹理/形状）显式构造偏置互补的异构教师，而非使用同质教师集成；二是结合加权教师集成与中间层蒸馏，使学生平衡竞争性偏置而非继承单一教师的主导偏置；三是面向线索冲突与OOD变体追求比单教师或朴素平均多教师基线更一致的泛化。",
+        "evidence": "摘要仅陈述研究目标与预期效果（在线索冲突和OOD变体上优于单教师或朴素平均多教师基线），未给出具体数据集、量化指标或消融结果，证据不足，需阅读全文核实。",
+        "limitations": "摘要未说明所用数据集与OOD基准、教师权重确定方式、中间层蒸馏的具体层与损失设计，也未给出定量结果；方法面向通用图像分类，未涉及遥感数据或遥感域偏移场景，其结论能否迁移到遥感解译需全文与后续验证。",
+        "why_relevant": "与研究方向仅在视觉基础模型架构层面相关：涉及ViT等视觉骨干及知识蒸馏式模型压缩与偏置平衡，可为主题相近的通用方法参考；但论文不涉及遥感大模型、SAM/GeoSAM、多模态遥感或遥感自监督预训练，与遥感基础模型核心议题关联较弱。"
+      },
+      "first_seen_at": "2026-12-01T10:20:45.462829+00:00",
+      "last_seen_at": "2026-12-01T10:20:45.462829+00:00",
+      "retained_from_previous_run": false
+    },
+    {
       "id": "2611.22496v1",
       "source": "arXiv",
       "title": "DARWIN: a Geospatial Foundation Model for Marine Intelligence",
@@ -3368,6 +3957,88 @@
       "retained_from_previous_run": true
     },
     {
+      "id": "2611.41864v1",
+      "source": "arXiv",
+      "title": "It's Not Too Late to Boost Your Latents: Semantic-Aware Decoding for Latent Generative Models",
+      "authors": [
+        "Giorgos Petsangourakis",
+        "Giorgos Sfikas",
+        "Ioannis Kakogeorgiou"
+      ],
+      "summary": "Latent diffusion models increasingly exploit semantic representations from vision foundation models to improve image generation. Yet models that jointly generate these representations alongside VAE latents discard them at decoding time, reconstructing images from the latents alone. We introduce semantic-aware decoding, which conditions the decoder on both representations while keeping the pretrained generator and latent space fixed. We further show that useful semantics need not be jointly generated: semantics extracted from a reconstruction and fed back to the semantic-aware decoder already improve generation, suggesting that conventional decoders do not fully exploit the information available in the latents. Building on this observation, we train a semantic projector that predicts semantics directly from the latents, extending semantic-aware decoding to models that generate only VAE latents without an additional reconstruction at inference. Experiments on ImageNet demonstrate improved generation across SiT, REPA, REG, ReDi, CoReDi, and REGLUE, spanning different model scales and both conditional and unconditional settings. Semantic conditioning reduces generation gFID by up to 16% over a strong latents-only transformer baseline. Our findings show that semantic representations can improve image synthesis even after sampling is complete. The code is available at https://github.com/giorgospets/semantic-aware-decoder.",
+      "published": "2026-11-30T18:46:25Z",
+      "updated": "2026-11-30T18:46:25Z",
+      "paper_url": "http://arxiv.org/abs/2611.41864v1",
+      "pdf_url": "https://arxiv.org/pdf/2611.41864v1",
+      "categories": [
+        "cs.CV"
+      ],
+      "seed_topic": "foundation_models_remote_sensing",
+      "matches": [
+        {
+          "topic_id": "foundation_models_remote_sensing",
+          "topic_name": "遥感基础模型",
+          "score": 0.375,
+          "level": "low",
+          "reason": "关键词命中：foundation model、vision foundation model、SAM；arXiv 分类重合：cs.CV",
+          "keyword_hits": [
+            "foundation model",
+            "vision foundation model",
+            "SAM"
+          ],
+          "llm_reason": "论文利用视觉基础模型的语义表示改进生成模型解码，涉及vision foundation model与foundation model概念，与研究方向中的视觉基础模型有方法层面的关联；但任务为自然图像生成而非遥感智能解译，未涉及遥感数据、SAM/GeoSAM或多模态遥感模型，匹配度有限。"
+        },
+        {
+          "topic_id": "remote_sensing_land_use",
+          "topic_name": "遥感土地利用分类",
+          "score": 0.177,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.CV",
+          "keyword_hits": []
+        },
+        {
+          "topic_id": "change_detection",
+          "topic_name": "遥感变化检测",
+          "score": 0.177,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.CV",
+          "keyword_hits": []
+        },
+        {
+          "topic_id": "glacier_segmentation",
+          "topic_name": "冰川分割与冰湖提取",
+          "score": 0.115,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.CV",
+          "keyword_hits": []
+        }
+      ],
+      "best_match": {
+        "topic_id": "foundation_models_remote_sensing",
+        "topic_name": "遥感基础模型",
+        "score": 0.375,
+        "level": "low",
+        "reason": "关键词命中：foundation model、vision foundation model、SAM；arXiv 分类重合：cs.CV",
+        "keyword_hits": [
+          "foundation model",
+          "vision foundation model",
+          "SAM"
+        ],
+        "llm_reason": "论文利用视觉基础模型的语义表示改进生成模型解码，涉及vision foundation model与foundation model概念，与研究方向中的视觉基础模型有方法层面的关联；但任务为自然图像生成而非遥感智能解译，未涉及遥感数据、SAM/GeoSAM或多模态遥感模型，匹配度有限。"
+      },
+      "chinese_summary": {
+        "problem": "潜扩散模型在解码时仅依赖VAE潜变量重建图像，丢弃了生成过程中可用的语义表示，导致解码器未能充分利用潜变量中已有的信息。",
+        "method": "提出语义感知解码：在保持预训练生成器和潜空间固定的前提下，让解码器同时以VAE潜变量和视觉基础模型提取的语义表示为条件；并训练语义投影器直接从潜变量预测语义，使仅生成VAE潜变量的模型也能使用该解码方式。",
+        "innovation": "1) 将语义表示作为解码阶段的条件信号，而非仅在生成阶段联合建模，且不修改生成器与潜空间；2) 证明语义无需联合生成，从重建结果提取的语义反馈给解码器即可提升生成质量，揭示常规解码器未充分利用潜变量信息；3) 通过语义投影器从潜变量直接预测语义，将方法扩展到无额外重建的纯VAE潜变量模型。",
+        "evidence": "在ImageNet上对SiT、REPA、REG、ReDi、CoReDi、REGLUE进行实验，覆盖不同模型规模及条件/无条件设置；语义条件使生成gFID相对强纯潜变量Transformer基线最多降低16%；代码已开源。",
+        "limitations": "摘要未给出各模型的具体gFID数值、语义投影器的训练成本与推理开销，也未说明语义表示来源（何种视觉基础模型）及在遥感等非自然图像域上的泛化性，需阅读全文确认。",
+        "why_relevant": "论文利用视觉基础模型的语义表示改进生成模型解码，涉及vision foundation model与foundation model概念，与研究方向中的视觉基础模型有方法层面的关联；但任务为自然图像生成而非遥感智能解译，未涉及遥感数据、SAM/GeoSAM或多模态遥感模型，匹配度有限。"
+      },
+      "first_seen_at": "2026-12-01T10:20:45.462829+00:00",
+      "last_seen_at": "2026-12-01T10:20:45.462829+00:00",
+      "retained_from_previous_run": false
+    },
+    {
       "id": "2608.09048v1",
       "source": "arXiv",
       "title": "GeoAI-based post-segmentation quality validation of building footprints via spatial feature engineering",
@@ -3530,6 +4201,88 @@
       "first_seen_at": "2026-08-27T02:49:42.628753+00:00",
       "last_seen_at": "2026-08-27T02:49:42.628753+00:00",
       "retained_from_previous_run": true
+    },
+    {
+      "id": "2611.40892v1",
+      "source": "arXiv",
+      "title": "Anatomically Normalized Macular OCT Thickness Maps for Neurodegenerative Disease Classification: A Model Benchmark",
+      "authors": [
+        "Iker Moran-Cavero",
+        "Monica Hernandez",
+        "Elvira Mayordomo",
+        "Naiara Artiaga",
+        "Beatriz Cordon",
+        "Elena Garcia-Martin"
+      ],
+      "summary": "Retinal optical coherence tomography (OCT) offers a non-invasive window into the central nervous system providing high-resolution cross-sectional images of the retina close to the optic nerve. In this study, we propose a comprehensive benchmark evaluating 2D high-resolution en-face macular thickness maps of the retinal nerve fiber layer (RNFL) and ganglion cell-inner plexiform complex (GCL-IPL) for the classification of neurodegenerative diseases (Multiple Sclerosis (MS), Parkinson's Disease (PD), and Alzheimer's Disease (AD)) from healthy controls (HC). By using an anatomically normalized cohort of 336 subjects acquired under the Fast Macula protocol, we evaluate multiple learning strategies over those en-face maps: traditional machine learning models (XGBoost), convolutional neural networks, variational autoencoders (VAEs) with perceptual loss, and self-supervised Vision Transformers under frozen feature extraction or LoRA fine-tuning strategies. Model evaluation was conducted using a strict nested 5-fold stratified group cross-validation with 10 macro-runs to eliminate data leakage and ensure statistical robustness. Additionally, we complemented the statistical evaluation with Monte Carlo Dropout uncertainty estimation and a qualitative evaluation with two interpretability frameworks (SHAP and Grad-CAM++). Our results demonstrate that GCL-IPL enfaces carry the primary discriminative signal, whereas RNFL alone suffers severe performance degradation in PD and AD. Across all disease cohorts, competitive performance was achieved, reaching peak AUCs of 0.82 for MS, 0.73 for PD, and 0.77 for AD while maintaining low spatial uncertainty ($μ_σ \\leq 9\\%$) under imbalanced scenarios.",
+      "published": "2026-11-30T10:43:22Z",
+      "updated": "2026-11-30T10:43:22Z",
+      "paper_url": "http://arxiv.org/abs/2611.40892v1",
+      "pdf_url": "https://arxiv.org/pdf/2611.40892v1",
+      "categories": [
+        "cs.CV",
+        "cs.AI"
+      ],
+      "seed_topic": "foundation_models_remote_sensing",
+      "matches": [
+        {
+          "topic_id": "foundation_models_remote_sensing",
+          "topic_name": "遥感基础模型",
+          "score": 0.363,
+          "level": "low",
+          "reason": "关键词命中：vision transformer；arXiv 分类重合：cs.AI、cs.CV",
+          "keyword_hits": [
+            "vision transformer"
+          ],
+          "llm_reason": "论文使用了自监督Vision Transformer与LoRA微调策略，与研究方向中的视觉基础模型和自监督学习关键词有方法层面的弱关联；但研究对象为医学OCT图像，不涉及遥感大模型、SAM/GeoSAM、多模态遥感或地球观测基础模型，领域差异显著。"
+        },
+        {
+          "topic_id": "remote_sensing_land_use",
+          "topic_name": "遥感土地利用分类",
+          "score": 0.146,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.CV",
+          "keyword_hits": []
+        },
+        {
+          "topic_id": "glacier_segmentation",
+          "topic_name": "冰川分割与冰湖提取",
+          "score": 0.115,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.CV",
+          "keyword_hits": []
+        },
+        {
+          "topic_id": "change_detection",
+          "topic_name": "遥感变化检测",
+          "score": 0.083,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.CV",
+          "keyword_hits": []
+        }
+      ],
+      "best_match": {
+        "topic_id": "foundation_models_remote_sensing",
+        "topic_name": "遥感基础模型",
+        "score": 0.363,
+        "level": "low",
+        "reason": "关键词命中：vision transformer；arXiv 分类重合：cs.AI、cs.CV",
+        "keyword_hits": [
+          "vision transformer"
+        ],
+        "llm_reason": "论文使用了自监督Vision Transformer与LoRA微调策略，与研究方向中的视觉基础模型和自监督学习关键词有方法层面的弱关联；但研究对象为医学OCT图像，不涉及遥感大模型、SAM/GeoSAM、多模态遥感或地球观测基础模型，领域差异显著。"
+      },
+      "chinese_summary": {
+        "problem": "论文旨在解决如何利用解剖学归一化的黄斑区视网膜OCT厚度图（RNFL与GCL-IPL的en-face图）对神经退行性疾病（多发性硬化、帕金森病、阿尔茨海默病）与健康对照进行自动分类，并系统比较不同学习策略的性能。",
+        "method": "研究构建了包含336名受试者的解剖学归一化队列，基于Fast Macula协议获取2D高分辨率en-face黄斑厚度图，并基准评测传统机器学习（XGBoost）、卷积神经网络、带感知损失的变分自编码器，以及冻结特征提取或LoRA微调的自监督Vision Transformer等多种学习策略。",
+        "innovation": "提出针对解剖学归一化黄斑OCT厚度图的系统性模型基准，覆盖传统机器学习、CNN、VAE与自监督ViT/LoRA多种范式；采用严格嵌套5折分层分组交叉验证与10次宏运行以消除数据泄漏并保证统计稳健性；结合Monte Carlo Dropout不确定性估计与SHAP、Grad-CAM++两种可解释性框架进行补充评估。",
+        "evidence": "摘要报告GCL-IPL en-face图携带主要判别信号，而单独RNFL在PD和AD上性能严重下降；各疾病队列取得峰值AUC：MS为0.82、PD为0.73、AD为0.77，并在不平衡场景下保持较低空间不确定性（μ_σ ≤ 9%）。",
+        "limitations": "摘要未说明样本来源单一性、外部验证集情况、LoRA与冻结特征提取的具体配置及计算成本；AUC绝对值中等（PD仅0.73），临床可用性需全文确认；未涉及遥感或自然图像基础模型的迁移比较。",
+        "why_relevant": "论文使用了自监督Vision Transformer与LoRA微调策略，与研究方向中的视觉基础模型和自监督学习关键词有方法层面的弱关联；但研究对象为医学OCT图像，不涉及遥感大模型、SAM/GeoSAM、多模态遥感或地球观测基础模型，领域差异显著。"
+      },
+      "first_seen_at": "2026-12-01T10:20:45.462829+00:00",
+      "last_seen_at": "2026-12-01T10:20:45.462829+00:00",
+      "retained_from_previous_run": false
     },
     {
       "id": "2611.32777v1",
@@ -4023,6 +4776,89 @@
       "first_seen_at": "2026-11-25T04:44:51.709559+00:00",
       "last_seen_at": "2026-11-25T04:44:51.709559+00:00",
       "retained_from_previous_run": true
+    },
+    {
+      "id": "2611.41047v1",
+      "source": "arXiv",
+      "title": "Vision Transformers Through the Looking Glass: Seeing at Pixel Resolution with Frozen Weights",
+      "authors": [
+        "Piotr Kubaty",
+        "Hanna Blazhko",
+        "Adam Wróbel",
+        "Łukasz Struski",
+        "Marek Śmieja",
+        "Jacek Tabor"
+      ],
+      "summary": "Vision Transformers see an image through a coarse grid of patches, so much of the fine structure their weights have learned stays hidden in their attention, features and attributions. We introduce SeeFine, a training-free way to read a frozen ViT at pixel resolution by changing only how the network is executed. It applies the unchanged patch embedding at every pixel and connects the resulting shifted copies of the patch grid through one shared class token, whose share of attention is preserved by an analytic correction. The re- sult remains a single model with one prediction and a complete gradient graph, and needs no training data, learned upsampler or per-image optimization. SeeFine applies to supervised and self-supervised ViTs alike. With their original heads, six ImageNet classifiers gain up to 1.13 top-1 points, whereas simply reducing the patch stride degrades most of them. Beyond classification, the same frozen checkpoints consistently improve text-guided segmentation, semantic correspondence and landmark matching in 3D CT, compare favourably with training-free alternatives, and on enlarged inputs rival an upsampler trained for dense features. Looking closer does not require retraining: the detail is already in the checkpoint at hand.",
+      "published": "2026-11-30T12:32:50Z",
+      "updated": "2026-11-30T12:32:50Z",
+      "paper_url": "http://arxiv.org/abs/2611.41047v1",
+      "pdf_url": "https://arxiv.org/pdf/2611.41047v1",
+      "categories": [
+        "cs.CV"
+      ],
+      "seed_topic": "foundation_models_remote_sensing",
+      "matches": [
+        {
+          "topic_id": "foundation_models_remote_sensing",
+          "topic_name": "遥感基础模型",
+          "score": 0.333,
+          "level": "low",
+          "reason": "关键词命中：SAM、vision transformer；arXiv 分类重合：cs.CV",
+          "keyword_hits": [
+            "SAM",
+            "vision transformer"
+          ],
+          "llm_reason": "论文直接研究冻结视觉Transformer的像素级推理，属于视觉基础模型的高效适配与密集预测方向；其免训练、保留梯度图的特性可迁移到遥感基础模型和遥感智能解译中的高分辨率密集任务，但与SAM、GeoSAM或多模态遥感模型的直接关联在摘要中未体现。"
+        },
+        {
+          "topic_id": "remote_sensing_land_use",
+          "topic_name": "遥感土地利用分类",
+          "score": 0.208,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.CV",
+          "keyword_hits": []
+        },
+        {
+          "topic_id": "glacier_segmentation",
+          "topic_name": "冰川分割与冰湖提取",
+          "score": 0.146,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.CV",
+          "keyword_hits": []
+        },
+        {
+          "topic_id": "change_detection",
+          "topic_name": "遥感变化检测",
+          "score": 0.146,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.CV",
+          "keyword_hits": []
+        }
+      ],
+      "best_match": {
+        "topic_id": "foundation_models_remote_sensing",
+        "topic_name": "遥感基础模型",
+        "score": 0.333,
+        "level": "low",
+        "reason": "关键词命中：SAM、vision transformer；arXiv 分类重合：cs.CV",
+        "keyword_hits": [
+          "SAM",
+          "vision transformer"
+        ],
+        "llm_reason": "论文直接研究冻结视觉Transformer的像素级推理，属于视觉基础模型的高效适配与密集预测方向；其免训练、保留梯度图的特性可迁移到遥感基础模型和遥感智能解译中的高分辨率密集任务，但与SAM、GeoSAM或多模态遥感模型的直接关联在摘要中未体现。"
+      },
+      "chinese_summary": {
+        "problem": "视觉Transformer以粗粒度图像块网格处理图像，导致其权重学到的细粒度结构信息隐藏在注意力、特征和归因中而未被充分利用。",
+        "method": "提出SeeFine，一种无需训练的推理方式：在每个像素上应用未改动的patch embedding，通过一个共享class token连接所有平移后的patch网格副本，并用解析校正保持class token的注意力份额，从而以像素分辨率读取冻结ViT。",
+        "innovation": "仅改变网络执行方式而不训练、不引入学习式上采样器或逐图优化，即可让冻结ViT在像素级输出单一预测并保留完整梯度图；通过共享class token与解析注意力校正连接平移patch网格副本；方法同时适用于监督和自监督ViT，并扩展到分割、语义对应和关键点匹配等密集任务。",
+        "evidence": "摘要报告：六个ImageNet分类器使用原始head最高提升1.13个top-1点，而简单减小patch stride会使多数模型退化；同一冻结checkpoint在文本引导分割、语义对应和3D CT关键点匹配上一致提升，与免训练替代方法比较有优势，在放大输入上可媲美为密集特征训练的上采样器。",
+        "limitations": "摘要未说明计算开销、显存占用及高分辨率输入下的效率；未给出具体数据集、基线数值和统计显著性；文本引导分割与SAM类模型的关联未明确；解析校正的适用条件和失效场景需阅读全文确认。",
+        "why_relevant": "论文直接研究冻结视觉Transformer的像素级推理，属于视觉基础模型的高效适配与密集预测方向；其免训练、保留梯度图的特性可迁移到遥感基础模型和遥感智能解译中的高分辨率密集任务，但与SAM、GeoSAM或多模态遥感模型的直接关联在摘要中未体现。"
+      },
+      "first_seen_at": "2026-12-01T10:20:45.462829+00:00",
+      "last_seen_at": "2026-12-01T10:20:45.462829+00:00",
+      "retained_from_previous_run": false
     },
     {
       "id": "2611.30198v1",
@@ -4770,6 +5606,83 @@
       "retained_from_previous_run": true
     },
     {
+      "id": "2611.41840v1",
+      "source": "arXiv",
+      "title": "ABD-TDA:Attention-Based Deep and Topological Feature Fusion for Histopathological Cancer Classification",
+      "authors": [
+        "Faisal Ahmed"
+      ],
+      "summary": "Accurate histopathological image classification remains challenging due to substantial morphological and structural variability across cancer types. While Vision Transformers (ViTs) capture global visual information through self-attention, they do not explicitly represent the topological organization of tissue structures. We propose ABD-TDA, a deep and topological feature fusion framework that combines transformer-based visual features with complementary topological descriptors. A pretrained ViT extracts a 768-dimensional visual representation, while a dedicated topological branch processes 1,200 Betti-0 and Betti-1 features derived from RGB and HSV color spaces. The resulting 64-dimensional topological representation is fused with the ViT features for classification. We evaluate ABD-TDA on the ICIAR2018 breast cancer and UT-Osteosarcoma bone cancer datasets, containing four and three classes, respectively. The framework achieves 94.10\\% and 96.54\\% accuracy, with macro-AUC scores of 99.42\\% and 99.65\\%, respectively. Ablation results show consistent improvements from feature fusion, increasing accuracy from 92.67\\% with ViT alone to 94.10\\% on ICIAR2018 and from 94.15\\% to 96.54\\% on UT-Osteosarcoma. These results demonstrate that topological descriptors provide complementary structural information to transformer-based visual features, leading to more discriminative representations for histopathological cancer classification.",
+      "published": "2026-11-30T18:36:36Z",
+      "updated": "2026-11-30T18:36:36Z",
+      "paper_url": "http://arxiv.org/abs/2611.41840v1",
+      "pdf_url": "https://arxiv.org/pdf/2611.41840v1",
+      "categories": [
+        "cs.CV",
+        "cs.LG"
+      ],
+      "seed_topic": "foundation_models_remote_sensing",
+      "matches": [
+        {
+          "topic_id": "foundation_models_remote_sensing",
+          "topic_name": "遥感基础模型",
+          "score": 0.3,
+          "level": "low",
+          "reason": "关键词命中：vision transformer；arXiv 分类重合：cs.CV、cs.LG",
+          "keyword_hits": [
+            "vision transformer"
+          ],
+          "llm_reason": "论文使用预训练ViT作为视觉特征提取器，与研究方向中的视觉基础模型/Transformer相关，但应用域为组织病理学而非遥感，且未涉及遥感大模型、SAM、多模态遥感或自监督学习，匹配度有限。"
+        },
+        {
+          "topic_id": "remote_sensing_land_use",
+          "topic_name": "遥感土地利用分类",
+          "score": 0.26,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.CV、cs.LG",
+          "keyword_hits": []
+        },
+        {
+          "topic_id": "change_detection",
+          "topic_name": "遥感变化检测",
+          "score": 0.229,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.CV、cs.LG",
+          "keyword_hits": []
+        },
+        {
+          "topic_id": "glacier_segmentation",
+          "topic_name": "冰川分割与冰湖提取",
+          "score": 0.198,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.CV、cs.LG",
+          "keyword_hits": []
+        }
+      ],
+      "best_match": {
+        "topic_id": "foundation_models_remote_sensing",
+        "topic_name": "遥感基础模型",
+        "score": 0.3,
+        "level": "low",
+        "reason": "关键词命中：vision transformer；arXiv 分类重合：cs.CV、cs.LG",
+        "keyword_hits": [
+          "vision transformer"
+        ],
+        "llm_reason": "论文使用预训练ViT作为视觉特征提取器，与研究方向中的视觉基础模型/Transformer相关，但应用域为组织病理学而非遥感，且未涉及遥感大模型、SAM、多模态遥感或自监督学习，匹配度有限。"
+      },
+      "chinese_summary": {
+        "problem": "组织病理学癌症图像分类因不同癌种间形态与结构差异大而困难；现有ViT虽通过自注意力捕获全局视觉信息，但未显式表征组织结构拓扑。",
+        "method": "提出ABD-TDA框架：用预训练ViT提取768维视觉特征，另设拓扑分支从RGB和HSV颜色空间提取1200个Betti-0/Betti-1特征并压缩为64维拓扑表示，二者融合后分类。",
+        "innovation": "将拓扑描述子（Betti数特征）与ViT深度视觉特征显式融合用于组织病理癌症分类；拓扑分支跨RGB与HSV颜色空间构建特征；通过消融验证融合带来稳定增益。",
+        "evidence": "在ICIAR2018乳腺癌（4类）和UT-Osteosarcoma骨癌（3类）数据集上分别达94.10%和96.54%准确率，macro-AUC为99.42%和99.65%；消融显示仅ViT为92.67%和94.15%，融合后提升至94.10%和96.54%。",
+        "limitations": "仅在两个小规模病理数据集上验证，未与其他拓扑或基础模型方法广泛对比；拓扑特征依赖颜色空间与Betti数设计，泛化性需全文确认；与遥感领域无直接关联。",
+        "why_relevant": "论文使用预训练ViT作为视觉特征提取器，与研究方向中的视觉基础模型/Transformer相关，但应用域为组织病理学而非遥感，且未涉及遥感大模型、SAM、多模态遥感或自监督学习，匹配度有限。"
+      },
+      "first_seen_at": "2026-12-01T10:20:45.462829+00:00",
+      "last_seen_at": "2026-12-01T10:20:45.462829+00:00",
+      "retained_from_previous_run": false
+    },
+    {
       "id": "2611.34128v1",
       "source": "arXiv",
       "title": "FoundSurface: Feedforward Ray-Based 3D Scene Surface Reconstruction from Unposed Images",
@@ -5110,6 +6023,164 @@
       "retained_from_previous_run": true
     },
     {
+      "id": "2611.41609v1",
+      "source": "arXiv",
+      "title": "PG-MCPM: Physics-Guided Multi-Carrier Phase Matching with Learned Depth for Single-Shot 3D Profilometry",
+      "authors": [
+        "Rhys G. Evans",
+        "Siddhartha Mishra",
+        "Sam Van der Jeught"
+      ],
+      "summary": "Single-shot fringe projection profilometry (SS-FPP) must recover depth from a single image, despite fringe ambiguity and the limited accuracy of depth networks. These limitations are addressed by combining multi-frequency, multi-orientation fringe encoding with a fine-tuned Depth Anything V2 network. The resulting image contains four superimposed fringes (two orientations and two periods), from which the network predicts a coarse metric depth map and the wrapped phase of each carrier. Subsequently, ray-wise phase matching identifies, for each pixel, the depth closest to the coarse estimate that best explains all four phases through the calibrated camera--projector geometry. A neighbour-consistency test identifies reliably unwrapped pixels (the trusted mask), after which the remaining pixels are re-matched. The method is evaluated on illuminated pixels with available reference depth, at a working distance of about 0.35m. On two unseen physical objects, 86.7% of pixels lie within 1mm of the reference (0.3% of the working distance; 6.8% using coarse depth alone), while the mean absolute error (MAE) decreases from 9.3 to 2.5mm (2.7% to 0.7% of the working distance). Of the reconstructed pixels, 91.2% are trusted, with 92.2% within 1mm (median error: 0.03mm), although 7.4% exceed 5mm. New views of training objects achieve 95.8% accuracy within 1mm. The matcher is tuned on four objects without retraining the network. A U-Net trained from scratch achieves comparable accuracy on the unseen objects (89.5%), whereas the pre-trained model performs better on three of the four held-out objects.",
+      "published": "2026-11-30T16:47:57Z",
+      "updated": "2026-11-30T16:47:57Z",
+      "paper_url": "http://arxiv.org/abs/2611.41609v1",
+      "pdf_url": "https://arxiv.org/pdf/2611.41609v1",
+      "categories": [
+        "cs.CV",
+        "cs.LG"
+      ],
+      "seed_topic": "foundation_models_remote_sensing",
+      "matches": [
+        {
+          "topic_id": "glacier_segmentation",
+          "topic_name": "冰川分割与冰湖提取",
+          "score": 0.295,
+          "level": "low",
+          "reason": "关键词命中：U-Net；arXiv 分类重合：cs.CV、cs.LG",
+          "keyword_hits": [
+            "U-Net"
+          ],
+          "llm_reason": "与冰川分割与冰湖提取方向关联很弱：该论文是光学三维测量/条纹投影方法，不涉及遥感影像、冰川边界或冰湖识别；唯一交集是使用了U-Net作为对比基线并属于cs.CV分类，方法本身不可直接迁移到冰川分割任务。"
+        },
+        {
+          "topic_id": "foundation_models_remote_sensing",
+          "topic_name": "遥感基础模型",
+          "score": 0.229,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.CV、cs.LG",
+          "keyword_hits": []
+        },
+        {
+          "topic_id": "change_detection",
+          "topic_name": "遥感变化检测",
+          "score": 0.229,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.CV、cs.LG",
+          "keyword_hits": []
+        },
+        {
+          "topic_id": "remote_sensing_land_use",
+          "topic_name": "遥感土地利用分类",
+          "score": 0.198,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.CV、cs.LG",
+          "keyword_hits": []
+        }
+      ],
+      "best_match": {
+        "topic_id": "glacier_segmentation",
+        "topic_name": "冰川分割与冰湖提取",
+        "score": 0.295,
+        "level": "low",
+        "reason": "关键词命中：U-Net；arXiv 分类重合：cs.CV、cs.LG",
+        "keyword_hits": [
+          "U-Net"
+        ],
+        "llm_reason": "与冰川分割与冰湖提取方向关联很弱：该论文是光学三维测量/条纹投影方法，不涉及遥感影像、冰川边界或冰湖识别；唯一交集是使用了U-Net作为对比基线并属于cs.CV分类，方法本身不可直接迁移到冰川分割任务。"
+      },
+      "chinese_summary": {
+        "problem": "单帧条纹投影轮廓术（SS-FPP）需要从单张图像恢复深度，但存在条纹歧义以及深度网络精度有限的问题。",
+        "method": "将多频、多方向条纹编码（四组叠加条纹）与微调后的 Depth Anything V2 网络结合，由网络预测粗略的度量深度和各载波包裹相位，再通过逐射线相位匹配，在标定相机-投影仪几何下选出最符合四个相位的深度，并用邻域一致性检验生成可信掩膜后对剩余像素重新匹配。",
+        "innovation": "一是把多载波（双方向、双周期）条纹编码与预训练单目深度网络结合，用网络粗深度约束相位匹配的搜索；二是提出逐射线相位匹配加邻域一致性可信掩膜的两阶段策略，先筛出可靠解缠像素再重匹配其余像素；三是匹配器仅需在少量物体上调参而无需重训练网络。",
+        "evidence": "在约0.35m工作距离、两个未见实物上评估：86.7%像素误差在1mm内（仅用粗深度为6.8%），MAE从9.3mm降至2.5mm；91.2%重建像素被标为可信，其中92.2%在1mm内（中位误差0.03mm），但7.4%超过5mm；训练物体新视角1mm内精度95.8%；从头训练的U-Net在未见物体上达89.5%，预训练模型在四个留出物体中的三个上更优。",
+        "limitations": "评估仅限约0.35m工作距离和少量物体，摘要未给出更大尺度、不同材质或强反光场景的结果；7.4%可信像素误差超5mm说明存在局部失效；摘要未说明与现有SS-FPP方法的直接对比，也未报告运行时间与实时性。",
+        "why_relevant": "与冰川分割与冰湖提取方向关联很弱：该论文是光学三维测量/条纹投影方法，不涉及遥感影像、冰川边界或冰湖识别；唯一交集是使用了U-Net作为对比基线并属于cs.CV分类，方法本身不可直接迁移到冰川分割任务。"
+      },
+      "first_seen_at": "2026-12-01T10:20:45.462829+00:00",
+      "last_seen_at": "2026-12-01T10:20:45.462829+00:00",
+      "retained_from_previous_run": false
+    },
+    {
+      "id": "2611.41055v1",
+      "source": "arXiv",
+      "title": "Clustering-Friendly Image Representations via Fusion of Global Semantic and Local Relational Embeddings",
+      "authors": [
+        "Feijiang Li",
+        "Zizheng Jiu",
+        "Yuhua Qian",
+        "Jieting Wang",
+        "Liang Du"
+      ],
+      "summary": "Image-text models such as CLIP provide powerful pre-trained visual features that enable strong zero-shot transfer and have been widely adopted in unsupervised learning. However, for image clustering on specific datasets, representations extracted from foundation models are not always well-suited to the target data distribution, thereby limiting their effectiveness. To address this issue, we propose FSRC, a deep clustering framework that introduces a new paradigm of adapting pretrained representations to unlabeled data structures before optimizing cluster assignments. Specifically, FSRC introduces a Local Relation Encoder (CNN+GAT) to capture relational cues among image patches and generate local relational embeddings, which complement the global semantic embeddings extracted from foundation visual models. These two types of embeddings are integrated through a mutual distillation mechanism that jointly optimizes the global and local clustering heads using distillation, alignment, and entropy losses, promoting consistency and enhancing representational separability. Based on the fused representations, a lightweight clustering classifier is trained with cross-entropy and entropy losses to generate and iteratively refine pseudo-labels, yielding the final clustering assignments. Extensive experiments on 18 benchmark datasets demonstrate that modeling local relational information significantly improves representation separability, as measured by triplet accuracy. FSRC achieves state-of-the-art clustering performance with strong stability across 7 different visual models. Project page: https://zizhjiu.github.io/FSRCPage/",
+      "published": "2026-11-30T12:35:00Z",
+      "updated": "2026-11-30T12:35:00Z",
+      "paper_url": "http://arxiv.org/abs/2611.41055v1",
+      "pdf_url": "https://arxiv.org/pdf/2611.41055v1",
+      "categories": [
+        "cs.CV",
+        "cs.LG"
+      ],
+      "seed_topic": "foundation_models_remote_sensing",
+      "matches": [
+        {
+          "topic_id": "remote_sensing_land_use",
+          "topic_name": "遥感土地利用分类",
+          "score": 0.292,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.CV、cs.LG",
+          "keyword_hits": [],
+          "llm_reason": "论文属于计算机视觉与深度学习方向的图像表示学习与无监督聚类，与研究方向中的深度学习方法有方法论关联，但其应用场景为通用图像聚类，未直接涉及遥感土地利用分类、语义分割或遥感模态，因此相关性有限。"
+        },
+        {
+          "topic_id": "foundation_models_remote_sensing",
+          "topic_name": "遥感基础模型",
+          "score": 0.269,
+          "level": "low",
+          "reason": "关键词命中：foundation model；arXiv 分类重合：cs.CV、cs.LG",
+          "keyword_hits": [
+            "foundation model"
+          ]
+        },
+        {
+          "topic_id": "change_detection",
+          "topic_name": "遥感变化检测",
+          "score": 0.229,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.CV、cs.LG",
+          "keyword_hits": []
+        },
+        {
+          "topic_id": "glacier_segmentation",
+          "topic_name": "冰川分割与冰湖提取",
+          "score": 0.198,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.CV、cs.LG",
+          "keyword_hits": []
+        }
+      ],
+      "best_match": {
+        "topic_id": "remote_sensing_land_use",
+        "topic_name": "遥感土地利用分类",
+        "score": 0.292,
+        "level": "low",
+        "reason": "arXiv 分类重合：cs.CV、cs.LG",
+        "keyword_hits": [],
+        "llm_reason": "论文属于计算机视觉与深度学习方向的图像表示学习与无监督聚类，与研究方向中的深度学习方法有方法论关联，但其应用场景为通用图像聚类，未直接涉及遥感土地利用分类、语义分割或遥感模态，因此相关性有限。"
+      },
+      "chinese_summary": {
+        "problem": "论文要解决的问题是：从CLIP等基础视觉模型提取的图像表示在特定数据集上并不总能很好地适配目标数据分布，从而限制了无监督图像聚类的效果。",
+        "method": "论文提出FSRC深度聚类框架，先用局部关系编码器（CNN+GAT）捕捉图像块之间的关系嵌入，再与基础视觉模型的全局语义嵌入通过互蒸馏机制融合，最后基于融合表示训练轻量聚类分类器并迭代优化伪标签。",
+        "innovation": "提出在优化聚类分配之前先将预训练表示适配到无标签数据结构的聚类新范式；引入局部关系编码器建模图像块间关系以补充全局语义嵌入；通过互蒸馏机制联合优化全局与局部聚类头，提升表示的可分性与一致性。",
+        "evidence": "摘要称在18个基准数据集上进行了实验，局部关系建模显著提升了以三元组准确率衡量的表示可分性，FSRC在7种不同视觉模型上取得state-of-the-art聚类性能且稳定性强；但摘要未给出具体数据集名称、数值指标或消融细节。",
+        "limitations": "摘要未说明实验数据集是否涉及遥感影像；方法面向通用图像聚类，未涉及多光谱、高光谱或SAR等遥感特有模态；局部关系编码器基于图像块，对大幅面高分辨率遥感影像的可扩展性需阅读全文确认；具体性能数值与对比方法需查证原文。",
+        "why_relevant": "论文属于计算机视觉与深度学习方向的图像表示学习与无监督聚类，与研究方向中的深度学习方法有方法论关联，但其应用场景为通用图像聚类，未直接涉及遥感土地利用分类、语义分割或遥感模态，因此相关性有限。"
+      },
+      "first_seen_at": "2026-12-01T10:20:45.462829+00:00",
+      "last_seen_at": "2026-12-01T10:20:45.462829+00:00",
+      "retained_from_previous_run": false
+    },
+    {
       "id": "2611.32718v1",
       "source": "arXiv",
       "title": "Seeing to Drive on a Single Board: Attention-Free Depth for Onboard Robot Navigation",
@@ -5193,6 +6264,89 @@
       "retained_from_previous_run": true
     },
     {
+      "id": "2611.41168v1",
+      "source": "arXiv",
+      "title": "Industrial Artificial Intelligence for Seismic Signal Processing: Advances, Design Principles, and Future Directions",
+      "authors": [
+        "Zhitong Cheng",
+        "Qi Liu",
+        "Wei Gao",
+        "Tianxiang Gao",
+        "Peng Hu",
+        "Jianwei Ma"
+      ],
+      "summary": "Broadband, wide-azimuth, high-density acquisition provides broader frequency and azimuthal coverage and denser spatial sampling of the seismic wavefield. The challenge for artificial intelligence (AI) is to exploit these observations while preserving the information required by each processing task. We review advances in data-driven AI from 2012 to 2026 across trace interpolation, source deblending, multiple attenuation, noise attenuation, and first-break picking. Across these tasks, the quantities being estimated and the available reference data shape both supervision and evaluation; under a common 50% random missing-trace protocol, top-three interpolation methods show no overlap between synthetic and field data. Because agreement with training labels or aggregate benchmark scores does not ensure preservation of reflection phase, bandwidth, or directional amplitudes, input organization, wavefield representation, and learning objectives should be developed jointly around the wavefield relationships needed for subsequent processing and interpretation. Gather5D illustrates these design choices in five-dimensional regularization through target-conditioned selection of acquired traces and self-supervised training across multiple gap geometries. Multi-gap training improves synthetic waveform recovery over random withholding, while field results show reflections extending across an offset gap in prestack gathers and corresponding events in consistently processed stacks. We identify physics-informed multidimensional learning, open benchmarks spanning acquisition to interpretation, transferable foundation models, and AI agents with traceable processing decisions as priorities for industrial seismic AI.",
+      "published": "2026-11-30T13:30:29Z",
+      "updated": "2026-11-30T13:30:29Z",
+      "paper_url": "http://arxiv.org/abs/2611.41168v1",
+      "pdf_url": "https://arxiv.org/pdf/2611.41168v1",
+      "categories": [
+        "cs.AI"
+      ],
+      "seed_topic": "foundation_models_remote_sensing",
+      "matches": [
+        {
+          "topic_id": "foundation_models_remote_sensing",
+          "topic_name": "遥感基础模型",
+          "score": 0.283,
+          "level": "low",
+          "reason": "关键词命中：foundation model、SAM；arXiv 分类重合：cs.AI",
+          "keyword_hits": [
+            "foundation model",
+            "SAM"
+          ],
+          "llm_reason": "论文在综述中明确将可迁移基础模型列为工业地震AI的优先方向，且基础匹配信息显示关键词命中foundation model与SAM；但论文核心是地震信号处理的AI方法综述，并非遥感视觉基础模型或SAM/GeoSAM的直接研究，与遥感基础模型方向仅有概念层面的弱关联。"
+        },
+        {
+          "topic_id": "remote_sensing_land_use",
+          "topic_name": "遥感土地利用分类",
+          "score": 0.031,
+          "level": "low",
+          "reason": "文本语义与方向描述存在弱相关，需要人工复核。",
+          "keyword_hits": []
+        },
+        {
+          "topic_id": "change_detection",
+          "topic_name": "遥感变化检测",
+          "score": 0.031,
+          "level": "low",
+          "reason": "文本语义与方向描述存在弱相关，需要人工复核。",
+          "keyword_hits": []
+        },
+        {
+          "topic_id": "glacier_segmentation",
+          "topic_name": "冰川分割与冰湖提取",
+          "score": 0.0,
+          "level": "low",
+          "reason": "文本语义与方向描述存在弱相关，需要人工复核。",
+          "keyword_hits": []
+        }
+      ],
+      "best_match": {
+        "topic_id": "foundation_models_remote_sensing",
+        "topic_name": "遥感基础模型",
+        "score": 0.283,
+        "level": "low",
+        "reason": "关键词命中：foundation model、SAM；arXiv 分类重合：cs.AI",
+        "keyword_hits": [
+          "foundation model",
+          "SAM"
+        ],
+        "llm_reason": "论文在综述中明确将可迁移基础模型列为工业地震AI的优先方向，且基础匹配信息显示关键词命中foundation model与SAM；但论文核心是地震信号处理的AI方法综述，并非遥感视觉基础模型或SAM/GeoSAM的直接研究，与遥感基础模型方向仅有概念层面的弱关联。"
+      },
+      "chinese_summary": {
+        "problem": "论文关注工业地震信号处理中如何利用宽带、宽方位、高密度采集数据，在道插值、震源去混叠、多次波压制、噪声衰减和初至拾取等任务中，让数据驱动的人工智能在估计目标量时保留后续处理与解释所需的信息。",
+        "method": "论文综述了2012至2026年地震信号处理的数据驱动AI进展，归纳出监督与评估受估计量和参考数据形态影响，并提出围绕波场关系联合设计输入组织、波场表示和学习目标；以Gather5D为例，通过目标条件选择已采集道和跨多种缺失几何的自监督训练实现五维规则化。",
+        "innovation": "一是系统梳理多个地震处理任务中AI方法在监督信号与评估协议上的差异，并指出合成数据与野外数据在统一50%随机缺道协议下排名前三的插值方法无重叠；二是提出输入组织、波场表示与学习目标应围绕后续处理解释所需的波场关系协同设计；三是给出Gather5D的目标条件道选择和跨缺失几何自监督训练方案，并指出物理信息多维学习、开放基准、可迁移基础模型和可追溯AI代理等未来方向。",
+        "evidence": "摘要报告了在统一50%随机缺道协议下，合成数据与野外数据上排名前三的插值方法无重叠；Gather5D的多缺失几何训练相比随机扣道改善了合成波形恢复，野外结果显示叠前道集中反射跨过偏移距缺口延伸，并在一致处理的叠加剖面中出现对应同相轴。",
+        "limitations": "摘要未给出具体定量指标、数据集规模、对比方法清单和统计显著性，Gather5D的野外验证范围与泛化能力需阅读全文确认；论文为综述性质，所提设计原则和未来方向多为框架性建议，缺乏统一实验验证。",
+        "why_relevant": "论文在综述中明确将可迁移基础模型列为工业地震AI的优先方向，且基础匹配信息显示关键词命中foundation model与SAM；但论文核心是地震信号处理的AI方法综述，并非遥感视觉基础模型或SAM/GeoSAM的直接研究，与遥感基础模型方向仅有概念层面的弱关联。"
+      },
+      "first_seen_at": "2026-12-01T10:20:45.462829+00:00",
+      "last_seen_at": "2026-12-01T10:20:45.462829+00:00",
+      "retained_from_previous_run": false
+    },
+    {
       "id": "2611.30016v1",
       "source": "arXiv",
       "title": "ReplaySAM: Zero-Shot 3D Particle-Pack Segmentation with SAM 2",
@@ -5273,6 +6427,85 @@
       "first_seen_at": "2026-11-24T05:42:42.888632+00:00",
       "last_seen_at": "2026-11-24T05:42:42.888632+00:00",
       "retained_from_previous_run": true
+    },
+    {
+      "id": "2611.41576v1",
+      "source": "arXiv",
+      "title": "Generative Models are Generalist Multi-Task Dense Predictors",
+      "authors": [
+        "Yangyang Xu",
+        "Yingjie Wang",
+        "Xi Ye",
+        "Jun Zhu"
+      ],
+      "summary": "Transferring pretrained video generators to dense perception involves a central design choice: how to expose their learned representations to multi-task dense predictions. A common approach is to share not only the generative backbone but also its synthesis output space, casting semantic segmentation, metric depth, surface normals, and boundary detection as a unified reconstruction problem. We investigate how task-specific prediction heads can jointly use the internal transformer features and output latents of a shared pretrained video generator. Motivated by this observation, we introduce \\method{}, a framework that adapts a pretrained video generator into a generalist dense predictor through supervised task-specific adaptation. Each task is equipped with a lightweight low-rank adapter and a task-specific prediction head, enabling diverse dense outputs without forcing them into a common generative space. Each prediction head fuses pre-projection transformer features with the predicted latent and produces task-specific dense outputs. Experiments on NYUD-v2, PASCAL-Context, and Cityscapes demonstrate the effectiveness of our framework across diverse dense prediction tasks. These results highlight the potential of pretrained video generators for multi-task scene understanding. We believe our approach advances the use of pretrained video generators for multi-task dense predictions.",
+      "published": "2026-11-30T16:37:06Z",
+      "updated": "2026-11-30T16:37:06Z",
+      "paper_url": "http://arxiv.org/abs/2611.41576v1",
+      "pdf_url": "https://arxiv.org/pdf/2611.41576v1",
+      "categories": [
+        "cs.CV"
+      ],
+      "seed_topic": "remote_sensing_land_use",
+      "matches": [
+        {
+          "topic_id": "remote_sensing_land_use",
+          "topic_name": "遥感土地利用分类",
+          "score": 0.28,
+          "level": "low",
+          "reason": "关键词命中：semantic segmentation；arXiv 分类重合：cs.CV",
+          "keyword_hits": [
+            "semantic segmentation"
+          ],
+          "llm_reason": "论文涉及语义分割这一遥感土地利用分类常用技术，且多任务稠密预测框架可潜在用于遥感场景中的地物分割、边界提取等任务；但摘要未涉及多光谱、高分辨率或SAR遥感，也未在遥感数据集上验证，因此相关性有限。"
+        },
+        {
+          "topic_id": "change_detection",
+          "topic_name": "遥感变化检测",
+          "score": 0.208,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.CV",
+          "keyword_hits": []
+        },
+        {
+          "topic_id": "foundation_models_remote_sensing",
+          "topic_name": "遥感基础模型",
+          "score": 0.177,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.CV",
+          "keyword_hits": []
+        },
+        {
+          "topic_id": "glacier_segmentation",
+          "topic_name": "冰川分割与冰湖提取",
+          "score": 0.146,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.CV",
+          "keyword_hits": []
+        }
+      ],
+      "best_match": {
+        "topic_id": "remote_sensing_land_use",
+        "topic_name": "遥感土地利用分类",
+        "score": 0.28,
+        "level": "low",
+        "reason": "关键词命中：semantic segmentation；arXiv 分类重合：cs.CV",
+        "keyword_hits": [
+          "semantic segmentation"
+        ],
+        "llm_reason": "论文涉及语义分割这一遥感土地利用分类常用技术，且多任务稠密预测框架可潜在用于遥感场景中的地物分割、边界提取等任务；但摘要未涉及多光谱、高分辨率或SAR遥感，也未在遥感数据集上验证，因此相关性有限。"
+      },
+      "chinese_summary": {
+        "problem": "论文研究如何将预训练视频生成器适配为多任务稠密预测器，核心问题是任务特定预测头应如何联合利用共享生成器的内部Transformer特征与输出潜变量，而非强制所有任务共享同一生成输出空间。",
+        "method": "提出一种框架，为每个任务配备轻量低秩适配器和任务特定预测头，每个预测头融合投影前的Transformer特征与预测潜变量，生成任务特定的稠密输出，从而将预训练视频生成器通过监督式任务特定适配转为通用稠密预测器。",
+        "innovation": "一是避免将所有稠密预测任务统一为单一重建问题，允许各任务脱离共同生成空间；二是让任务预测头同时利用内部Transformer特征和输出潜变量；三是用低秩适配器实现轻量任务特定适配，复用预训练视频生成器。",
+        "evidence": "摘要称在NYUD-v2、PASCAL-Context和Cityscapes上进行了实验，覆盖语义分割、度量深度、表面法线和边界检测等稠密预测任务，并报告框架有效性；但未给出具体数值、对比基线或消融细节，需阅读全文核验。",
+        "limitations": "摘要未说明遥感影像上的实验，所用数据集均为自然场景或城市街景；未给出定量结果和计算成本；视频生成器预训练数据与遥感域差异可能影响迁移；低秩适配器与预测头的具体结构、训练策略需全文确认。",
+        "why_relevant": "论文涉及语义分割这一遥感土地利用分类常用技术，且多任务稠密预测框架可潜在用于遥感场景中的地物分割、边界提取等任务；但摘要未涉及多光谱、高分辨率或SAR遥感，也未在遥感数据集上验证，因此相关性有限。"
+      },
+      "first_seen_at": "2026-12-01T10:20:45.462829+00:00",
+      "last_seen_at": "2026-12-01T10:20:45.462829+00:00",
+      "retained_from_previous_run": false
     },
     {
       "id": "2611.33842v1",
@@ -5596,6 +6829,253 @@
       "retained_from_previous_run": true
     },
     {
+      "id": "2611.41588v1",
+      "source": "arXiv",
+      "title": "Don't Forecast the Noise: Latent-Space Pretraining for Time-Series Foundation Models",
+      "authors": [
+        "Jeremy Sylvain Cochoy"
+      ],
+      "summary": "Current time-series foundation models forecast in value space, following the language-modelling recipe of next-token prediction. Because the observed series is one realisation of a stochastic process, a value-space loss trains the model against targets that carry intrinsic noise that no model can predict. We propose Latent Forecasting, a training framework in which a patch embedding, an encoder and a causal forecaster are trained jointly to predict the next patch in latent space. The forecasts align with the latents of an EMA teacher, a contrastive loss separates the latents of different patches and series, and the SIGReg regulariser prevents the collapse of the latents. The framework is decoupled from the choice of encoder and forecaster architecture. A small head, trained on the frozen model, maps the latent forecasts back to values. We train and evaluate on GIFT-Eval. We demonstrate the feasibility of training a forecasting model in latent space only. The downstream forecast in value space matches the performance of a value-space model trained with the rest of our recipe. After training on about 20% of the GIFT-Eval pretraining corpus, our model scores a GM-MASE of 0.93. A Moirai-style value-space model of a similar size scores 0.94.",
+      "published": "2026-11-30T16:39:58Z",
+      "updated": "2026-11-30T16:39:58Z",
+      "paper_url": "http://arxiv.org/abs/2611.41588v1",
+      "pdf_url": "https://arxiv.org/pdf/2611.41588v1",
+      "categories": [
+        "cs.LG",
+        "cs.AI"
+      ],
+      "seed_topic": "foundation_models_remote_sensing",
+      "matches": [
+        {
+          "topic_id": "foundation_models_remote_sensing",
+          "topic_name": "遥感基础模型",
+          "score": 0.269,
+          "level": "low",
+          "reason": "关键词命中：foundation model；arXiv 分类重合：cs.AI、cs.LG",
+          "keyword_hits": [
+            "foundation model"
+          ],
+          "llm_reason": "该论文属于基础模型预训练方法论，涉及自监督/隐空间预训练与基础模型训练范式，与研究方向中 foundation model、self-supervised learning 的关键词有概念关联；但它面向通用时间序列，不涉及遥感数据、视觉基础模型、SAM/GeoSAM 或多模态遥感，因此与遥感基础模型的直接相关性较低。"
+        },
+        {
+          "topic_id": "remote_sensing_land_use",
+          "topic_name": "遥感土地利用分类",
+          "score": 0.083,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.LG",
+          "keyword_hits": []
+        },
+        {
+          "topic_id": "glacier_segmentation",
+          "topic_name": "冰川分割与冰湖提取",
+          "score": 0.083,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.LG",
+          "keyword_hits": []
+        },
+        {
+          "topic_id": "change_detection",
+          "topic_name": "遥感变化检测",
+          "score": 0.083,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.LG",
+          "keyword_hits": []
+        }
+      ],
+      "best_match": {
+        "topic_id": "foundation_models_remote_sensing",
+        "topic_name": "遥感基础模型",
+        "score": 0.269,
+        "level": "low",
+        "reason": "关键词命中：foundation model；arXiv 分类重合：cs.AI、cs.LG",
+        "keyword_hits": [
+          "foundation model"
+        ],
+        "llm_reason": "该论文属于基础模型预训练方法论，涉及自监督/隐空间预训练与基础模型训练范式，与研究方向中 foundation model、self-supervised learning 的关键词有概念关联；但它面向通用时间序列，不涉及遥感数据、视觉基础模型、SAM/GeoSAM 或多模态遥感，因此与遥感基础模型的直接相关性较低。"
+      },
+      "chinese_summary": {
+        "problem": "当前时间序列基础模型沿用语言模型下一词预测的思路，在数值空间直接预测未来值；但观测序列只是随机过程的一次实现，数值空间损失会让模型去拟合无法预测的内在噪声。",
+        "method": "提出 Latent Forecasting 训练框架：联合训练 patch embedding、编码器和因果预测器，在隐空间预测下一个 patch；预测对齐 EMA 教师的隐表示，用对比损失分离不同 patch 与序列的隐表示，并用 SIGReg 正则防止隐空间坍缩；框架与编码器、预测器架构解耦，另用小型 head 在冻结模型上把隐空间预测映射回数值。",
+        "innovation": "将时间序列基础模型的预训练目标从数值空间下一值预测迁移到隐空间下一 patch 预测，从训练目标层面规避不可预测噪声；引入 EMA 教师对齐、对比损失与 SIGReg 正则的组合来稳定隐空间预训练并防止坍缩；框架与具体编码器、预测器架构解耦，并通过冻结模型上的小型 head 完成隐空间到数值空间的回映射。",
+        "evidence": "摘要给出在 GIFT-Eval 上的实验：仅用约 20% 的 GIFT-Eval 预训练语料训练后，模型 GM-MASE 为 0.93；同规模 Moirai 风格数值空间模型为 0.94；并称在数值空间的下游预测性能与使用其余相同训练配方的数值空间模型相当。摘要未给出完整语料训练结果、消融细节或统计显著性。",
+        "limitations": "摘要仅报告约 20% 预训练语料下的单一 GM-MASE 对比，未说明全量训练后的表现、与更多基线模型的比较、各正则与对比损失组分的消融，也未说明隐空间预测回映射带来的额外误差；需阅读全文确认实验规模、数据集覆盖与可复现性。",
+        "why_relevant": "该论文属于基础模型预训练方法论，涉及自监督/隐空间预训练与基础模型训练范式，与研究方向中 foundation model、self-supervised learning 的关键词有概念关联；但它面向通用时间序列，不涉及遥感数据、视觉基础模型、SAM/GeoSAM 或多模态遥感，因此与遥感基础模型的直接相关性较低。"
+      },
+      "first_seen_at": "2026-12-01T10:20:45.462829+00:00",
+      "last_seen_at": "2026-12-01T10:20:45.462829+00:00",
+      "retained_from_previous_run": false
+    },
+    {
+      "id": "2611.41507v1",
+      "source": "arXiv",
+      "title": "RoboNoid: Scaling Humanoid Intelligence through Agentic Composition and Adaptation",
+      "authors": [
+        "Yu Bai",
+        "Ziyi Bai",
+        "Ming-Ming Yu",
+        "Chaojie Li",
+        "Chaoyi Xu",
+        "Jintao Li",
+        "Siqi Li",
+        "Boyu Li",
+        "Xinrun Xu",
+        "Shuyi Lin",
+        "Heng Wang",
+        "Zhiwei Yu",
+        "Börje F. Karlsson"
+      ],
+      "summary": "Despite considerable advances in robotics and foundation models, there is still limited understanding of what data, representations, and architectures are necessary for general-purpose humanoid intelligence. Addressing this challenge requires studying humanoids as autonomous systems operating in realistic settings, rather than merely as collections of individually learned tasks. RoboNoid investigates scalable humanoid intelligence that meets the demands of dynamic real-world environments. Our approach is grounded in two complementary principles: reducing the constraints on data acquisition and reducing the reliance on precision and predictability during execution. The former motivates an RGB-centric approach to learning, making use of visual data that can be acquired at scale across diverse sources and embodiments. The latter calls for agents capable of adapting not only to unfamiliar environments and tasks, but also to noisy observations, imperfect execution, and their own mistakes. Situated experience is essential both to improving individual capabilities and to understanding how they should work together. To this end, we propose a composable agent architecture that allows capabilities to be independently developed, jointly evaluated, and progressively co-evolved. Realistic end-to-end scenarios bringing together locomotion, manipulation, physical reasoning, and human interaction expose challenges that are difficult to anticipate through isolated, task-specific experiments. This report presents the resulting architecture, empirical findings from complementary investigations, and open challenges that inform its evolution.",
+      "published": "2026-11-30T16:08:44Z",
+      "updated": "2026-11-30T16:08:44Z",
+      "paper_url": "http://arxiv.org/abs/2611.41507v1",
+      "pdf_url": "https://arxiv.org/pdf/2611.41507v1",
+      "categories": [
+        "cs.RO",
+        "cs.AI",
+        "cs.CV"
+      ],
+      "seed_topic": "foundation_models_remote_sensing",
+      "matches": [
+        {
+          "topic_id": "foundation_models_remote_sensing",
+          "topic_name": "遥感基础模型",
+          "score": 0.269,
+          "level": "low",
+          "reason": "关键词命中：foundation model；arXiv 分类重合：cs.AI、cs.CV",
+          "keyword_hits": [
+            "foundation model"
+          ],
+          "llm_reason": "论文涉及 foundation model 与视觉中心学习，且 arXiv 分类包含 cs.CV、cs.AI，与视觉基础模型主题有概念层面的弱关联；但其应用领域为人形机器人与具身智能，不涉及遥感、SAM、GeoSAM、多模态遥感或地球观测基础模型，因此与遥感基础模型方向的实际相关性较低。"
+        },
+        {
+          "topic_id": "remote_sensing_land_use",
+          "topic_name": "遥感土地利用分类",
+          "score": 0.146,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.CV",
+          "keyword_hits": []
+        },
+        {
+          "topic_id": "glacier_segmentation",
+          "topic_name": "冰川分割与冰湖提取",
+          "score": 0.083,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.CV",
+          "keyword_hits": []
+        },
+        {
+          "topic_id": "change_detection",
+          "topic_name": "遥感变化检测",
+          "score": 0.083,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.CV",
+          "keyword_hits": []
+        }
+      ],
+      "best_match": {
+        "topic_id": "foundation_models_remote_sensing",
+        "topic_name": "遥感基础模型",
+        "score": 0.269,
+        "level": "low",
+        "reason": "关键词命中：foundation model；arXiv 分类重合：cs.AI、cs.CV",
+        "keyword_hits": [
+          "foundation model"
+        ],
+        "llm_reason": "论文涉及 foundation model 与视觉中心学习，且 arXiv 分类包含 cs.CV、cs.AI，与视觉基础模型主题有概念层面的弱关联；但其应用领域为人形机器人与具身智能，不涉及遥感、SAM、GeoSAM、多模态遥感或地球观测基础模型，因此与遥感基础模型方向的实际相关性较低。"
+      },
+      "chinese_summary": {
+        "problem": "论文关注如何构建面向动态真实环境的可扩展通用人形智能，并试图理解实现这一目标所需的数据、表征与架构。",
+        "method": "论文提出以 RGB 视觉为中心的学习方式，降低对数据采集的约束；同时构建可组合的智能体架构，使各项能力能够独立开发、联合评估并逐步协同演化，并在包含移动、操作、物理推理与人机交互的端到端场景中进行研究。",
+        "innovation": "一是以 RGB 为中心的学习策略，利用可跨多样来源与本体大规模获取的视觉数据，降低数据采集约束；二是提出可组合的智能体架构，支持能力独立开发、联合评估与渐进式协同演化；三是强调智能体需适应陌生环境与任务、噪声观测、不完美执行及自身错误，并通过真实端到端场景暴露孤立任务实验难以预见的问题。",
+        "evidence": "摘要仅说明报告将呈现所得架构、互补研究的实证发现与开放挑战，未给出具体实验数据、量化结果或系统评测指标，因此具体证据不足，需阅读全文确认。",
+        "limitations": "摘要未提供具体数据集、模型规模、评测基准与量化结果；RGB 中心方法在光照、遮挡等视觉退化条件下的鲁棒性未知；可组合架构的实际扩展性与协同演化机制细节需阅读全文确认；与遥感场景的迁移可行性未涉及。",
+        "why_relevant": "论文涉及 foundation model 与视觉中心学习，且 arXiv 分类包含 cs.CV、cs.AI，与视觉基础模型主题有概念层面的弱关联；但其应用领域为人形机器人与具身智能，不涉及遥感、SAM、GeoSAM、多模态遥感或地球观测基础模型，因此与遥感基础模型方向的实际相关性较低。"
+      },
+      "first_seen_at": "2026-12-01T10:20:45.462829+00:00",
+      "last_seen_at": "2026-12-01T10:20:45.462829+00:00",
+      "retained_from_previous_run": false
+    },
+    {
+      "id": "2611.41148v1",
+      "source": "arXiv",
+      "title": "Zero-Shot Long-Term Forecasting in Foundation Models for Non-Autonomous Dynamical Systems",
+      "authors": [
+        "Christoph Jürgen Hemmer",
+        "Florian Plaswig",
+        "Daniel Durstewitz"
+      ],
+      "summary": "Most real world time series (TS) originate from some underlying dynamical system (DS), often with known external drivers or modulating factors like solar cycles or specific events. TS foundation models (TSFMs) can incorporate these drivers as covariates, but they are optimized for short-range forecasts and do not preserve a DS' long-term dynamical properties. By contrast, DS reconstruction (DSR) FMs learn and infer the TS-generating dynamical process, thereby predicting their long-term behavior. Existing DSRFMs are essentially autonomous, however, and do not naturally account for covariate information. Here we show that they can be enhanced by covariates through a simple trick, treating them as additional, driving state variables as in a skew-product conceptualization of non-autonomous DS. With this control-theory-inspired approach, we demonstrate that across multiple covariate TS forecasting tasks, our method matches or sometimes surpasses state-of-the-art TSFMs, without any further modification of the architecture or retraining of the model. We also show that it can recover the limiting behavior (attractors) and forced dynamical regime changes that TSFMs miss. On motion-capture data, only DSRFMs, but not TSFMs, maintain realistic behavior over long time horizons.",
+      "published": "2026-11-30T13:16:08Z",
+      "updated": "2026-11-30T13:16:08Z",
+      "paper_url": "http://arxiv.org/abs/2611.41148v1",
+      "pdf_url": "https://arxiv.org/pdf/2611.41148v1",
+      "categories": [
+        "cs.LG",
+        "cs.AI",
+        "math.DS"
+      ],
+      "seed_topic": "foundation_models_remote_sensing",
+      "matches": [
+        {
+          "topic_id": "foundation_models_remote_sensing",
+          "topic_name": "遥感基础模型",
+          "score": 0.269,
+          "level": "low",
+          "reason": "关键词命中：foundation model；arXiv 分类重合：cs.AI、cs.LG",
+          "keyword_hits": [
+            "foundation model"
+          ],
+          "llm_reason": "论文涉及基础模型（foundation model）与长期预测，与研究方向中的'基础模型'关键词有概念交集；但其对象是时间序列动力系统基础模型，而非遥感视觉基础模型、SAM/GeoSAM或多模态遥感模型，方法与应用场景均不直接对应。"
+        },
+        {
+          "topic_id": "remote_sensing_land_use",
+          "topic_name": "遥感土地利用分类",
+          "score": 0.083,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.LG",
+          "keyword_hits": []
+        },
+        {
+          "topic_id": "glacier_segmentation",
+          "topic_name": "冰川分割与冰湖提取",
+          "score": 0.083,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.LG",
+          "keyword_hits": []
+        },
+        {
+          "topic_id": "change_detection",
+          "topic_name": "遥感变化检测",
+          "score": 0.083,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.LG",
+          "keyword_hits": []
+        }
+      ],
+      "best_match": {
+        "topic_id": "foundation_models_remote_sensing",
+        "topic_name": "遥感基础模型",
+        "score": 0.269,
+        "level": "low",
+        "reason": "关键词命中：foundation model；arXiv 分类重合：cs.AI、cs.LG",
+        "keyword_hits": [
+          "foundation model"
+        ],
+        "llm_reason": "论文涉及基础模型（foundation model）与长期预测，与研究方向中的'基础模型'关键词有概念交集；但其对象是时间序列动力系统基础模型，而非遥感视觉基础模型、SAM/GeoSAM或多模态遥感模型，方法与应用场景均不直接对应。"
+      },
+      "chinese_summary": {
+        "problem": "论文关注时间序列基础模型（TSFMs）在长期预测中无法保持动力系统长期动力学性质，而现有动力系统重建基础模型（DSRFMs）又无法自然纳入外部协变量信息的问题。",
+        "method": "作者提出一种受控制论启发的简单技巧，将协变量视为额外的驱动状态变量，类似非自治动力系统的斜积（skew-product）概念，从而在不修改架构、不重新训练模型的情况下增强DSRFMs以处理协变量时间序列预测。",
+        "innovation": "将非自治动力系统的斜积概念引入DSRFM，使原本自治的DSRFM能通过协变量驱动；无需架构修改或重训练即可匹配甚至超越最先进TSFMs；能够恢复TSFMs遗漏的极限行为（吸引子）和受迫动力学状态变化。",
+        "evidence": "摘要报告在多个协变量时间序列预测任务上，该方法匹配或有时超越最先进TSFMs；能恢复吸引子和受迫动力学状态变化；在运动捕捉数据上，只有DSRFMs而非TSFMs能在长时间跨度上保持真实行为。",
+        "limitations": "摘要未说明具体数据集规模、基线模型清单、定量指标和统计显著性；'简单技巧'的通用性与理论保证需阅读全文确认；方法针对非自治动力系统时间序列，与遥感视觉基础模型的直接迁移性未验证。",
+        "why_relevant": "论文涉及基础模型（foundation model）与长期预测，与研究方向中的'基础模型'关键词有概念交集；但其对象是时间序列动力系统基础模型，而非遥感视觉基础模型、SAM/GeoSAM或多模态遥感模型，方法与应用场景均不直接对应。"
+      },
+      "first_seen_at": "2026-12-01T10:20:45.462829+00:00",
+      "last_seen_at": "2026-12-01T10:20:45.462829+00:00",
+      "retained_from_previous_run": false
+    },
+    {
       "id": "2611.32290v1",
       "source": "arXiv",
       "title": "$ε$-Seg++: Ensembling Across Hierarchy and Training Time for Label-Efficient EM Segmentation",
@@ -5757,6 +7237,90 @@
       "first_seen_at": "2026-11-18T03:17:06.711752+00:00",
       "last_seen_at": "2026-11-18T03:17:06.711752+00:00",
       "retained_from_previous_run": true
+    },
+    {
+      "id": "2611.41462v1",
+      "source": "arXiv",
+      "title": "The Interplay of Demographic Composition and Supervision Budgets in Medical Imaging Foundation Models",
+      "authors": [
+        "Oscar Jimenez-del-Toro",
+        "Gökhan Özbulak",
+        "Dilermando Queiroz Neto",
+        "Roberto Pulvirenti",
+        "Lilian Berton",
+        "Andre Anjos"
+      ],
+      "summary": "Medical imaging foundation models enable data-efficient adaptation to downstream tasks, but the combined effects of demographic training composition and supervision availability remain poorly understood. We investigate how these factors influence adaptation and cross-population generalization by fine-tuning specialist and generalist foundation models on chest X-ray and retinal image classification tasks. Using matched training sample counts and increasing positive-example budgets, we compare younger-only, older-only, and mixed-age training strategies. We identify significant interactions between demographic training composition and positive supervision across all four model-task combinations. On chest X-rays, specialist and generalist models exhibit opposing shifts in the relative effectiveness of younger-only versus older-only training as supervision increases. On retinal images, both models show relative shifts toward older-only training. Comparisons with mixed-age fine-tuning further reveal supervision-dependent trade-offs in demographic data selection. These findings demonstrate that demographic training advantages are not fixed but vary with supervision availability and model-task characteristics, highlighting the importance of jointly considering model choice, training population, and annotation budgets for reliable medical imaging adaptation.",
+      "published": "2026-11-30T15:52:39Z",
+      "updated": "2026-11-30T15:52:39Z",
+      "paper_url": "http://arxiv.org/abs/2611.41462v1",
+      "pdf_url": "https://arxiv.org/pdf/2611.41462v1",
+      "categories": [
+        "cs.CV",
+        "cs.LG"
+      ],
+      "seed_topic": "foundation_models_remote_sensing",
+      "matches": [
+        {
+          "topic_id": "foundation_models_remote_sensing",
+          "topic_name": "遥感基础模型",
+          "score": 0.254,
+          "level": "low",
+          "reason": "关键词命中：foundation model、SAM；arXiv 分类重合：cs.CV、cs.LG",
+          "keyword_hits": [
+            "foundation model",
+            "SAM"
+          ],
+          "llm_reason": "论文涉及基础模型的微调适配与数据高效迁移，与遥感基础模型关注的视觉基础模型适配与监督效率问题在方法论层面相通；但其数据域为医学影像，未涉及遥感、SAM/GeoSAM、多模态遥感或自监督遥感预训练，领域相关性有限。"
+        },
+        {
+          "topic_id": "remote_sensing_land_use",
+          "topic_name": "遥感土地利用分类",
+          "score": 0.229,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.CV、cs.LG",
+          "keyword_hits": []
+        },
+        {
+          "topic_id": "glacier_segmentation",
+          "topic_name": "冰川分割与冰湖提取",
+          "score": 0.198,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.CV、cs.LG",
+          "keyword_hits": []
+        },
+        {
+          "topic_id": "change_detection",
+          "topic_name": "遥感变化检测",
+          "score": 0.198,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.CV、cs.LG",
+          "keyword_hits": []
+        }
+      ],
+      "best_match": {
+        "topic_id": "foundation_models_remote_sensing",
+        "topic_name": "遥感基础模型",
+        "score": 0.254,
+        "level": "low",
+        "reason": "关键词命中：foundation model、SAM；arXiv 分类重合：cs.CV、cs.LG",
+        "keyword_hits": [
+          "foundation model",
+          "SAM"
+        ],
+        "llm_reason": "论文涉及基础模型的微调适配与数据高效迁移，与遥感基础模型关注的视觉基础模型适配与监督效率问题在方法论层面相通；但其数据域为医学影像，未涉及遥感、SAM/GeoSAM、多模态遥感或自监督遥感预训练，领域相关性有限。"
+      },
+      "chinese_summary": {
+        "problem": "论文研究医学影像基础模型在微调适配下游任务时，人口统计学训练构成（年龄分布）与监督预算（正样本标注量）如何共同影响模型适配效果与跨人群泛化能力。",
+        "method": "在胸部X光与视网膜图像分类任务上，对专科与通用基础模型进行微调，采用匹配的训练样本量并逐步增加正样本预算，比较仅年轻、仅年长与混合年龄三种训练策略。",
+        "innovation": "系统考察人口统计学训练构成与监督预算的交互效应，而非单独研究某一因素；在四个模型-任务组合中均发现二者存在显著交互；揭示专科与通用模型在胸部X光上随监督增加呈现相反的人群选择倾向，而视网膜图像上均转向仅年长训练，并给出混合年龄微调的监督依赖权衡。",
+        "evidence": "摘要报告在全部四个模型-任务组合中均识别出人口统计学训练构成与正样本监督之间的显著交互；胸部X光上专科与通用模型随监督增加出现相反的人群相对有效性变化；视网膜图像上两类模型均相对转向仅年长训练；与混合年龄微调的比较显示监督依赖的数据选择权衡。",
+        "limitations": "摘要未说明具体数据集规模、年龄划分阈值、基础模型类型与参数量、统计检验方法与效应量，也未给出绝对性能指标；结论基于胸部X光与视网膜两类医学影像任务，向遥感等其他领域的外推性需阅读全文确认。",
+        "why_relevant": "论文涉及基础模型的微调适配与数据高效迁移，与遥感基础模型关注的视觉基础模型适配与监督效率问题在方法论层面相通；但其数据域为医学影像，未涉及遥感、SAM/GeoSAM、多模态遥感或自监督遥感预训练，领域相关性有限。"
+      },
+      "first_seen_at": "2026-12-01T10:20:45.462829+00:00",
+      "last_seen_at": "2026-12-01T10:20:45.462829+00:00",
+      "retained_from_previous_run": false
     },
     {
       "id": "2611.34112v1",
@@ -6255,6 +7819,175 @@
       "first_seen_at": "2026-11-19T02:54:41.868537+00:00",
       "last_seen_at": "2026-11-19T02:54:41.868537+00:00",
       "retained_from_previous_run": true
+    },
+    {
+      "id": "2611.40626v1",
+      "source": "arXiv",
+      "title": "Class-wise LoRA Anchoring for Continual Post-Training of Open-Vocabulary Detectors",
+      "authors": [
+        "Deokyun Kim",
+        "Giyoung Lee",
+        "Yookyung Kim",
+        "Jihun Cha"
+      ],
+      "summary": "Continual post-training of a vision-language foundation model on a task stream erodes the zero-shot ability acquired in pretraining, a phenomenon known as catastrophic forgetting. We study this in open-vocabulary object detection, whose detectors start from strong zero-shot ability. Parameter-efficient methods mitigate this by training lightweight modules such as LoRA over a frozen backbone, and recent systems organize them into a reusable library of class-specific modules. How the modules in such a library should be optimized as the task sequence progresses is largely unexamined. We propose Class-wise LoRA Anchoring (CLA), a library-aware L2 anchor that keeps each class module close to its task-start state, anchoring a reused module to its consolidated prior and a new module to its low-correlated random initialization. On full-shot ODinW-13, CLA raises post-adaptation zero-shot COCO above the state-of-the-art class-wise library, DitHub, and above the unadapted detector itself, so adaptation stops trading generality for task accuracy, which stays comparable. The gain concentrates on categories never seen during adaptation and comes with a markedly less correlated class library, which makes training-free class unlearning more effective. CLA is most effective in class-incremental regimes that add new categories, and reveals that a retention-adaptation trade-off remains in domain-incremental settings. Source code is available at https://github.com/DeokyunKim/Class-wise_LoRA_Anchoring_Incremental_Learning_VLOD.",
+      "published": "2026-11-30T07:55:17Z",
+      "updated": "2026-11-30T07:55:17Z",
+      "paper_url": "http://arxiv.org/abs/2611.40626v1",
+      "pdf_url": "https://arxiv.org/pdf/2611.40626v1",
+      "categories": [
+        "cs.CV"
+      ],
+      "seed_topic": "foundation_models_remote_sensing",
+      "matches": [
+        {
+          "topic_id": "foundation_models_remote_sensing",
+          "topic_name": "遥感基础模型",
+          "score": 0.248,
+          "level": "low",
+          "reason": "关键词命中：foundation model；arXiv 分类重合：cs.CV",
+          "keyword_hits": [
+            "foundation model"
+          ],
+          "llm_reason": "论文涉及视觉-语言基础模型的持续后训练与参数高效适配（LoRA），与遥感基础模型研究中基础模型适配、自监督/预训练能力保持及多模态模型智能解译相关；但其应用场景为通用开放词汇检测，并非遥感领域，也未涉及SAM/GeoSAM或遥感多模态模型，因此关联偏间接。"
+        },
+        {
+          "topic_id": "remote_sensing_land_use",
+          "topic_name": "遥感土地利用分类",
+          "score": 0.115,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.CV",
+          "keyword_hits": []
+        },
+        {
+          "topic_id": "glacier_segmentation",
+          "topic_name": "冰川分割与冰湖提取",
+          "score": 0.115,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.CV",
+          "keyword_hits": []
+        },
+        {
+          "topic_id": "change_detection",
+          "topic_name": "遥感变化检测",
+          "score": 0.115,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.CV",
+          "keyword_hits": []
+        }
+      ],
+      "best_match": {
+        "topic_id": "foundation_models_remote_sensing",
+        "topic_name": "遥感基础模型",
+        "score": 0.248,
+        "level": "low",
+        "reason": "关键词命中：foundation model；arXiv 分类重合：cs.CV",
+        "keyword_hits": [
+          "foundation model"
+        ],
+        "llm_reason": "论文涉及视觉-语言基础模型的持续后训练与参数高效适配（LoRA），与遥感基础模型研究中基础模型适配、自监督/预训练能力保持及多模态模型智能解译相关；但其应用场景为通用开放词汇检测，并非遥感领域，也未涉及SAM/GeoSAM或遥感多模态模型，因此关联偏间接。"
+      },
+      "chinese_summary": {
+        "problem": "论文研究开放词汇目标检测器在任务流上持续后训练时，视觉-语言基础模型预训练获得的零样本能力会被灾难性遗忘侵蚀的问题，并特别关注类级模块库中的模块应如何随任务序列优化这一尚未被充分考察的环节。",
+        "method": "提出类级LoRA锚定（CLA），一种库感知的L2锚正则：将每个类模块约束在任务起始状态附近，对复用的模块锚定到其已巩固的先验，对新模块锚定到低相关性的随机初始化。",
+        "innovation": "首次系统考察类级LoRA模块库在任务序列推进过程中的优化策略，提出库感知的L2锚定机制；通过区分复用模块与新模块采用不同锚定目标，在保持任务精度的同时提升后适应零样本能力；使类库相关性显著降低，从而提升免训练类遗忘的效果。",
+        "evidence": "在full-shot ODinW-13上，CLA使后适应零样本COCO指标超过最先进的类级库方法DitHub，也超过未适应的检测器本身，任务精度保持可比；增益集中在适应期间未见类别；类库相关性明显降低；在类增量场景最有效，并揭示域增量场景仍存在保持-适应权衡。",
+        "limitations": "摘要未给出具体数值、对比基线细节与消融规模；方法主要针对开放词汇检测的类级LoRA库，是否适用于其他基础模型或更广泛遥感任务需全文确认；域增量场景下权衡仍存在，说明方法并非普遍有效。",
+        "why_relevant": "论文涉及视觉-语言基础模型的持续后训练与参数高效适配（LoRA），与遥感基础模型研究中基础模型适配、自监督/预训练能力保持及多模态模型智能解译相关；但其应用场景为通用开放词汇检测，并非遥感领域，也未涉及SAM/GeoSAM或遥感多模态模型，因此关联偏间接。"
+      },
+      "first_seen_at": "2026-12-01T10:20:45.462829+00:00",
+      "last_seen_at": "2026-12-01T10:20:45.462829+00:00",
+      "retained_from_previous_run": false
+    },
+    {
+      "id": "2611.40560v1",
+      "source": "arXiv",
+      "title": "StarCore: The Model that Dreams the Cybersecurity World",
+      "authors": [
+        "StarCore Team",
+        "Tianyu Cui",
+        "Miao Chen",
+        "Yang Li",
+        "Ziwei Li",
+        "Jiaxin Shi",
+        "Ao Wang",
+        "Shouyi Wang",
+        "Weijie Wu",
+        "Yue Xiao",
+        "Ming Zhu",
+        "Yixiang Zhang",
+        "Qi Li",
+        "Ke Xu"
+      ],
+      "summary": "We present StarCore, a next-generation world model designed to extend the world-model paradigm to cybersecurity. Building upon the capabilities of learning multimedia data in the system world, including code, commands, traffic, and agent traces, StarCore adopts the technique of system state chain learning to significantly improve the performance of understanding and analyzing the dynamic data streams behind diverse network systems. To advance the model in dynamic systems, we implement a new state-chain learning framework for system data that models system states with diverse benign and malicious behaviors and introduces three state-chain supervised fine-tuning tasks for system-world understanding. Furthermore, we propose a novel RL framework based on GRPO algorithms with state-chain rewards that further improves the quality of understanding system state chains and reasoning for security analysis. Through these innovations, StarCore achieves state-of-the-art performance on state chain completion, prediction, and security analysis tasks. Most critically, StarCore demonstrates unprecedented capability in understanding dynamic real-world system information streams, surpassing traditional foundation models that rely on simple QA reasoning for cybersecurity. Code, models, and more information are available at https://github.com/metaordo/StarCore.",
+      "published": "2026-11-30T06:41:09Z",
+      "updated": "2026-11-30T06:41:09Z",
+      "paper_url": "http://arxiv.org/abs/2611.40560v1",
+      "pdf_url": "https://arxiv.org/pdf/2611.40560v1",
+      "categories": [
+        "cs.CR",
+        "cs.AI"
+      ],
+      "seed_topic": "foundation_models_remote_sensing",
+      "matches": [
+        {
+          "topic_id": "foundation_models_remote_sensing",
+          "topic_name": "遥感基础模型",
+          "score": 0.248,
+          "level": "low",
+          "reason": "关键词命中：foundation model；arXiv 分类重合：cs.AI",
+          "keyword_hits": [
+            "foundation model"
+          ],
+          "llm_reason": "论文与研究方向仅在‘foundation model’概念和 cs.AI 分类上有弱关联，研究对象是网络安全系统数据流，不涉及遥感大模型、视觉基础模型、SAM/GeoSAM、多模态遥感或遥感智能解译，因此相关性很低。"
+        },
+        {
+          "topic_id": "remote_sensing_land_use",
+          "topic_name": "遥感土地利用分类",
+          "score": 0.031,
+          "level": "low",
+          "reason": "文本语义与方向描述存在弱相关，需要人工复核。",
+          "keyword_hits": []
+        },
+        {
+          "topic_id": "glacier_segmentation",
+          "topic_name": "冰川分割与冰湖提取",
+          "score": 0.0,
+          "level": "low",
+          "reason": "文本语义与方向描述存在弱相关，需要人工复核。",
+          "keyword_hits": []
+        },
+        {
+          "topic_id": "change_detection",
+          "topic_name": "遥感变化检测",
+          "score": 0.0,
+          "level": "low",
+          "reason": "文本语义与方向描述存在弱相关，需要人工复核。",
+          "keyword_hits": []
+        }
+      ],
+      "best_match": {
+        "topic_id": "foundation_models_remote_sensing",
+        "topic_name": "遥感基础模型",
+        "score": 0.248,
+        "level": "low",
+        "reason": "关键词命中：foundation model；arXiv 分类重合：cs.AI",
+        "keyword_hits": [
+          "foundation model"
+        ],
+        "llm_reason": "论文与研究方向仅在‘foundation model’概念和 cs.AI 分类上有弱关联，研究对象是网络安全系统数据流，不涉及遥感大模型、视觉基础模型、SAM/GeoSAM、多模态遥感或遥感智能解译，因此相关性很低。"
+      },
+      "chinese_summary": {
+        "problem": "论文旨在将世界模型范式扩展到网络安全领域，解决传统基础模型仅依赖简单问答推理、难以理解网络系统背后动态数据流的问题。",
+        "method": "StarCore 学习代码、命令、流量和智能体轨迹等多媒体系统数据，采用系统状态链学习技术，并引入面向系统世界理解的状态链监督微调任务，以及基于 GRPO 算法和状态链奖励的强化学习框架。",
+        "innovation": "一是将世界模型范式系统性地引入网络安全领域，面向代码、命令、流量和智能体轨迹等多源系统数据建模；二是提出系统状态链学习框架，覆盖多样良性行为与恶意行为，并设计三个状态链监督微调任务；三是提出基于 GRPO 的状态链奖励强化学习框架，以提升系统状态链理解与安全分析推理质量。",
+        "evidence": "摘要称其在状态链补全、预测和安全分析任务上取得 state-of-the-art 性能，并称在理解动态真实系统信息流方面超越依赖简单 QA 推理的传统基础模型；但摘要未给出具体数据集、基线、指标数值或消融结果，需阅读全文核验。",
+        "limitations": "摘要未说明模型规模、训练数据来源与规模、评测数据集和对比基线细节，也未说明与遥感或视觉任务的关系；其‘世界模型’与‘基础模型’的具体定义和边界需阅读全文确认。",
+        "why_relevant": "论文与研究方向仅在‘foundation model’概念和 cs.AI 分类上有弱关联，研究对象是网络安全系统数据流，不涉及遥感大模型、视觉基础模型、SAM/GeoSAM、多模态遥感或遥感智能解译，因此相关性很低。"
+      },
+      "first_seen_at": "2026-12-01T10:20:45.462829+00:00",
+      "last_seen_at": "2026-12-01T10:20:45.462829+00:00",
+      "retained_from_previous_run": false
     },
     {
       "id": "2611.34022v1",
@@ -6994,6 +8727,120 @@
       "retained_from_previous_run": true
     },
     {
+      "id": "2611.40926v1",
+      "source": "arXiv",
+      "title": "Youtu-VL 2.0: Unlocking Native Multimodal Intelligence with Modality-Aware Capacity, Routing, and Memory",
+      "authors": [
+        "Qinglong Zhang",
+        "Yun Liu",
+        "Yunjia Xi",
+        "Junru Lu",
+        "Lingfeng Qiao",
+        "Xinyi Dai",
+        "Qianwen Zhang",
+        "Haoyu Cao",
+        "Di Yin",
+        "Qiang Lin",
+        "Xing Sun",
+        "Yinghui Li",
+        "Jiarui Qin",
+        "Yinsong Liu",
+        "Deqiang Jiang",
+        "Yunhang Shen",
+        "Ke Li",
+        "Xin Li",
+        "Yongheng Zhang",
+        "Biao Liu",
+        "Daixian Liu",
+        "Ao Shen",
+        "Xianjie Liu",
+        "Qian Cao",
+        "Xueyan Wu",
+        "Guotao Liang",
+        "Yucheng Zhou",
+        "Hang Zheng",
+        "Renting Rui",
+        "Qingyao Li",
+        "Yanshu Li",
+        "Zhuoshi Pan",
+        "Yingqi Shi",
+        "Jiayi Kuang",
+        "Tianxiang Jiang",
+        "Yilin Long"
+      ],
+      "summary": "We introduce Youtu-VL 2.0, a native multimodal Mixture-of-Experts architecture, and pre-train Youtu-VL2.0-32B-A4B-Base on this design. Visual features from a Qwen3-VL vision transformer enter a shared autoregressive decoder that interleaves KDA and gated DSA layers at a 3:1 ratio. The backbone pairs fixed-size recurrent states with sparsely attended, latent-compressed key-value caches, and four-stream Gated Residual connections regulate information flow across depth. To balance cross-modal fusion with modality-specific specialization, a single token-level modality label coordinates three mechanisms. Specifically, MMoE partitions always-active shared experts by modality while preserving a common routed pool, modality-aware Quantile Balancing regulates routed capacity using independent text and vision bias states without auxiliary losses, and text-selective Engram provides lexical N-gram memory while zeroing lookup residuals at visual positions. We train the model on 15.2T tokens using a multi-stage curriculum that enforces exact per-step vision-language sample quotas per data-parallel rank, scaling to a 256K context window with square-root sample-length reweighting and a warm-up transition to sparse DSA. A co-designed training stack fuses routing, shared-expert packing, and node-local memory lookups, complemented by continuous telemetry and event-triggered loss-spike attribution. Across standard text protocols, continuation-based multimodal benchmarks, and 256K long-context evaluations, Youtu-VL2.0-32B-A4B-Base achieves strong performance.",
+      "published": "2026-11-30T11:13:28Z",
+      "updated": "2026-11-30T11:13:28Z",
+      "paper_url": "http://arxiv.org/abs/2611.40926v1",
+      "pdf_url": "https://arxiv.org/pdf/2611.40926v1",
+      "categories": [
+        "cs.CV",
+        "cs.CL"
+      ],
+      "seed_topic": "foundation_models_remote_sensing",
+      "matches": [
+        {
+          "topic_id": "foundation_models_remote_sensing",
+          "topic_name": "遥感基础模型",
+          "score": 0.233,
+          "level": "low",
+          "reason": "关键词命中：SAM、vision transformer；arXiv 分类重合：cs.CV",
+          "keyword_hits": [
+            "SAM",
+            "vision transformer"
+          ],
+          "llm_reason": "论文涉及视觉 Transformer 与多模态大模型架构，与遥感基础模型和多模态遥感模型方向在技术组件上有交集；但摘要未涉及遥感数据、遥感智能解译、SAM/GeoSAM 或自监督遥感预训练，因此相关性有限。"
+        },
+        {
+          "topic_id": "change_detection",
+          "topic_name": "遥感变化检测",
+          "score": 0.146,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.CV",
+          "keyword_hits": []
+        },
+        {
+          "topic_id": "remote_sensing_land_use",
+          "topic_name": "遥感土地利用分类",
+          "score": 0.083,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.CV",
+          "keyword_hits": []
+        },
+        {
+          "topic_id": "glacier_segmentation",
+          "topic_name": "冰川分割与冰湖提取",
+          "score": 0.083,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.CV",
+          "keyword_hits": []
+        }
+      ],
+      "best_match": {
+        "topic_id": "foundation_models_remote_sensing",
+        "topic_name": "遥感基础模型",
+        "score": 0.233,
+        "level": "low",
+        "reason": "关键词命中：SAM、vision transformer；arXiv 分类重合：cs.CV",
+        "keyword_hits": [
+          "SAM",
+          "vision transformer"
+        ],
+        "llm_reason": "论文涉及视觉 Transformer 与多模态大模型架构，与遥感基础模型和多模态遥感模型方向在技术组件上有交集；但摘要未涉及遥感数据、遥感智能解译、SAM/GeoSAM 或自监督遥感预训练，因此相关性有限。"
+      },
+      "chinese_summary": {
+        "problem": "论文旨在构建一种原生多模态的混合专家（MoE）架构，以在跨模态融合与模态专有特化之间取得平衡，并支持超长上下文（256K）的高效训练与推理。",
+        "method": "视觉特征来自 Qwen3-VL 视觉 Transformer，进入共享自回归解码器，该解码器以 3:1 比例交错 KDA 与门控 DSA 层；通过单一 token 级模态标签协调 MMoE 共享专家划分、模态感知 Quantile Balancing 路由和文本选择性 Engram 记忆，并以多阶段课程在 15.2T token 上预训练。",
+        "innovation": "提出以单一 token 级模态标签统一协调三种机制：MMoE 按模态划分常激活共享专家并保留公共路由池；模态感知 Quantile Balancing 用独立文本/视觉偏置状态调节路由容量且无需辅助损失；文本选择性 Engram 提供词汇 N-gram 记忆并在视觉位置将查找残差置零。此外，骨干将固定大小循环状态与稀疏注意的潜在压缩 KV 缓存结合，并用四流门控残差调节跨深度信息流。",
+        "evidence": "摘要报告在 15.2T token 上以多阶段课程训练，强制每个数据并行 rank 每步精确的视觉-语言样本配额，扩展至 256K 上下文窗口，采用平方根样本长度重加权和向稀疏 DSA 的预热过渡；并称在标准文本协议、基于续写的多模态基准和 256K 长上下文评估上取得强性能，但未给出具体数值。",
+        "limitations": "摘要未提供具体基准分数、与同类模型的定量对比、消融实验细节，也未说明视觉编码器是否冻结或微调、遥感领域适用性；256K 长上下文评估的具体任务和指标需阅读全文确认。",
+        "why_relevant": "论文涉及视觉 Transformer 与多模态大模型架构，与遥感基础模型和多模态遥感模型方向在技术组件上有交集；但摘要未涉及遥感数据、遥感智能解译、SAM/GeoSAM 或自监督遥感预训练，因此相关性有限。"
+      },
+      "first_seen_at": "2026-12-01T10:20:45.462829+00:00",
+      "last_seen_at": "2026-12-01T10:20:45.462829+00:00",
+      "retained_from_previous_run": false
+    },
+    {
       "id": "2611.33915v1",
       "source": "arXiv",
       "title": "SEEK: Self-Evolution through Execution Knowledge for Agentic Robot Manipulation",
@@ -7648,6 +9495,84 @@
       "retained_from_previous_run": true
     },
     {
+      "id": "2611.41003v1",
+      "source": "arXiv",
+      "title": "SPMR: Bridging Set Prediction and Multi-Positive Recognition for Fine-Grained Object Detection in Remote Sensing Images",
+      "authors": [
+        "Wentao Li",
+        "Danpei Zhao",
+        "Bo Yuan",
+        "Tian Li",
+        "Zhenwei Shi"
+      ],
+      "summary": "Fine-grained object detection (FGOD) in remote sensing requires accurate localization and fine-grained recognition under subtle visual differences. Current query-based detectors enable NMS-free inference through one-to-one set prediction, but their sparse positive supervision makes fine-grained recognition difficult. To mitigate this limitation, we propose SPMR, a framework that combines set prediction with multi-positive recognition for remote sensing FGOD. SPMR separates class-agnostic proposal generation from fine-grained recognition and applies different supervision to the two stages. The Sparse Oriented Proposal Network (SOPN) generates sparse class-agnostic oriented proposals and estimates their objectness under one-to-one set supervision. The Query-Aware Refinement Head (QARH) then performs proposal-level fine-grained recognition with quality-aware multi-positive supervision. During inference, Dual-Stage Consensus Scoring (DSCS) fuses the objectness score from SOPN with the fine-grained class score from QARH to produce final predictions without NMS. Experiments on MAR20, ShipRSImageNet, and FAIR1M show that SPMR outperforms representative NMS-free oriented detectors and remains competitive with strong two-stage FGOD methods. Specifically, SPMR obtains 85.82 AP on MAR20, 75.40 AP on ShipRSImageNet, and 52.12 AP on FAIR1M-v2.0. Code is available at: https://github.com/AIRVIC-Lab/SPMR.",
+      "published": "2026-11-30T12:09:40Z",
+      "updated": "2026-11-30T12:09:40Z",
+      "paper_url": "http://arxiv.org/abs/2611.41003v1",
+      "pdf_url": "https://arxiv.org/pdf/2611.41003v1",
+      "categories": [
+        "cs.CV"
+      ],
+      "seed_topic": "remote_sensing_land_use",
+      "matches": [
+        {
+          "topic_id": "change_detection",
+          "topic_name": "遥感变化检测",
+          "score": 0.208,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.CV",
+          "keyword_hits": [],
+          "llm_reason": "该论文属于遥感图像目标检测，与我的遥感变化检测方向仅在遥感图像理解与深度学习检测方法层面相关；其双时相/多时相变化检测、灾害监测、城市扩张监测等核心关注点均未涉及，相关性较低。"
+        },
+        {
+          "topic_id": "remote_sensing_land_use",
+          "topic_name": "遥感土地利用分类",
+          "score": 0.186,
+          "level": "low",
+          "reason": "关键词命中：remote sensing；arXiv 分类重合：cs.CV",
+          "keyword_hits": [
+            "remote sensing"
+          ]
+        },
+        {
+          "topic_id": "glacier_segmentation",
+          "topic_name": "冰川分割与冰湖提取",
+          "score": 0.177,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.CV",
+          "keyword_hits": []
+        },
+        {
+          "topic_id": "foundation_models_remote_sensing",
+          "topic_name": "遥感基础模型",
+          "score": 0.146,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.CV",
+          "keyword_hits": []
+        }
+      ],
+      "best_match": {
+        "topic_id": "change_detection",
+        "topic_name": "遥感变化检测",
+        "score": 0.208,
+        "level": "low",
+        "reason": "arXiv 分类重合：cs.CV",
+        "keyword_hits": [],
+        "llm_reason": "该论文属于遥感图像目标检测，与我的遥感变化检测方向仅在遥感图像理解与深度学习检测方法层面相关；其双时相/多时相变化检测、灾害监测、城市扩张监测等核心关注点均未涉及，相关性较低。"
+      },
+      "chinese_summary": {
+        "problem": "遥感图像细粒度目标检测需在细微视觉差异下同时实现精确定位与细粒度识别，而现有基于查询的检测器采用一对一集合预测导致稀疏正样本监督，使细粒度识别困难。",
+        "method": "提出SPMR框架，将类别无关的候选框生成与细粒度识别分离并施加不同监督：稀疏有向候选网络（SOPN）在一对一集合监督下生成稀疏类别无关有向候选并估计objectness，查询感知精化头（QARH）以质量感知的多正样本监督进行候选级细粒度识别，推理时用双阶段共识评分（DSCS）融合两级分数实现无NMS预测。",
+        "innovation": "一是将类别无关候选生成与细粒度识别解耦为两阶段并分别采用一对一集合监督与多正样本监督，缓解稀疏正监督对细粒度识别的限制；二是提出质量感知的多正样本监督用于候选级细粒度识别；三是提出双阶段共识评分融合objectness与细粒度类别分数，在保持无NMS推理的同时提升精度。",
+        "evidence": "在MAR20、ShipRSImageNet和FAIR1M上实验，SPMR分别取得85.82 AP、75.40 AP和52.12 AP，优于代表性无NMS有向检测器，并与强两阶段细粒度检测方法具有竞争力；代码已开源。",
+        "limitations": "摘要未给出与基线方法的具体对比数值、消融实验细节及各组件贡献的定量分析；多正样本监督的分配策略、DSCS融合方式的具体设计需阅读全文确认；方法针对有向细粒度目标检测，未涉及多时相或变化检测任务。",
+        "why_relevant": "该论文属于遥感图像目标检测，与我的遥感变化检测方向仅在遥感图像理解与深度学习检测方法层面相关；其双时相/多时相变化检测、灾害监测、城市扩张监测等核心关注点均未涉及，相关性较低。"
+      },
+      "first_seen_at": "2026-12-01T10:20:45.462829+00:00",
+      "last_seen_at": "2026-12-01T10:20:45.462829+00:00",
+      "retained_from_previous_run": false
+    },
+    {
       "id": "2611.32424v1",
       "source": "arXiv",
       "title": "One Subspace Is Not Enough: LocalSubspaceAD for Training-Free Few-Shot Anomaly Detection",
@@ -7800,6 +9725,165 @@
       "retained_from_previous_run": true
     },
     {
+      "id": "2611.40662v1",
+      "source": "arXiv",
+      "title": "CATCH: Contact-Aware Trajectory Diffusion for Coupled Hand-Object Reconstruction from Egocentric Video",
+      "authors": [
+        "Sangjun Noh",
+        "Jongwon Kim",
+        "Dongwoo Nam",
+        "Donghyun Hwang",
+        "Kyoobin Lee"
+      ],
+      "summary": "Reconstructing how two hands and a manipulated object move together in 3D is central to understanding hand-object interaction (HOI) and to transferring human manipulation to robots. For robots learning from human videos, the object trajectory is particularly important. While hand estimators already perform well, the object is often occluded by the hands and remains hard to track. Single-frame methods lose consistency when chained over a video. Generative trajectory priors keep the interaction plausible over time, but rely on separate object pose estimators or external contact labels to locate the object. These estimators ignore how hands and objects move together and often fail under such occlusion. We propose CATCH, a diffusion prior that locates the object in egocentric video without an object pose estimator, given the object template, camera trajectory and visible masks. Conditioned on frozen 3D geometry and appearance features from visual foundation models, CATCH refines an off-the-shelf hand track while jointly generating the 6-DoF object trajectory and per-hand contact. A short refinement guided by the sampled contact then aligns this initial estimate with the masks, without an external contact model. CATCH achieves state-of-the-art object pose accuracy on HOT3D while improving its input hand track, and transfers to H2O without fine-tuning. We further demonstrate that its object trajectories more than double the success rate of physics-based robot retargeting over a dedicated object pose estimator. Project page: https://dinnno.github.io/catch",
+      "published": "2026-11-30T08:24:34Z",
+      "updated": "2026-11-30T08:24:34Z",
+      "paper_url": "http://arxiv.org/abs/2611.40662v1",
+      "pdf_url": "https://arxiv.org/pdf/2611.40662v1",
+      "categories": [
+        "cs.CV"
+      ],
+      "seed_topic": "foundation_models_remote_sensing",
+      "matches": [
+        {
+          "topic_id": "foundation_models_remote_sensing",
+          "topic_name": "遥感基础模型",
+          "score": 0.202,
+          "level": "low",
+          "reason": "关键词命中：foundation model、SAM；arXiv 分类重合：cs.CV",
+          "keyword_hits": [
+            "foundation model",
+            "SAM"
+          ],
+          "llm_reason": "论文使用视觉基础模型的冻结特征作为扩散先验条件，属于视觉基础模型在3D手-物交互重建中的应用；但与遥感基础模型、SAM/GeoSAM、多模态遥感或遥感智能解译无直接关系，关键词命中较表面。"
+        },
+        {
+          "topic_id": "remote_sensing_land_use",
+          "topic_name": "遥感土地利用分类",
+          "score": 0.115,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.CV",
+          "keyword_hits": []
+        },
+        {
+          "topic_id": "glacier_segmentation",
+          "topic_name": "冰川分割与冰湖提取",
+          "score": 0.083,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.CV",
+          "keyword_hits": []
+        },
+        {
+          "topic_id": "change_detection",
+          "topic_name": "遥感变化检测",
+          "score": 0.083,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.CV",
+          "keyword_hits": []
+        }
+      ],
+      "best_match": {
+        "topic_id": "foundation_models_remote_sensing",
+        "topic_name": "遥感基础模型",
+        "score": 0.202,
+        "level": "low",
+        "reason": "关键词命中：foundation model、SAM；arXiv 分类重合：cs.CV",
+        "keyword_hits": [
+          "foundation model",
+          "SAM"
+        ],
+        "llm_reason": "论文使用视觉基础模型的冻结特征作为扩散先验条件，属于视觉基础模型在3D手-物交互重建中的应用；但与遥感基础模型、SAM/GeoSAM、多模态遥感或遥感智能解译无直接关系，关键词命中较表面。"
+      },
+      "chinese_summary": {
+        "problem": "论文要解决从第一人称视频中联合重建双手与被操作物体的3D运动轨迹的问题，尤其是物体常被手遮挡、难以跟踪，且现有生成式轨迹先验依赖独立的物体位姿估计器或外部接触标签。",
+        "method": "提出CATCH，一种扩散先验：在给定物体模板、相机轨迹和可见掩码的条件下，以视觉基础模型冻结的3D几何与外观特征为条件，在细化现成手部跟踪结果的同时，联合生成6-DoF物体轨迹与每只手的接触；随后用采样得到的接触引导短程细化，使初始估计与掩码对齐，无需外部接触模型。",
+        "innovation": "1) 无需物体位姿估计器，即可在第一人称视频中定位物体，并联合生成物体6-DoF轨迹与手-物接触；2) 以视觉基础模型的冻结几何与外观特征作为扩散条件，并利用采样接触进行无外部接触模型的掩码对齐细化；3) 在细化物体轨迹的同时改进输入的手部跟踪，并可零样本迁移到H2O。",
+        "evidence": "摘要称在HOT3D上取得state-of-the-art物体位姿精度，同时改进输入手部跟踪；无需微调迁移到H2O；其物体轨迹使基于物理的机器人重定向成功率相比专用物体位姿估计器提升一倍以上。",
+        "limitations": "摘要未给出具体定量指标、数据集规模与消融细节；依赖物体模板、相机轨迹和可见掩码等输入；对视觉基础模型特征的依赖程度、失败场景及计算开销需阅读全文确认。",
+        "why_relevant": "论文使用视觉基础模型的冻结特征作为扩散先验条件，属于视觉基础模型在3D手-物交互重建中的应用；但与遥感基础模型、SAM/GeoSAM、多模态遥感或遥感智能解译无直接关系，关键词命中较表面。"
+      },
+      "first_seen_at": "2026-12-01T10:20:45.462829+00:00",
+      "last_seen_at": "2026-12-01T10:20:45.462829+00:00",
+      "retained_from_previous_run": false
+    },
+    {
+      "id": "2611.40569v1",
+      "source": "arXiv",
+      "title": "Probabilistic Output-Space Multimodal Alignment for Biological Foundation Models",
+      "authors": [
+        "Aurelien Pelissier"
+      ],
+      "summary": "Masked language modeling (MLM) has transformed biological sequence modeling by learning conditional token distributions. However, continuous biological measurements are often modeled through pointwise regression or numerical tokenization, limiting structured probabilistic inference. We introduce Probabilistic Output-Space Multimodal Alignment (POMA), a framework that unifies categorical MLM and mean squared error as special cases of a generalized masked likelihood objective over native observation spaces. By retaining predictive distributions, POMA connects heterogeneous pretrained foundation models through unit-invariant, reference-centered likelihood ratios. The statistical structure of these distributions naturally enables correlation-aware scoring, analytical conditioning, and Bayesian evidence propagation across biological candidates, supporting concurrent prediction, experimental acquisition, and property-conditioned generation. Extensive evaluations across molecules, spectroscopy, protein engineering, antibody design, single-cell multi-omics, and regulatory genomics demonstrate the versatility of this framework. POMA thus establishes native predictive distributions as a reusable interface for multimodal probabilistic reasoning and uncertainty-aware biological discovery.",
+      "published": "2026-11-30T06:50:04Z",
+      "updated": "2026-11-30T06:50:04Z",
+      "paper_url": "http://arxiv.org/abs/2611.40569v1",
+      "pdf_url": "https://arxiv.org/pdf/2611.40569v1",
+      "categories": [
+        "cs.LG",
+        "q-bio.QM"
+      ],
+      "seed_topic": "foundation_models_remote_sensing",
+      "matches": [
+        {
+          "topic_id": "foundation_models_remote_sensing",
+          "topic_name": "遥感基础模型",
+          "score": 0.198,
+          "level": "low",
+          "reason": "关键词命中：foundation model；arXiv 分类重合：cs.LG",
+          "keyword_hits": [
+            "foundation model"
+          ],
+          "llm_reason": "论文属于生物基础模型与多模态概率对齐，仅共享“foundation model”这一泛化概念和 cs.LG 分类，与遥感基础模型、视觉基础模型、SAM/GeoSAM、遥感多模态智能解译无直接方法或数据关联；其概率输出空间对齐思路对多模态遥感融合有间接启发，但相关性较弱。"
+        },
+        {
+          "topic_id": "remote_sensing_land_use",
+          "topic_name": "遥感土地利用分类",
+          "score": 0.146,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.LG",
+          "keyword_hits": []
+        },
+        {
+          "topic_id": "change_detection",
+          "topic_name": "遥感变化检测",
+          "score": 0.115,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.LG",
+          "keyword_hits": []
+        },
+        {
+          "topic_id": "glacier_segmentation",
+          "topic_name": "冰川分割与冰湖提取",
+          "score": 0.083,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.LG",
+          "keyword_hits": []
+        }
+      ],
+      "best_match": {
+        "topic_id": "foundation_models_remote_sensing",
+        "topic_name": "遥感基础模型",
+        "score": 0.198,
+        "level": "low",
+        "reason": "关键词命中：foundation model；arXiv 分类重合：cs.LG",
+        "keyword_hits": [
+          "foundation model"
+        ],
+        "llm_reason": "论文属于生物基础模型与多模态概率对齐，仅共享“foundation model”这一泛化概念和 cs.LG 分类，与遥感基础模型、视觉基础模型、SAM/GeoSAM、遥感多模态智能解译无直接方法或数据关联；其概率输出空间对齐思路对多模态遥感融合有间接启发，但相关性较弱。"
+      },
+      "chinese_summary": {
+        "problem": "生物序列与连续测量数据的建模通常依赖逐点回归或数值分词，难以进行结构化的概率推断，也缺乏统一接口来连接异构的预训练基础模型。",
+        "method": "提出 POMA 框架，将分类式掩码语言建模与均方误差统一为原生观测空间上的广义掩码似然目标；通过保留预测分布，以单位不变、参考中心化的似然比连接异构预训练基础模型，并支持相关性感知打分、解析条件化与贝叶斯证据传播。",
+        "innovation": "一是把分类 MLM 与 MSE 回归统一为广义掩码似然目标的特例，避免数值分词带来的信息损失；二是以预测分布而非点估计作为跨模型对齐接口，实现单位不变、参考中心化的似然比对齐；三是利用分布统计结构支持相关性感知评分、解析条件化和贝叶斯证据传播，从而同时支撑预测、实验采集与属性条件生成。",
+        "evidence": "摘要称在分子、光谱、蛋白质工程、抗体设计、单细胞多组学和调控基因组学上进行了广泛评估，但未给出具体数据集、指标数值或消融结果；理论层面仅说明统一性与似然比性质，缺少可核验的定量证据。",
+        "limitations": "摘要未说明评估所用的具体基准、对比方法与量化提升幅度，需阅读全文确认；方法面向生物观测空间，其似然比对齐在跨模态分布失配或小样本下的稳健性未知；未涉及遥感数据或视觉基础模型，跨领域可迁移性缺乏证据。",
+        "why_relevant": "论文属于生物基础模型与多模态概率对齐，仅共享“foundation model”这一泛化概念和 cs.LG 分类，与遥感基础模型、视觉基础模型、SAM/GeoSAM、遥感多模态智能解译无直接方法或数据关联；其概率输出空间对齐思路对多模态遥感融合有间接启发，但相关性较弱。"
+      },
+      "first_seen_at": "2026-12-01T10:20:45.462829+00:00",
+      "last_seen_at": "2026-12-01T10:20:45.462829+00:00",
+      "retained_from_previous_run": false
+    },
+    {
       "id": "2611.32951v1",
       "source": "arXiv",
       "title": "OmniHarness-RSI: Modality-Aware Harness Evolution for Omnimodal Understanding",
@@ -7880,6 +9964,168 @@
       "first_seen_at": "2026-11-25T04:44:51.709559+00:00",
       "last_seen_at": "2026-11-25T04:44:51.709559+00:00",
       "retained_from_previous_run": true
+    },
+    {
+      "id": "2611.41137v1",
+      "source": "arXiv",
+      "title": "VGGT-Long++: Optimize Scale, Align Geometry, and Adapt Online for Globally Consistent Long-Sequence 3D Reconstruction",
+      "authors": [
+        "Rui Xu",
+        "Kai Deng",
+        "Siyuan Gao",
+        "Yigong Zhang",
+        "Jin Xie"
+      ],
+      "summary": "Extending feed-forward foundation models to long-sequence 3D reconstruction typically relies on registering adjacent overlapping chunks reconstructed independently. However, the same images may yield inconsistent geometric predictions across chunks, causing drift and degrading global reconstruction quality during sequential registration. VGGT-Long mitigates this issue through loop constraints and global Sim(3) optimization. Yet adjacent registration constraints still rely on local overlaps, while joint Sim(3) optimization may allow scale and pose errors to compensate for one another. A single similarity transformation also cannot fully resolve geometric discrepancies between chunks. Motivated by these observations, we propose VGGT-Long++, which extends this framework toward globally consistent long-sequence 3D reconstruction. Specifically, scale-wise graph optimization exploits long-range scale constraints from jointly reconstructed keyframe chunks to refine the registration chain of local chunks. Depth and affine alignment corrects residual geometric discrepancies across registered chunks through layer-wise depth adjustments and chunk-wise affine transformations. Camera-guided online adaptation further combines consistency and epipolar supervision to progressively improve the accuracy and cross-chunk consistency of subsequent predictions. Without additional offline training, VGGT-Long++ achieves state-of-the-art trajectory accuracy using uncalibrated monocular RGB, with average ATE RMSEs of 10.55, 1.41, and 3.59 m on KITTI, Oxford Spires, and VBR, respectively. Further evaluations demonstrate improved dense reconstruction quality and efficient streaming execution.",
+      "published": "2026-11-30T13:10:42Z",
+      "updated": "2026-11-30T13:10:42Z",
+      "paper_url": "http://arxiv.org/abs/2611.41137v1",
+      "pdf_url": "https://arxiv.org/pdf/2611.41137v1",
+      "categories": [
+        "cs.CV",
+        "cs.RO"
+      ],
+      "seed_topic": "foundation_models_remote_sensing",
+      "matches": [
+        {
+          "topic_id": "foundation_models_remote_sensing",
+          "topic_name": "遥感基础模型",
+          "score": 0.19,
+          "level": "low",
+          "reason": "关键词命中：foundation model、SAM；arXiv 分类重合：cs.CV",
+          "keyword_hits": [
+            "foundation model",
+            "SAM"
+          ],
+          "llm_reason": "论文基于前馈基础模型（VGGT类）做长序列三维重建，属于视觉基础模型在三维几何任务上的扩展，与您关注的基础模型、自监督/在线自适应和遥感智能解译中的大场景重建有方法层面的关联；但论文面向通用单目RGB长序列重建，未涉及遥感数据、SAM/GeoSAM或多模态遥感，因此相关性偏间接。"
+        },
+        {
+          "topic_id": "remote_sensing_land_use",
+          "topic_name": "遥感土地利用分类",
+          "score": 0.083,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.CV",
+          "keyword_hits": []
+        },
+        {
+          "topic_id": "glacier_segmentation",
+          "topic_name": "冰川分割与冰湖提取",
+          "score": 0.083,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.CV",
+          "keyword_hits": []
+        },
+        {
+          "topic_id": "change_detection",
+          "topic_name": "遥感变化检测",
+          "score": 0.083,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.CV",
+          "keyword_hits": []
+        }
+      ],
+      "best_match": {
+        "topic_id": "foundation_models_remote_sensing",
+        "topic_name": "遥感基础模型",
+        "score": 0.19,
+        "level": "low",
+        "reason": "关键词命中：foundation model、SAM；arXiv 分类重合：cs.CV",
+        "keyword_hits": [
+          "foundation model",
+          "SAM"
+        ],
+        "llm_reason": "论文基于前馈基础模型（VGGT类）做长序列三维重建，属于视觉基础模型在三维几何任务上的扩展，与您关注的基础模型、自监督/在线自适应和遥感智能解译中的大场景重建有方法层面的关联；但论文面向通用单目RGB长序列重建，未涉及遥感数据、SAM/GeoSAM或多模态遥感，因此相关性偏间接。"
+      },
+      "chinese_summary": {
+        "problem": "论文要解决长序列三维重建中，相邻重叠分块独立重建后配准会产生几何不一致、漂移和全局质量下降的问题，尤其是局部重叠约束不足、联合Sim(3)优化中尺度与位姿误差相互补偿、单一相似变换无法完全消除分块间几何差异。",
+        "method": "提出VGGT-Long++框架：通过尺度图优化利用联合重建关键帧分块的长程尺度约束来精化局部配准链；用逐层深度调整和分块仿射变换进行深度与仿射对齐以校正残余几何差异；并引入相机引导的在线自适应，结合一致性与对极监督逐步改进后续预测。",
+        "innovation": "相对VGGT-Long，一是引入基于联合重建关键帧分块的长程尺度约束进行尺度图优化，而非仅依赖相邻局部重叠；二是用逐层深度调整与分块仿射变换校正配准后残余几何差异，突破单一Sim(3)变换的表达能力；三是提出相机引导的在线自适应，用一致性和对极监督在无需额外离线训练的情况下持续提升后续预测精度与跨块一致性。",
+        "evidence": "摘要给出在KITTI、Oxford Spires、VBR上使用未标定单目RGB的平均ATE RMSE分别为10.55、1.41、3.59米，声称达到最优轨迹精度；并称进一步评估显示稠密重建质量提升和高效流式执行。未给出与基线对比的完整数值表，需阅读全文核验。",
+        "limitations": "摘要未说明尺度图优化与在线自适应的计算开销、对极监督对相机运动模式的依赖、在极端尺度变化或弱重叠场景下的鲁棒性，以及稠密重建质量提升的定量指标；这些需阅读全文确认。",
+        "why_relevant": "论文基于前馈基础模型（VGGT类）做长序列三维重建，属于视觉基础模型在三维几何任务上的扩展，与您关注的基础模型、自监督/在线自适应和遥感智能解译中的大场景重建有方法层面的关联；但论文面向通用单目RGB长序列重建，未涉及遥感数据、SAM/GeoSAM或多模态遥感，因此相关性偏间接。"
+      },
+      "first_seen_at": "2026-12-01T10:20:45.462829+00:00",
+      "last_seen_at": "2026-12-01T10:20:45.462829+00:00",
+      "retained_from_previous_run": false
+    },
+    {
+      "id": "2611.40633v1",
+      "source": "arXiv",
+      "title": "Tractus: Fast Dual-Mode Decision Foundation Models with Temperature-Guided Deliberation",
+      "authors": [
+        "Shaocong Xie",
+        "Zhiming Fang"
+      ],
+      "summary": "Autoregressive decoding incurs sequential latency and token overhead in time-critical decisions, and free-form text lacks calibrated action probabilities. Prior approaches face distinct tradeoffs: single-pass scorers run at fixed depth, disjoint cascades drop KV prefixes across models, and unconditional chain-of-thought decodes traces on routine queries. We introduce Tractus, a 0.8B-9B dual-mode family on Qwen3.5 sharing one checkpoint per scale: Tractus-decision scores candidates in one prefill pass without decoding via a 99.9% smaller readout, while Tractus continues over the same KV prefix into reasoning when needed. Mode selection uses Thermostasis, an analytic mechanism with five constants and zero fitted temperatures combining bounded logit softcapping, shift-invariant centering, an analytic temperature schedule, joint confidence-margin routing, a safety ratchet, and two optional Decision Index 0.3 priors. Within our family under greedy decoding, adaptive deliberation emerges at 4B with Stage-3 RLVR and 32-layer depth: on 8K JevBench-231, Tractus raises 4B accuracy from 76.19% to 88.31% with fewer tokens than unconstrained reasoning and reaches 90.91% at 9B, 3.46 pp below unconstrained reasoning, exiting single-pass on most queries while cutting tokens by 38.1%. Out of distribution at 4B-9B, unit-temperature softcapping yields the lowest tested single-pass wECE, whereas the 2D thermostat raises OOD wECE and serves for triage while cutting 0.8B Stage-1 ID ECE by 58.5%. Tractus-decision leads Decision Index 0.3 Balanced Skill across all four tiers using two 9B priors while trailing Balanced Raw. On the 831-task exploratory suite comparing 3-prompt Tractus to 1-prompt baselines, Tractus-9B resolves over half of queries without decoding at lower latency than Qwen3.5-9B Thinking with zero logit-recovery failures, while Gap-Only routing reaches 92.2% on JevBench-231.",
+      "published": "2026-11-30T08:00:03Z",
+      "updated": "2026-11-30T08:00:03Z",
+      "paper_url": "http://arxiv.org/abs/2611.40633v1",
+      "pdf_url": "https://arxiv.org/pdf/2611.40633v1",
+      "categories": [
+        "cs.AI"
+      ],
+      "seed_topic": "foundation_models_remote_sensing",
+      "matches": [
+        {
+          "topic_id": "foundation_models_remote_sensing",
+          "topic_name": "遥感基础模型",
+          "score": 0.19,
+          "level": "low",
+          "reason": "关键词命中：foundation model、SAM；arXiv 分类重合：cs.AI",
+          "keyword_hits": [
+            "foundation model",
+            "SAM"
+          ],
+          "llm_reason": "匹配度很低：论文属于cs.AI下的高效推理与自适应计算方向，虽在标题中使用'Foundation Models'一词，但内容不涉及遥感、视觉基础模型、SAM/GeoSAM、多模态遥感或自监督遥感预训练，与'遥感基础模型'研究方向仅有术语层面的表面重合。"
+        },
+        {
+          "topic_id": "remote_sensing_land_use",
+          "topic_name": "遥感土地利用分类",
+          "score": 0.0,
+          "level": "low",
+          "reason": "文本语义与方向描述存在弱相关，需要人工复核。",
+          "keyword_hits": []
+        },
+        {
+          "topic_id": "glacier_segmentation",
+          "topic_name": "冰川分割与冰湖提取",
+          "score": 0.0,
+          "level": "low",
+          "reason": "文本语义与方向描述存在弱相关，需要人工复核。",
+          "keyword_hits": []
+        },
+        {
+          "topic_id": "change_detection",
+          "topic_name": "遥感变化检测",
+          "score": 0.0,
+          "level": "low",
+          "reason": "文本语义与方向描述存在弱相关，需要人工复核。",
+          "keyword_hits": []
+        }
+      ],
+      "best_match": {
+        "topic_id": "foundation_models_remote_sensing",
+        "topic_name": "遥感基础模型",
+        "score": 0.19,
+        "level": "low",
+        "reason": "关键词命中：foundation model、SAM；arXiv 分类重合：cs.AI",
+        "keyword_hits": [
+          "foundation model",
+          "SAM"
+        ],
+        "llm_reason": "匹配度很低：论文属于cs.AI下的高效推理与自适应计算方向，虽在标题中使用'Foundation Models'一词，但内容不涉及遥感、视觉基础模型、SAM/GeoSAM、多模态遥感或自监督遥感预训练，与'遥感基础模型'研究方向仅有术语层面的表面重合。"
+      },
+      "chinese_summary": {
+        "problem": "论文针对时间敏感决策中自回归解码带来的顺序延迟与token开销，以及自由文本缺乏校准动作概率的问题，试图在单一模型中同时支持快速单遍打分与按需推理。",
+        "method": "提出Tractus双模式模型族（0.8B-9B，基于Qwen3.5，每规模共享一个checkpoint）：Tractus-decision通过一个缩小99.9%的读出层在一次prefill中打分而不解码，Tractus则在相同KV前缀上继续进入推理；模式选择由Thermostasis解析机制完成，包含有界logit softcapping、平移不变中心化、解析温度调度、联合置信度-边际路由、安全棘轮和两个可选的Decision Index 0.3先验。",
+        "innovation": "一是同一checkpoint、同一KV前缀下统一单遍打分与按需推理两种模式，避免跨模型级联丢失KV前缀；二是用仅含五个常数、零拟合温度的解析式Thermostasis机制做模式路由，替代无条件链式推理；三是引入Decision Index 0.3先验与安全棘轮等组件，在保持单遍退出的同时降低token消耗。",
+        "evidence": "摘要给出可核验结果：在8K JevBench-231上，4B模型准确率从76.19%提升至88.31%且token少于无约束推理，9B达90.91%（低于无约束推理3.46个百分点），多数查询单遍退出、token减少38.1%；分布外4B-9B下单位温度softcapping取得最低单遍wECE，2D thermostat使0.8B Stage-1 ID ECE降低58.5%；Tractus-decision在四个层级上以两个9B先验领先Decision Index 0.3 Balanced Skill但落后Balanced Raw；831任务探索套件中Tractus-9B过半查询无需解码且延迟低于Qwen3.5-9B Thinking、零logit恢复失败，Gap-Only路由在JevBench-231达92.2%。",
+        "limitations": "摘要未说明模型是否涉及遥感或多模态视觉输入，任务均为文本/决策基准（JevBench-231、Decision Index 0.3、831任务探索套件），与遥感基础模型无直接证据关联；'foundation model'与'SAM'仅为关键词字面命中，SAM在此处并非Segment Anything Model；此外多数结果为作者自建基准与家族内对比，缺乏与外部强基线的系统比较，需阅读全文确认泛化性与可复现性。",
+        "why_relevant": "匹配度很低：论文属于cs.AI下的高效推理与自适应计算方向，虽在标题中使用'Foundation Models'一词，但内容不涉及遥感、视觉基础模型、SAM/GeoSAM、多模态遥感或自监督遥感预训练，与'遥感基础模型'研究方向仅有术语层面的表面重合。"
+      },
+      "first_seen_at": "2026-12-01T10:20:45.462829+00:00",
+      "last_seen_at": "2026-12-01T10:20:45.462829+00:00",
+      "retained_from_previous_run": false
     },
     {
       "id": "2611.32859v1",
@@ -8041,6 +10287,95 @@
       "first_seen_at": "2026-11-25T04:44:51.709559+00:00",
       "last_seen_at": "2026-11-25T04:44:51.709559+00:00",
       "retained_from_previous_run": true
+    },
+    {
+      "id": "2611.40617v1",
+      "source": "arXiv",
+      "title": "Gravis: Embodied-Native Pretraining for Generalizable World Action Models",
+      "authors": [
+        "Shuhe Huang",
+        "Hengkai Tan",
+        "Gang Yue",
+        "Chendong Xiang",
+        "Zeyuan Wang",
+        "Xiaolong Liu",
+        "Rongxu Cui",
+        "Xiao Liu",
+        "Jiangfeng Liu",
+        "Zihao Sun",
+        "Chengwen Zhang",
+        "Ruowen Zhao",
+        "Jun Zhu"
+      ],
+      "summary": "Building embodied-native foundation models requires learning both physical dynamics and executable behavior. However, general-purpose video pretraining prioritizes content generation over embodied interaction, while heterogeneous embodiments, action spaces, and camera configurations complicate joint embodied learning. To address these challenges, we introduce Gravis, a two-stage embodied-native pretraining framework that learns visual interaction priors from curated real-world videos and grounds them in executable actions through unified learning from aligned heterogeneous embodied experience. First, we train Gravis-Video from scratch on real-world videos curated for physical continuity and enriched with robot manipulation and egocentric human interactions. We then construct Gravis-WAM and align heterogeneous human and robot data through native multi-view modeling, unified action representations, and explicit embodiment conditioning, retaining the spatial and embodiment-specific context needed for embodied understanding and behavior learning. Gravis-Video achieves the highest mean embodiment consistency on our benchmark and outperforms the evaluated open-weight generators in physical and embodiment consistency, supporting the acquisition of strong embodied priors through embodied-native pretraining. Gravis-WAM demonstrates strong simulated control, direct real-world deployment, and effective real-world multi-task adaptation. Together, these results support learning embodied visual priors and aligning heterogeneous experience as complementary foundations for generalizable robot behavior.",
+      "published": "2026-11-30T07:46:06Z",
+      "updated": "2026-11-30T07:46:06Z",
+      "paper_url": "http://arxiv.org/abs/2611.40617v1",
+      "pdf_url": "https://arxiv.org/pdf/2611.40617v1",
+      "categories": [
+        "cs.RO",
+        "cs.AI"
+      ],
+      "seed_topic": "foundation_models_remote_sensing",
+      "matches": [
+        {
+          "topic_id": "foundation_models_remote_sensing",
+          "topic_name": "遥感基础模型",
+          "score": 0.186,
+          "level": "low",
+          "reason": "关键词命中：foundation model；arXiv 分类重合：cs.AI",
+          "keyword_hits": [
+            "foundation model"
+          ],
+          "llm_reason": "论文涉及基础模型（foundation model）预训练与视觉先验学习，与遥感基础模型在自监督/预训练范式层面有方法论交集；但其面向机器人具身交互与动作生成，不涉及遥感数据、SAM/GeoSAM或多模态遥感解译，领域相关性较弱。"
+        },
+        {
+          "topic_id": "remote_sensing_land_use",
+          "topic_name": "遥感土地利用分类",
+          "score": 0.031,
+          "level": "low",
+          "reason": "文本语义与方向描述存在弱相关，需要人工复核。",
+          "keyword_hits": []
+        },
+        {
+          "topic_id": "change_detection",
+          "topic_name": "遥感变化检测",
+          "score": 0.031,
+          "level": "low",
+          "reason": "文本语义与方向描述存在弱相关，需要人工复核。",
+          "keyword_hits": []
+        },
+        {
+          "topic_id": "glacier_segmentation",
+          "topic_name": "冰川分割与冰湖提取",
+          "score": 0.0,
+          "level": "low",
+          "reason": "文本语义与方向描述存在弱相关，需要人工复核。",
+          "keyword_hits": []
+        }
+      ],
+      "best_match": {
+        "topic_id": "foundation_models_remote_sensing",
+        "topic_name": "遥感基础模型",
+        "score": 0.186,
+        "level": "low",
+        "reason": "关键词命中：foundation model；arXiv 分类重合：cs.AI",
+        "keyword_hits": [
+          "foundation model"
+        ],
+        "llm_reason": "论文涉及基础模型（foundation model）预训练与视觉先验学习，与遥感基础模型在自监督/预训练范式层面有方法论交集；但其面向机器人具身交互与动作生成，不涉及遥感数据、SAM/GeoSAM或多模态遥感解译，领域相关性较弱。"
+      },
+      "chinese_summary": {
+        "problem": "通用视频预训练偏重内容生成而非具身交互，且异构具身形态、动作空间与相机配置使联合具身学习困难；论文旨在构建能同时学习物理动态与可执行行为的具身原生基础模型。",
+        "method": "提出两阶段具身原生预训练框架Gravis：先从筛选的真实世界视频（含机器人操作与第一人称人类交互）从零训练Gravis-Video学习视觉交互先验，再通过原生多视角建模、统一动作表示和显式具身条件对齐异构人-机器人数据，构建Gravis-WAM。",
+        "innovation": "1) 提出具身原生（embodied-native）两阶段预训练范式，将真实视频中的视觉交互先验与可执行动作对齐相结合；2) 通过原生多视角建模、统一动作表示与显式具身条件，统一学习异构人类与机器人具身体验；3) 从零训练面向物理连续性的视频模型，而非依赖通用视频生成预训练。",
+        "evidence": "摘要报告Gravis-Video在其自建基准上取得最高平均具身一致性，并在物理一致性与具身一致性上优于所评估的开源权重生成器；Gravis-WAM展示了仿真控制、真实世界直接部署及真实世界多任务适应能力。具体数值与对比细节摘要未给出。",
+        "limitations": "摘要未提供定量指标、基准规模、对比基线清单及真实世界实验设置细节；自建基准的客观性需阅读全文确认；与遥感领域的关联未在摘要中体现。",
+        "why_relevant": "论文涉及基础模型（foundation model）预训练与视觉先验学习，与遥感基础模型在自监督/预训练范式层面有方法论交集；但其面向机器人具身交互与动作生成，不涉及遥感数据、SAM/GeoSAM或多模态遥感解译，领域相关性较弱。"
+      },
+      "first_seen_at": "2026-12-01T10:20:45.462829+00:00",
+      "last_seen_at": "2026-12-01T10:20:45.462829+00:00",
+      "retained_from_previous_run": false
     },
     {
       "id": "2611.32970v1",
@@ -8285,6 +10620,168 @@
       "retained_from_previous_run": true
     },
     {
+      "id": "2611.40499v1",
+      "source": "arXiv",
+      "title": "A machine learning model to predict proper orbital elements for main-belt asteroid family classification",
+      "authors": [
+        "Yang Shen",
+        "Kavi Dey",
+        "Sam Hadden",
+        "Kathryn Volk",
+        "Daniel Tamayo"
+      ],
+      "summary": "While fragments from asteroid collisions are born on nearly identical orbits, their shared eccentricity and inclination oscillations get out of phase with one another over time. This scrambling makes it hard to identify which fragments belong to the same collisional family when making observations at the present day. A powerful tool for overcoming this problem is the calculation of proper orbital elements, which are approximately conserved quantities that would be shared by collisional fragments and provide a transformed space in which to identify clusters of family members. Traditionally, estimating proper elements for main-belt asteroids requires performing Fourier analysis of multi-Myr numerical integrations, requiring approximately 30 minutes per asteroid with current hardware. Given the order-of-magnitude increase in main-belt asteroids expected by LSST, this approach would require of order 2.5 million CPU hours to assign new detections to known families. To mitigate this computational bottleneck, we present a machine learning model to predict main-belt asteroids' proper elements. Our XGBoost model is trained on the catalogue of proper elements for 1.25 million main-belt asteroids derived through traditional methods by Nesvorný et al. (2024). The resulting predictions achieve Root Mean Square (RMS) error of 0.013 for proper eccentricity predictions and 0.0056 for sin(inclination). We obtain an over 150,000-fold speedup in estimating proper elements relative to traditional N-body methods, which could prove a useful tool for asteroid family identification with the LSST survey. We find that using our predicted proper elements, 95% of a sample of held out asteroids are correctly assigned to their known family (or to no family for asteroids with no known family).",
+      "published": "2026-11-30T05:42:54Z",
+      "updated": "2026-11-30T05:42:54Z",
+      "paper_url": "http://arxiv.org/abs/2611.40499v1",
+      "pdf_url": "https://arxiv.org/pdf/2611.40499v1",
+      "categories": [
+        "astro-ph.EP",
+        "astro-ph.IM",
+        "cs.LG"
+      ],
+      "seed_topic": "foundation_models_remote_sensing",
+      "matches": [
+        {
+          "topic_id": "foundation_models_remote_sensing",
+          "topic_name": "遥感基础模型",
+          "score": 0.181,
+          "level": "low",
+          "reason": "关键词命中：SAM；arXiv 分类重合：cs.LG",
+          "keyword_hits": [
+            "SAM"
+          ],
+          "llm_reason": "该论文属于天体物理与机器学习交叉，与遥感基础模型、视觉基础模型、SAM/GeoSAM、多模态遥感或遥感智能解译无实质关联；仅共享cs.LG这一宽泛分类及关键词字符串的表面重合，方法学上（XGBoost表格回归）与遥感基础模型研究差异很大。"
+        },
+        {
+          "topic_id": "remote_sensing_land_use",
+          "topic_name": "遥感土地利用分类",
+          "score": 0.146,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.LG",
+          "keyword_hits": []
+        },
+        {
+          "topic_id": "change_detection",
+          "topic_name": "遥感变化检测",
+          "score": 0.115,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.LG",
+          "keyword_hits": []
+        },
+        {
+          "topic_id": "glacier_segmentation",
+          "topic_name": "冰川分割与冰湖提取",
+          "score": 0.083,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.LG",
+          "keyword_hits": []
+        }
+      ],
+      "best_match": {
+        "topic_id": "foundation_models_remote_sensing",
+        "topic_name": "遥感基础模型",
+        "score": 0.181,
+        "level": "low",
+        "reason": "关键词命中：SAM；arXiv 分类重合：cs.LG",
+        "keyword_hits": [
+          "SAM"
+        ],
+        "llm_reason": "该论文属于天体物理与机器学习交叉，与遥感基础模型、视觉基础模型、SAM/GeoSAM、多模态遥感或遥感智能解译无实质关联；仅共享cs.LG这一宽泛分类及关键词字符串的表面重合，方法学上（XGBoost表格回归）与遥感基础模型研究差异很大。"
+      },
+      "chinese_summary": {
+        "problem": "主带小行星碰撞族成员因长期轨道振荡相位散乱而难以识别，传统方法需对每颗小行星进行多百万年数值积分并做傅里叶分析来估算固有轨道根数，计算成本极高，难以应对LSST预期带来的小行星数量级增长。",
+        "method": "利用Nesvorný等（2024）通过传统方法得到的125万颗主带小行星固有根数目录训练XGBoost回归模型，直接从小行星当前轨道参数预测固有偏心率与sin(倾角)。",
+        "innovation": "用机器学习替代昂贵的N体数值积分与傅里叶分析来预测固有轨道根数；相对传统方法实现超过15万倍加速，可缓解LSST时代将新探测目标归入已知族的计算瓶颈；在留出样本上95%的小行星被正确归入已知族或无族。",
+        "evidence": "摘要报告固有偏心率预测RMS误差0.013、sin(倾角)预测RMS误差0.0056；相对传统N体方法加速超过150,000倍；留出样本中95%正确归族。",
+        "limitations": "摘要未说明模型在无已知族小行星、不同轨道区域或LSST新探测数据上的泛化能力；训练标签依赖传统方法目录，可能继承其系统偏差；仅预测偏心率与sin(倾角)两个固有根数，未涉及其他根数；95%归族准确率的具体样本构成与族划分标准需阅读全文确认。",
+        "why_relevant": "该论文属于天体物理与机器学习交叉，与遥感基础模型、视觉基础模型、SAM/GeoSAM、多模态遥感或遥感智能解译无实质关联；仅共享cs.LG这一宽泛分类及关键词字符串的表面重合，方法学上（XGBoost表格回归）与遥感基础模型研究差异很大。"
+      },
+      "first_seen_at": "2026-12-01T10:20:45.462829+00:00",
+      "last_seen_at": "2026-12-01T10:20:45.462829+00:00",
+      "retained_from_previous_run": false
+    },
+    {
+      "id": "2611.41038v1",
+      "source": "arXiv",
+      "title": "Calibrate to the Clock, Not to FLOPs: Token Reduction Schedules for Vision Transformers",
+      "authors": [
+        "Magdalena Trędowicz",
+        "Jacek Tabor",
+        "Łukasz Struski"
+      ],
+      "summary": "Vision Transformers (ViTs) are commonly sped up by removing tokens at inference. Most methods fix the policy in advance, for example by merging a constant number of tokens per block, and ignore what the reduction costs on the target hardware. A reduction that lowers FLOPs can therefore fail to cut wall-clock latency, especially at small batch sizes or in late blocks, where computing statistics, matching, sorting and gathering can take longer than the time saved. We present CalToR, which designs token-reduction schedules for frozen ViTs. Given a model, a GPU, a batch size and a throughput target, CalToR chooses which operator to apply, in which block, and how many tokens to remove. It first measures a latency with the fixed and per-token cost of each operator, then measures the damage each reduction does to the predictions of the unreduced model. A greedy Lagrangian allocation builds candidate schedules under the time budget, and a refinement stage improves the best ones. Where prior methods rely on a single operator, CalToR searches jointly over merging, pruning and proportional-probability sampling and models how their effects interact. It returns one static schedule per GPU and batch size. At equal measured throughput on a GH200 at batch 256, CalToR gains a median of 1.05 pp top-1 over ToMe and 1.70 pp over PiToMe, without retraining or fine-tuning.",
+      "published": "2026-11-30T12:27:00Z",
+      "updated": "2026-11-30T12:27:00Z",
+      "paper_url": "http://arxiv.org/abs/2611.41038v1",
+      "pdf_url": "https://arxiv.org/pdf/2611.41038v1",
+      "categories": [
+        "cs.CV"
+      ],
+      "seed_topic": "foundation_models_remote_sensing",
+      "matches": [
+        {
+          "topic_id": "foundation_models_remote_sensing",
+          "topic_name": "遥感基础模型",
+          "score": 0.171,
+          "level": "low",
+          "reason": "关键词命中：SAM、vision transformer；arXiv 分类重合：cs.CV",
+          "keyword_hits": [
+            "SAM",
+            "vision transformer"
+          ],
+          "llm_reason": "论文涉及视觉Transformer推理加速与token减少，与研究方向中的vision transformer、SAM等视觉基础模型相关，可作为遥感基础模型部署加速的参考；但未涉及遥感数据、多模态遥感或自监督预训练，匹配度有限。"
+        },
+        {
+          "topic_id": "remote_sensing_land_use",
+          "topic_name": "遥感土地利用分类",
+          "score": 0.083,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.CV",
+          "keyword_hits": []
+        },
+        {
+          "topic_id": "glacier_segmentation",
+          "topic_name": "冰川分割与冰湖提取",
+          "score": 0.083,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.CV",
+          "keyword_hits": []
+        },
+        {
+          "topic_id": "change_detection",
+          "topic_name": "遥感变化检测",
+          "score": 0.083,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.CV",
+          "keyword_hits": []
+        }
+      ],
+      "best_match": {
+        "topic_id": "foundation_models_remote_sensing",
+        "topic_name": "遥感基础模型",
+        "score": 0.171,
+        "level": "low",
+        "reason": "关键词命中：SAM、vision transformer；arXiv 分类重合：cs.CV",
+        "keyword_hits": [
+          "SAM",
+          "vision transformer"
+        ],
+        "llm_reason": "论文涉及视觉Transformer推理加速与token减少，与研究方向中的vision transformer、SAM等视觉基础模型相关，可作为遥感基础模型部署加速的参考；但未涉及遥感数据、多模态遥感或自监督预训练，匹配度有限。"
+      },
+      "chinese_summary": {
+        "problem": "视觉Transformer在推理时通过减少token来加速，但现有方法预先固定减少策略（如每块合并固定数量token），忽略目标硬件上的实际延迟成本，导致降低FLOPs却未必降低实际耗时。",
+        "method": "提出CalToR，针对冻结的ViT，在给定模型、GPU、批大小和吞吐目标下，先测量各算子的固定与逐token延迟成本及对预测的损害，再用贪心拉格朗日分配在时间预算内构建候选调度，并精化最优方案，联合搜索合并、剪枝和比例概率采样三类算子。",
+        "innovation": "一是从FLOPs导向转为面向实际墙钟延迟的token减少调度设计，按GPU和批大小生成静态调度；二是联合搜索合并、剪枝与比例概率采样并建模其交互，而非依赖单一算子；三是在不重训练或微调的情况下，于GH200批256等实测吞吐下取得优于ToMe和PiToMe的top-1精度。",
+        "evidence": "摘要给出在GH200、批大小256、等实测吞吐条件下，CalToR相对ToMe中位提升1.05个百分点top-1，相对PiToMe提升1.70个百分点，且无需重训练或微调；未提供理论证明或其他数据集结果。",
+        "limitations": "摘要未说明在遥感数据或遥感专用模型上的验证，实验仅提及GH200单一硬件和批大小256；调度依赖特定GPU与批大小，跨硬件泛化性需阅读全文确认；对多模态遥感模型和SAM类模型的适用性证据不足。",
+        "why_relevant": "论文涉及视觉Transformer推理加速与token减少，与研究方向中的vision transformer、SAM等视觉基础模型相关，可作为遥感基础模型部署加速的参考；但未涉及遥感数据、多模态遥感或自监督预训练，匹配度有限。"
+      },
+      "first_seen_at": "2026-12-01T10:20:45.462829+00:00",
+      "last_seen_at": "2026-12-01T10:20:45.462829+00:00",
+      "retained_from_previous_run": false
+    },
+    {
       "id": "2611.32830v1",
       "source": "arXiv",
       "title": "PtychoFM: A Foundation Model for Ptychographic Imaging",
@@ -8495,6 +10992,248 @@
       "first_seen_at": "2026-11-18T03:17:06.711752+00:00",
       "last_seen_at": "2026-11-18T03:17:06.711752+00:00",
       "retained_from_previous_run": true
+    },
+    {
+      "id": "2611.41643v1",
+      "source": "arXiv",
+      "title": "HoloMotion-2 Technical Report",
+      "authors": [
+        "Liu Liu",
+        "Xihan Ma",
+        "Lulu Cao",
+        "Xuyuan Miao",
+        "Bo Zhang",
+        "Zhengchen Wu",
+        "Min Du",
+        "Kaihui Wang",
+        "Yucheng Wang",
+        "Zhizhong Su"
+      ],
+      "summary": "Achieving general purpose humanoid control requires moving beyond rigid, single format tracking interfaces to serve diverse upstream systems, from teleoperators and motion planners to high level embodied agents. This calls for a universal wholebody controller capable of executing any command spanning spatially and temporally sparse pose targets, task level goals, and ultimately multimodal instructions such as natural language. However, mapping such under-specified commands to physically viable whole body motion is severely under constrained and multimodal. Toward this vision, we present HoloMotion2, a generative behavior foundation model trained in two stages. First, we train a sparse prior and latent routed Mixture of Experts (MoE) state action flow policy via behavior cloning and DAgger, distilling dense demonstrations to handle spatial and temporally sparse commands. Second, we perform physical post training via closed loop RL with a differentiable world model, eliminating sample likelihood estimation by back propagating multistep reward gradients directly through the learned dynamics and the flow solver. As a result, a single controller seamlessly executes both dense motion sequences and sparse task commands. Across major general motion tracking benchmarks, including HumanTracker and MotionChallenge, world model optimization improves tracking success by over 50% over supervised imitation and achieves state of the art performance over published baselines. Real-world deployments on Unitree G1 across diverse downstream tasks further demonstrate its physical robustness and generalization. Our code and model will be released soon.",
+      "published": "2026-11-30T17:05:10Z",
+      "updated": "2026-11-30T17:05:10Z",
+      "paper_url": "http://arxiv.org/abs/2611.41643v1",
+      "pdf_url": "https://arxiv.org/pdf/2611.41643v1",
+      "categories": [
+        "cs.RO",
+        "cs.AI"
+      ],
+      "seed_topic": "foundation_models_remote_sensing",
+      "matches": [
+        {
+          "topic_id": "foundation_models_remote_sensing",
+          "topic_name": "遥感基础模型",
+          "score": 0.165,
+          "level": "low",
+          "reason": "关键词命中：foundation model、SAM；arXiv 分类重合：cs.AI",
+          "keyword_hits": [
+            "foundation model",
+            "SAM"
+          ],
+          "llm_reason": "匹配度很低。论文属于机器人全身控制与行为基础模型，虽在摘要中出现 foundation model 和 MoE 等词，但研究对象是人形运动控制，不涉及遥感、视觉基础模型、SAM/GeoSAM、多模态遥感或遥感智能解译；仅 arXiv 分类 cs.AI 与研究方向有宽泛交集。"
+        },
+        {
+          "topic_id": "glacier_segmentation",
+          "topic_name": "冰川分割与冰湖提取",
+          "score": 0.031,
+          "level": "low",
+          "reason": "文本语义与方向描述存在弱相关，需要人工复核。",
+          "keyword_hits": []
+        },
+        {
+          "topic_id": "remote_sensing_land_use",
+          "topic_name": "遥感土地利用分类",
+          "score": 0.0,
+          "level": "low",
+          "reason": "文本语义与方向描述存在弱相关，需要人工复核。",
+          "keyword_hits": []
+        },
+        {
+          "topic_id": "change_detection",
+          "topic_name": "遥感变化检测",
+          "score": 0.0,
+          "level": "low",
+          "reason": "文本语义与方向描述存在弱相关，需要人工复核。",
+          "keyword_hits": []
+        }
+      ],
+      "best_match": {
+        "topic_id": "foundation_models_remote_sensing",
+        "topic_name": "遥感基础模型",
+        "score": 0.165,
+        "level": "low",
+        "reason": "关键词命中：foundation model、SAM；arXiv 分类重合：cs.AI",
+        "keyword_hits": [
+          "foundation model",
+          "SAM"
+        ],
+        "llm_reason": "匹配度很低。论文属于机器人全身控制与行为基础模型，虽在摘要中出现 foundation model 和 MoE 等词，但研究对象是人形运动控制，不涉及遥感、视觉基础模型、SAM/GeoSAM、多模态遥感或遥感智能解译；仅 arXiv 分类 cs.AI 与研究方向有宽泛交集。"
+      },
+      "chinese_summary": {
+        "problem": "论文旨在解决如何让单一全身人形控制器执行从稀疏位姿目标、任务级目标到自然语言等多模态指令的通用人形控制问题，因为将欠指定指令映射为物理可行的全身运动严重欠约束且多模态。",
+        "method": "提出 HoloMotion2 生成式行为基础模型，分两阶段训练：先用行为克隆和 DAgger 训练稀疏先验与潜在路由 MoE 状态-动作流策略，以蒸馏稠密示范处理时空稀疏指令；再通过可微世界模型进行闭环强化学习物理后训练，直接沿学习到的动力学与流求解器反传多步奖励梯度。",
+        "innovation": "一是构建统一全身控制器，用单一策略同时执行稠密运动序列与稀疏任务指令，突破单一格式跟踪接口；二是采用潜在路由 MoE 状态-动作流策略结合稀疏先验，从稠密示范蒸馏出处理时空稀疏命令的能力；三是提出基于可微世界模型的闭环 RL 后训练，绕过样本似然估计，直接反传多步奖励梯度。",
+        "evidence": "摘要称在 HumanTracker 和 MotionChallenge 等主要通用运动跟踪基准上，世界模型优化相比监督模仿将跟踪成功率提升超过 50%，并达到已发表基线的最优性能；在 Unitree G1 真实机器人上跨多种下游任务部署，展示了物理鲁棒性与泛化能力。代码与模型称将发布。",
+        "limitations": "摘要未给出具体基准数值、对比基线列表和真实部署任务细节；方法面向人形机器人全身控制，未涉及遥感或视觉基础模型；可微世界模型闭环 RL 的训练稳定性与计算成本需阅读全文确认；所谓基础模型的范围限于行为策略，与视觉基础模型含义不同。",
+        "why_relevant": "匹配度很低。论文属于机器人全身控制与行为基础模型，虽在摘要中出现 foundation model 和 MoE 等词，但研究对象是人形运动控制，不涉及遥感、视觉基础模型、SAM/GeoSAM、多模态遥感或遥感智能解译；仅 arXiv 分类 cs.AI 与研究方向有宽泛交集。"
+      },
+      "first_seen_at": "2026-12-01T10:20:45.462829+00:00",
+      "last_seen_at": "2026-12-01T10:20:45.462829+00:00",
+      "retained_from_previous_run": false
+    },
+    {
+      "id": "2611.40976v1",
+      "source": "arXiv",
+      "title": "ORDR-DETR: Objectness-Guided Query Ranking and Detail Refinement for Fine-Grained Object Detection",
+      "authors": [
+        "Wentao Li",
+        "Danpei Zhao",
+        "Bo Yuan",
+        "Tian Li",
+        "Zhiguo Jiang"
+      ],
+      "summary": "DETR-based fine-grained object detection (FGOD) remains challenging because the shared classification score is used for both query ranking and fine-grained recognition, and decoder queries lack local details from low-level RoI features. To address these issues, we propose ORDR-DETR (Objectness-guided query Ranking and Detail Refinement DETR), which decouples query ranking from fine-grained recognition and enhances decoder queries with local detail refinement. First, we propose OGQR, which splits the head into a ranking branch and a fine-grained classification branch. The ranking branch is trained with one-to-one supervision for quality-aware ranking, while the classification branch uses one-to-many supervision for fine-grained semantics. We further propose DQR, which injects rotation-aligned RoI features into late decoder queries to improve fine-grained discrimination. On MAR20, ShipRSImageNet, and FAIR1M-v2.0, ORDR-DETR achieves state-of-the-art AP$_{50}$ of 85.80, 76.30, and 50.97, respectively, surpassing strong two-stage FGOD methods with an end-to-end DETR pipeline. Code is available at https://github.com/AIRVIC-Lab/ORDR-DETR.",
+      "published": "2026-11-30T11:51:29Z",
+      "updated": "2026-11-30T11:51:29Z",
+      "paper_url": "http://arxiv.org/abs/2611.40976v1",
+      "pdf_url": "https://arxiv.org/pdf/2611.40976v1",
+      "categories": [
+        "cs.CV"
+      ],
+      "seed_topic": "remote_sensing_land_use",
+      "matches": [
+        {
+          "topic_id": "remote_sensing_land_use",
+          "topic_name": "遥感土地利用分类",
+          "score": 0.165,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.CV",
+          "keyword_hits": [],
+          "llm_reason": "论文面向遥感图像（MAR20、ShipRSImageNet、FAIR1M-v2.0均为遥感数据集）的细粒度目标检测，属于遥感图像深度学习与地球观测应用，与研究方向中的遥感影像分析、深度学习方法相关；但其任务为目标检测而非土地利用/覆盖分类、语义分割或场景分类，匹配度有限。"
+        },
+        {
+          "topic_id": "glacier_segmentation",
+          "topic_name": "冰川分割与冰湖提取",
+          "score": 0.115,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.CV",
+          "keyword_hits": []
+        },
+        {
+          "topic_id": "change_detection",
+          "topic_name": "遥感变化检测",
+          "score": 0.115,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.CV",
+          "keyword_hits": []
+        },
+        {
+          "topic_id": "foundation_models_remote_sensing",
+          "topic_name": "遥感基础模型",
+          "score": 0.083,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.CV",
+          "keyword_hits": []
+        }
+      ],
+      "best_match": {
+        "topic_id": "remote_sensing_land_use",
+        "topic_name": "遥感土地利用分类",
+        "score": 0.165,
+        "level": "low",
+        "reason": "arXiv 分类重合：cs.CV",
+        "keyword_hits": [],
+        "llm_reason": "论文面向遥感图像（MAR20、ShipRSImageNet、FAIR1M-v2.0均为遥感数据集）的细粒度目标检测，属于遥感图像深度学习与地球观测应用，与研究方向中的遥感影像分析、深度学习方法相关；但其任务为目标检测而非土地利用/覆盖分类、语义分割或场景分类，匹配度有限。"
+      },
+      "chinese_summary": {
+        "problem": "论文针对基于DETR的细粒度目标检测（FGOD）中，共享分类分数同时用于查询排序和细粒度识别，且解码器查询缺乏低层RoI局部细节的问题。",
+        "method": "提出ORDR-DETR，将查询排序与细粒度识别解耦，并用局部细节增强解码器查询：OGQR将检测头拆分为排序分支（一对一监督）和细粒度分类分支（一对多监督），DQR将旋转对齐的RoI特征注入后期解码器查询。",
+        "innovation": "1）将查询排序与细粒度分类解耦为两个分支，分别采用一对一和一对多监督；2）提出DQR，把旋转对齐的RoI局部特征注入后期解码器查询以增强细粒度判别；3）在端到端DETR框架下超越强两阶段FGOD方法。",
+        "evidence": "在MAR20、ShipRSImageNet和FAIR1M-v2.0上分别取得AP50为85.80、76.30和50.97的state-of-the-art结果，摘要称超越强两阶段FGOD方法；代码已开源。",
+        "limitations": "摘要未说明所提方法在通用遥感土地利用/覆盖分类任务上的适用性，也未给出与语义分割或场景分类方法的对比；旋转对齐RoI特征的具体实现、计算开销及对多光谱/SAR数据的泛化能力需阅读全文确认。",
+        "why_relevant": "论文面向遥感图像（MAR20、ShipRSImageNet、FAIR1M-v2.0均为遥感数据集）的细粒度目标检测，属于遥感图像深度学习与地球观测应用，与研究方向中的遥感影像分析、深度学习方法相关；但其任务为目标检测而非土地利用/覆盖分类、语义分割或场景分类，匹配度有限。"
+      },
+      "first_seen_at": "2026-12-01T10:20:45.462829+00:00",
+      "last_seen_at": "2026-12-01T10:20:45.462829+00:00",
+      "retained_from_previous_run": false
+    },
+    {
+      "id": "2611.41318v1",
+      "source": "arXiv",
+      "title": "ForensicJev: Adapting Jev-style decision models for image forgery detection and source attribution",
+      "authors": [
+        "Yaqi Li",
+        "Yabin Wang",
+        "Xiaopeng Hong"
+      ],
+      "summary": "This paper introduces ForensicJev, the first Jev-style framework to unify image forgery detection and source attribution. We formulate both tasks as choice tasks, casting forgery detection as binary choice and source attribution as variable-length multiple choice. Under this unified formulation, the backbone parameters and classification head are shared across both tasks. To prevent candidate-position bias, we design a candidate shuffling mechanism during training. We further construct a benchmark for forgery detection and source attribution covering 85 forgery sources. On this benchmark, ForensicJev outperforms specialist detectors and performs on par with or surpasses visual foundation models across both tasks, achieving the highest detection average precision of 97.39% and the highest 85-way source attribution accuracy of 62.32%.",
+      "published": "2026-11-30T14:47:27Z",
+      "updated": "2026-11-30T14:47:27Z",
+      "paper_url": "http://arxiv.org/abs/2611.41318v1",
+      "pdf_url": "https://arxiv.org/pdf/2611.41318v1",
+      "categories": [
+        "cs.CV"
+      ],
+      "seed_topic": "foundation_models_remote_sensing",
+      "matches": [
+        {
+          "topic_id": "foundation_models_remote_sensing",
+          "topic_name": "遥感基础模型",
+          "score": 0.155,
+          "level": "low",
+          "reason": "关键词命中：foundation model；arXiv 分类重合：cs.CV",
+          "keyword_hits": [
+            "foundation model"
+          ],
+          "llm_reason": "论文涉及视觉基础模型对比与共享骨干的多任务统一建模，与遥感基础模型研究在视觉基础模型架构与多任务统一范式上有一定方法关联；但任务域为图像取证而非遥感，且未涉及 SAM、GeoSAM、多模态遥感或自监督遥感预训练，相关性有限。"
+        },
+        {
+          "topic_id": "remote_sensing_land_use",
+          "topic_name": "遥感土地利用分类",
+          "score": 0.146,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.CV",
+          "keyword_hits": []
+        },
+        {
+          "topic_id": "glacier_segmentation",
+          "topic_name": "冰川分割与冰湖提取",
+          "score": 0.146,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.CV",
+          "keyword_hits": []
+        },
+        {
+          "topic_id": "change_detection",
+          "topic_name": "遥感变化检测",
+          "score": 0.146,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.CV",
+          "keyword_hits": []
+        }
+      ],
+      "best_match": {
+        "topic_id": "foundation_models_remote_sensing",
+        "topic_name": "遥感基础模型",
+        "score": 0.155,
+        "level": "low",
+        "reason": "关键词命中：foundation model；arXiv 分类重合：cs.CV",
+        "keyword_hits": [
+          "foundation model"
+        ],
+        "llm_reason": "论文涉及视觉基础模型对比与共享骨干的多任务统一建模，与遥感基础模型研究在视觉基础模型架构与多任务统一范式上有一定方法关联；但任务域为图像取证而非遥感，且未涉及 SAM、GeoSAM、多模态遥感或自监督遥感预训练，相关性有限。"
+      },
+      "chinese_summary": {
+        "problem": "论文要解决图像伪造检测与伪造来源归因两个任务长期分离的问题，并试图用统一框架同时完成二分类检测与多来源归因。",
+        "method": "提出 ForensicJev，将伪造检测建模为二选一选择任务、来源归因建模为变长多选任务，两任务共享骨干参数与分类头，并在训练中引入候选打乱机制以抑制候选位置偏置。",
+        "innovation": "首次以 Jev 风格统一伪造检测与来源归因；用选择任务统一两种异构输出并共享骨干与分类头；设计候选打乱机制缓解候选位置偏置，并构建覆盖 85 个伪造来源的基准。",
+        "evidence": "摘要报告在该 85 来源基准上，检测平均精度最高达 97.39%，85 路来源归因准确率最高达 62.32%，性能优于专用检测器，并与视觉基础模型持平或超越。",
+        "limitations": "摘要未说明所用骨干网络是否本身为遥感或通用视觉基础模型、训练数据规模与来源、候选打乱的具体实现，以及 62.32% 的 85 路归因准确率相对实用需求是否足够，需阅读全文确认。",
+        "why_relevant": "论文涉及视觉基础模型对比与共享骨干的多任务统一建模，与遥感基础模型研究在视觉基础模型架构与多任务统一范式上有一定方法关联；但任务域为图像取证而非遥感，且未涉及 SAM、GeoSAM、多模态遥感或自监督遥感预训练，相关性有限。"
+      },
+      "first_seen_at": "2026-12-01T10:20:45.462829+00:00",
+      "last_seen_at": "2026-12-01T10:20:45.462829+00:00",
+      "retained_from_previous_run": false
     },
     {
       "id": "2611.33909v1",
@@ -8989,11 +11728,11 @@
     }
   ],
   "stats": {
-    "paper_count": 107,
-    "new_paper_count": 0,
+    "paper_count": 140,
+    "new_paper_count": 33,
     "days": 1,
     "collection_mode": "incremental",
-    "collection_cutoff_iso": "2026-11-29T02:45:53.259414+00:00",
+    "collection_cutoff_iso": "2026-11-30T03:05:22.866615+00:00",
     "max_per_topic": 25,
     "llm_enabled": true,
     "llm_concurrency": 2,
@@ -9005,7 +11744,7 @@
     "dropped_low_relevance_count": 0,
     "max_stored_papers": 800,
     "max_data_bytes": 8388608,
-    "data_bytes": 698638,
+    "data_bytes": 911898,
     "storage_trimmed_count": 0,
     "storage_trimmed_by_level": {
       "high": 0,
