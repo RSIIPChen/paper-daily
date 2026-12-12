@@ -1,6 +1,6 @@
 {
-  "generated_at": "Fri, 11 Dec 2026 11:21:03 +0000",
-  "generated_at_iso": "2026-12-11T11:21:03.402466+00:00",
+  "generated_at": "Sat, 12 Dec 2026 11:41:08 +0000",
+  "generated_at_iso": "2026-12-12T11:41:08.015041+00:00",
   "config_source": "file",
   "topics": [
     {
@@ -7139,7 +7139,7 @@
       },
       "first_seen_at": "2026-12-11T11:21:03.402466+00:00",
       "last_seen_at": "2026-12-11T11:21:03.402466+00:00",
-      "retained_from_previous_run": false
+      "retained_from_previous_run": true
     },
     {
       "id": "2612.11273v1",
@@ -7648,7 +7648,7 @@
       },
       "first_seen_at": "2026-12-11T11:21:03.402466+00:00",
       "last_seen_at": "2026-12-11T11:21:03.402466+00:00",
-      "retained_from_previous_run": false
+      "retained_from_previous_run": true
     },
     {
       "id": "2612.14741v1",
@@ -8314,7 +8314,7 @@
       },
       "first_seen_at": "2026-12-11T11:21:03.402466+00:00",
       "last_seen_at": "2026-12-11T11:21:03.402466+00:00",
-      "retained_from_previous_run": false
+      "retained_from_previous_run": true
     },
     {
       "id": "2612.15207v1",
@@ -9155,7 +9155,7 @@
       },
       "first_seen_at": "2026-12-11T11:21:03.402466+00:00",
       "last_seen_at": "2026-12-11T11:21:03.402466+00:00",
-      "retained_from_previous_run": false
+      "retained_from_previous_run": true
     },
     {
       "id": "2611.41609v1",
@@ -10931,7 +10931,7 @@
       },
       "first_seen_at": "2026-12-11T11:21:03.402466+00:00",
       "last_seen_at": "2026-12-11T11:21:03.402466+00:00",
-      "retained_from_previous_run": false
+      "retained_from_previous_run": true
     },
     {
       "id": "2612.15332v1",
@@ -11428,7 +11428,7 @@
       },
       "first_seen_at": "2026-12-11T11:21:03.402466+00:00",
       "last_seen_at": "2026-12-11T11:21:03.402466+00:00",
-      "retained_from_previous_run": false
+      "retained_from_previous_run": true
     },
     {
       "id": "2611.22458v1",
@@ -12672,7 +12672,7 @@
       },
       "first_seen_at": "2026-12-11T11:21:03.402466+00:00",
       "last_seen_at": "2026-12-11T11:21:03.402466+00:00",
-      "retained_from_previous_run": false
+      "retained_from_previous_run": true
     },
     {
       "id": "2612.17246v1",
@@ -12761,7 +12761,7 @@
       },
       "first_seen_at": "2026-12-11T11:21:03.402466+00:00",
       "last_seen_at": "2026-12-11T11:21:03.402466+00:00",
-      "retained_from_previous_run": false
+      "retained_from_previous_run": true
     },
     {
       "id": "2612.16785v1",
@@ -12839,7 +12839,7 @@
       },
       "first_seen_at": "2026-12-11T11:21:03.402466+00:00",
       "last_seen_at": "2026-12-11T11:21:03.402466+00:00",
-      "retained_from_previous_run": false
+      "retained_from_previous_run": true
     },
     {
       "id": "2612.14936v1",
@@ -17403,7 +17403,7 @@
       },
       "first_seen_at": "2026-12-11T11:21:03.402466+00:00",
       "last_seen_at": "2026-12-11T11:21:03.402466+00:00",
-      "retained_from_previous_run": false
+      "retained_from_previous_run": true
     },
     {
       "id": "2612.15485v1",
@@ -17822,7 +17822,7 @@
       },
       "first_seen_at": "2026-12-11T11:21:03.402466+00:00",
       "last_seen_at": "2026-12-11T11:21:03.402466+00:00",
-      "retained_from_previous_run": false
+      "retained_from_previous_run": true
     },
     {
       "id": "2611.40569v1",
@@ -18464,7 +18464,7 @@
       },
       "first_seen_at": "2026-12-11T11:21:03.402466+00:00",
       "last_seen_at": "2026-12-11T11:21:03.402466+00:00",
-      "retained_from_previous_run": false
+      "retained_from_previous_run": true
     },
     {
       "id": "2612.16596v1",
@@ -18545,7 +18545,7 @@
       },
       "first_seen_at": "2026-12-11T11:21:03.402466+00:00",
       "last_seen_at": "2026-12-11T11:21:03.402466+00:00",
-      "retained_from_previous_run": false
+      "retained_from_previous_run": true
     },
     {
       "id": "2612.15486v1",
@@ -19772,7 +19772,7 @@
       },
       "first_seen_at": "2026-12-11T11:21:03.402466+00:00",
       "last_seen_at": "2026-12-11T11:21:03.402466+00:00",
-      "retained_from_previous_run": false
+      "retained_from_previous_run": true
     },
     {
       "id": "2612.14949v1",
@@ -20552,7 +20552,7 @@
       },
       "first_seen_at": "2026-12-11T11:21:03.402466+00:00",
       "last_seen_at": "2026-12-11T11:21:03.402466+00:00",
-      "retained_from_previous_run": false
+      "retained_from_previous_run": true
     },
     {
       "id": "2612.15409v1",
@@ -21480,7 +21480,7 @@
       },
       "first_seen_at": "2026-12-11T11:21:03.402466+00:00",
       "last_seen_at": "2026-12-11T11:21:03.402466+00:00",
-      "retained_from_previous_run": false
+      "retained_from_previous_run": true
     },
     {
       "id": "2612.10257v1",
@@ -21954,27 +21954,27 @@
       },
       "first_seen_at": "2026-12-11T11:21:03.402466+00:00",
       "last_seen_at": "2026-12-11T11:21:03.402466+00:00",
-      "retained_from_previous_run": false
+      "retained_from_previous_run": true
     }
   ],
   "stats": {
     "paper_count": 263,
-    "new_paper_count": 17,
+    "new_paper_count": 0,
     "days": 1,
     "collection_mode": "incremental",
-    "collection_cutoff_iso": "2026-12-10T10:06:41.944004+00:00",
+    "collection_cutoff_iso": "2026-12-11T11:21:03.402466+00:00",
     "max_per_topic": 25,
     "llm_enabled": true,
     "llm_concurrency": 2,
     "recent_history_days": 45,
     "successful_fetches": 4,
     "failed_fetches": 0,
-    "retained_paper_count": 246,
-    "retained_recent_low_count": 192,
+    "retained_paper_count": 263,
+    "retained_recent_low_count": 209,
     "dropped_low_relevance_count": 0,
     "max_stored_papers": 800,
     "max_data_bytes": 8388608,
-    "data_bytes": 1712194,
+    "data_bytes": 1712176,
     "storage_trimmed_count": 0,
     "storage_trimmed_by_level": {
       "high": 0,
