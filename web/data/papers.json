@@ -1,6 +1,6 @@
 {
-  "generated_at": "Wed, 23 Dec 2026 01:56:04 +0000",
-  "generated_at_iso": "2026-12-23T01:56:04.561355+00:00",
+  "generated_at": "Thu, 24 Dec 2026 02:10:57 +0000",
+  "generated_at_iso": "2026-12-24T02:10:57.394413+00:00",
   "config_source": "file",
   "topics": [
     {
@@ -16267,6 +16267,88 @@
       "retained_from_previous_run": true
     },
     {
+      "id": "2612.38200v1",
+      "source": "arXiv",
+      "title": "Causal Zero-Shot State Estimation for Irregular Multivariate Time Series",
+      "authors": [
+        "Omer Hazan",
+        "Zohar Sorek",
+        "Matan Pagi",
+        "Shahar Rapp",
+        "Hagai Ravid"
+      ],
+      "summary": "Industrial sensor networks rarely produce synchronized, regularly sampled data. Channels report at different rates, on events or with delays, so at any moment only some sensors hold a current reading. Most forecasting models, however, expect a fully observed input on a regular grid. Mapping the readings onto a grid requires choices that change what a downstream model sees, and interpolation reads values that arrive later, which rules it out online. We propose to treat causal state estimation as an explicit intermediate task: at every event time, estimate the current value of every channel from the readings available up to that time only. Our framework is a causal estimator that embeds each reading by its value, summarizes each channel's recent readings and lets the channels exchange information through attention. Pre-trained once on a synthetic corpus of controlled and autonomous dynamical systems, it is applied to real systems without further training. To compare it with Time-Series Foundation Models (TSFMs), we recast state estimation as a forecasting problem with covariates; our estimator attains a lower mean squared error (MSE) and continuous ranked probability score (CRPS) than these models on all four public benchmark systems we evaluate, although they are orders of magnitude larger. Filling the missing history of four TSFMs with our causal estimates lowers their CRPS in 14 of 16 model-system pairs without retraining them, and a small read-out trained on the frozen estimator forecasts more accurately than every zero-shot TSFM on three of the four systems.",
+      "published": "2026-12-23T02:45:48Z",
+      "updated": "2026-12-23T02:45:48Z",
+      "paper_url": "http://arxiv.org/abs/2612.38200v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.38200v1",
+      "categories": [
+        "cs.LG"
+      ],
+      "seed_topic": "foundation_models_remote_sensing",
+      "matches": [
+        {
+          "topic_id": "foundation_models_remote_sensing",
+          "topic_name": "遥感基础模型",
+          "score": 0.221,
+          "level": "low",
+          "reason": "关键词命中：foundation model、SAM；arXiv 分类重合：cs.LG",
+          "keyword_hits": [
+            "foundation model",
+            "SAM"
+          ],
+          "llm_reason": "论文涉及基础模型（时间序列基础模型）的零样本迁移与预训练范式，与您关注的基础模型预训练、零样本应用有方法论上的间接关联；但其任务是不规则多变量时间序列的因果状态估计，不涉及遥感、视觉基础模型、SAM/GeoSAM或多模态遥感，关键词命中“foundation model”和“SAM”属于字面匹配，实质相关性低。"
+        },
+        {
+          "topic_id": "glacier_segmentation",
+          "topic_name": "冰川分割与冰湖提取",
+          "score": 0.146,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.LG",
+          "keyword_hits": []
+        },
+        {
+          "topic_id": "change_detection",
+          "topic_name": "遥感变化检测",
+          "score": 0.115,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.LG",
+          "keyword_hits": []
+        },
+        {
+          "topic_id": "remote_sensing_land_use",
+          "topic_name": "遥感土地利用分类",
+          "score": 0.083,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.LG",
+          "keyword_hits": []
+        }
+      ],
+      "best_match": {
+        "topic_id": "foundation_models_remote_sensing",
+        "topic_name": "遥感基础模型",
+        "score": 0.221,
+        "level": "low",
+        "reason": "关键词命中：foundation model、SAM；arXiv 分类重合：cs.LG",
+        "keyword_hits": [
+          "foundation model",
+          "SAM"
+        ],
+        "llm_reason": "论文涉及基础模型（时间序列基础模型）的零样本迁移与预训练范式，与您关注的基础模型预训练、零样本应用有方法论上的间接关联；但其任务是不规则多变量时间序列的因果状态估计，不涉及遥感、视觉基础模型、SAM/GeoSAM或多模态遥感，关键词命中“foundation model”和“SAM”属于字面匹配，实质相关性低。"
+      },
+      "chinese_summary": {
+        "problem": "工业传感器网络产生的多变量时间序列采样不规则、异步且存在延迟，现有预测模型通常要求规则网格上的完整观测，而插值会使用未来信息，无法用于在线场景。",
+        "method": "将因果状态估计作为显式中间任务：在每个事件时刻仅利用截至该时刻的读数，通过值嵌入、通道近期读数汇总和通道间注意力估计所有通道的当前值；先在合成动力系统语料上预训练，再零样本应用于真实系统。",
+        "innovation": "提出将因果状态估计显式建模为中间任务的框架，避免规则网格映射和插值带来的信息泄漏；设计基于值嵌入、通道汇总与注意力交互的因果估计器，并一次预训练后零样本迁移到真实系统；将状态估计重铸为带协变量的预测问题，以便与时间序列基础模型比较，并展示用其因果估计填补缺失历史可提升现有TSFM的预测表现。",
+        "evidence": "在四个公开基准系统上，该估计器的MSE和CRPS均低于所比较的时间序列基础模型，尽管后者参数量大数个数量级；用其因果估计填补四个TSFM的缺失历史后，16个模型-系统组合中有14个CRPS下降且无需重新训练；在冻结估计器上训练的小型读出层在四个系统中的三个上预测精度超过所有零样本TSFM。",
+        "limitations": "摘要未说明合成预训练语料与真实工业系统的分布差异、四个基准系统的具体类型与规模，也未给出与TSFM比较时的公平性细节（如协变量设置、计算成本）；零样本迁移的泛化边界和在线延迟需阅读全文确认。",
+        "why_relevant": "论文涉及基础模型（时间序列基础模型）的零样本迁移与预训练范式，与您关注的基础模型预训练、零样本应用有方法论上的间接关联；但其任务是不规则多变量时间序列的因果状态估计，不涉及遥感、视觉基础模型、SAM/GeoSAM或多模态遥感，关键词命中“foundation model”和“SAM”属于字面匹配，实质相关性低。"
+      },
+      "first_seen_at": "2026-12-24T02:10:57.394413+00:00",
+      "last_seen_at": "2026-12-24T02:10:57.394413+00:00",
+      "retained_from_previous_run": false
+    },
+    {
       "id": "2612.22310v1",
       "source": "arXiv",
       "title": "Med-SeNaTra: Content-Adaptive Grouping for Generalizable Medical Image Segmentation",
@@ -16513,6 +16595,88 @@
       "first_seen_at": "2026-11-25T04:44:51.709559+00:00",
       "last_seen_at": "2026-11-25T04:44:51.709559+00:00",
       "retained_from_previous_run": true
+    },
+    {
+      "id": "2612.38176v1",
+      "source": "arXiv",
+      "title": "LACo: A Lightweight Adapter for Data-Efficient Line Art Colorization with Foundation Models",
+      "authors": [
+        "Yuxin Zhao",
+        "Zihao Zhu",
+        "Zhiheng Zhang",
+        "Akinobu Maejima",
+        "Yuki Koyama"
+      ],
+      "summary": "In cel animation, line art colorization fills each line-enclosed segment with a single palette color, still largely by hand with paint bucket tools. Recent methods automate this process by matching segments between colorized reference and target frames with frozen foundation models, but we identify two opportunities for more efficient adaptation. First, color-guide lines, a production convention absent from natural images, are learned implicitly from raw line art, often requiring more data than early-stage production can provide. Second, although frozen features already provide general correspondence, existing methods train a heavy U-Net from scratch to learn line art priors. We thus propose LACo, a data-efficient framework whose lightweight adapter supplies these task-specific priors to frozen DINOv2 and Stable Diffusion features: the Line-Color Prior Module (LCPM) encodes segment types indicated by color-guide lines as an inductive bias for data-efficient learning, and the Spatial Prior Module (SPM) restores fine spatial details. Even with identical foundation features, our adapter outperforms DACoN with only about 2% of its trainable parameters, and LACo matches the fully trained DACoN using 10% of the training data on both synthetic and industrial animation. Code is available at https://github.com/tobby-cpu/LACo_code",
+      "published": "2026-12-23T02:18:57Z",
+      "updated": "2026-12-23T02:18:57Z",
+      "paper_url": "http://arxiv.org/abs/2612.38176v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.38176v1",
+      "categories": [
+        "cs.CV"
+      ],
+      "seed_topic": "foundation_models_remote_sensing",
+      "matches": [
+        {
+          "topic_id": "foundation_models_remote_sensing",
+          "topic_name": "遥感基础模型",
+          "score": 0.217,
+          "level": "low",
+          "reason": "关键词命中：foundation model；arXiv 分类重合：cs.CV",
+          "keyword_hits": [
+            "foundation model"
+          ],
+          "llm_reason": "论文属于视觉基础模型（DINOv2、Stable Diffusion）的轻量适配与数据高效迁移，与研究方向中的视觉基础模型和基础模型适配相关；但其应用域为动画线稿上色，不涉及遥感、SAM/GeoSAM或多模态遥感，因此相关性有限。"
+        },
+        {
+          "topic_id": "glacier_segmentation",
+          "topic_name": "冰川分割与冰湖提取",
+          "score": 0.181,
+          "level": "low",
+          "reason": "关键词命中：U-Net；arXiv 分类重合：cs.CV",
+          "keyword_hits": [
+            "U-Net"
+          ]
+        },
+        {
+          "topic_id": "remote_sensing_land_use",
+          "topic_name": "遥感土地利用分类",
+          "score": 0.115,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.CV",
+          "keyword_hits": []
+        },
+        {
+          "topic_id": "change_detection",
+          "topic_name": "遥感变化检测",
+          "score": 0.083,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.CV",
+          "keyword_hits": []
+        }
+      ],
+      "best_match": {
+        "topic_id": "foundation_models_remote_sensing",
+        "topic_name": "遥感基础模型",
+        "score": 0.217,
+        "level": "low",
+        "reason": "关键词命中：foundation model；arXiv 分类重合：cs.CV",
+        "keyword_hits": [
+          "foundation model"
+        ],
+        "llm_reason": "论文属于视觉基础模型（DINOv2、Stable Diffusion）的轻量适配与数据高效迁移，与研究方向中的视觉基础模型和基础模型适配相关；但其应用域为动画线稿上色，不涉及遥感、SAM/GeoSAM或多模态遥感，因此相关性有限。"
+      },
+      "chinese_summary": {
+        "problem": "论文针对赛璐珞动画线稿上色中，现有基于冻结基础模型的方法需要大量数据学习线稿先验、且从零训练重型U-Net效率低的问题，提出数据高效的上色适配方案。",
+        "method": "提出LACo框架，用轻量适配器为冻结的DINOv2和Stable Diffusion特征提供任务特定先验：线-色先验模块（LCPM）编码色导线指示的线段类型作为归纳偏置，空间先验模块（SPM）恢复精细空间细节。",
+        "innovation": "一是显式利用色导线这一动画制作惯例，将线段类型编码为归纳偏置以实现数据高效学习；二是以轻量适配器替代从零训练的重型U-Net，在冻结基础特征上注入任务先验；三是在相同基础特征下仅用约2%可训练参数即优于DACoN，并用10%训练数据达到全量训练DACoN的效果。",
+        "evidence": "摘要报告：在相同基础特征下，适配器以约2%的可训练参数优于DACoN；LACo在合成与工业动画上仅用10%训练数据即匹配全量训练的DACoN；代码已开源。",
+        "limitations": "摘要未说明适配器参数量与推理开销的具体数值、跨域泛化能力、对色导线缺失或噪声的鲁棒性，以及“匹配”DACoN的具体评价指标与统计显著性，需阅读全文确认。",
+        "why_relevant": "论文属于视觉基础模型（DINOv2、Stable Diffusion）的轻量适配与数据高效迁移，与研究方向中的视觉基础模型和基础模型适配相关；但其应用域为动画线稿上色，不涉及遥感、SAM/GeoSAM或多模态遥感，因此相关性有限。"
+      },
+      "first_seen_at": "2026-12-24T02:10:57.394413+00:00",
+      "last_seen_at": "2026-12-24T02:10:57.394413+00:00",
+      "retained_from_previous_run": false
     },
     {
       "id": "2612.24999v1",
@@ -20211,6 +20375,168 @@
       "first_seen_at": "2026-11-25T04:44:51.709559+00:00",
       "last_seen_at": "2026-11-25T04:44:51.709559+00:00",
       "retained_from_previous_run": true
+    },
+    {
+      "id": "2612.38305v1",
+      "source": "arXiv",
+      "title": "4DCVS: Feed-Forward 4D Reconstruction of High-Speed Scenes via Complementary Vision Sensors",
+      "authors": [
+        "Xuezhen Wang",
+        "Yapeng Meng",
+        "Li Ma",
+        "Yuguo Chen",
+        "Xiangru Chen",
+        "Yihan Lin",
+        "Zheyu Yang",
+        "Pedro V. Sander",
+        "Rong Zhao"
+      ],
+      "summary": "High-speed 4D reconstruction demands high temporal resolution, yet standard cameras suffer from exposure motion blur and large inter-frame displacements, requiring both deblurring and temporal interpolation. While high-speed cameras alleviate these issues, their bandwidth and power consumption limit practical use. The Complementary Vision Sensor (CVS) addresses this by pairing a standard RGB stream with hardware-synchronized spatial difference ($SD$) and temporal difference ($TD$) signals. We present a feed-forward framework that jointly reconstructs camera poses, depth, scene motion, and dynamic 3D Gaussians from consecutive blurry RGB frames and CVS differential measurements. Our feature encoder first deblurs RGB endpoints using exposure-time $TD$ and $SD$ signals to obtain deblurred representations, and then queries them with inter-frame $SD$ streams to interpolate dense temporal tokens. To improve generalization on real captures, beyond 3D-annotated datasets, we leverage unlabeled videos regularized by pseudo-labels from foundation models and differentiable rendering. Evaluations on synthetic benchmarks and real CVS captures achieve state-of-the-art performance, outperforming both RGB reconstruction baselines and CVS-guided multi-stage pipelines across all tasks.",
+      "published": "2026-12-23T04:34:46Z",
+      "updated": "2026-12-23T04:34:46Z",
+      "paper_url": "http://arxiv.org/abs/2612.38305v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.38305v1",
+      "categories": [
+        "cs.CV"
+      ],
+      "seed_topic": "foundation_models_remote_sensing",
+      "matches": [
+        {
+          "topic_id": "foundation_models_remote_sensing",
+          "topic_name": "遥感基础模型",
+          "score": 0.186,
+          "level": "low",
+          "reason": "关键词命中：foundation model；arXiv 分类重合：cs.CV",
+          "keyword_hits": [
+            "foundation model"
+          ],
+          "llm_reason": "论文在无标注视频正则化中使用了基础模型伪标签，与遥感基础模型研究方向中的基础模型利用和自监督/伪标签学习有方法层面的关联；但论文核心是高速4D重建与CVS传感器，并非遥感大模型、SAM/GeoSAM或多模态遥感模型，因此匹配度较低。"
+        },
+        {
+          "topic_id": "remote_sensing_land_use",
+          "topic_name": "遥感土地利用分类",
+          "score": 0.146,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.CV",
+          "keyword_hits": []
+        },
+        {
+          "topic_id": "change_detection",
+          "topic_name": "遥感变化检测",
+          "score": 0.146,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.CV",
+          "keyword_hits": []
+        },
+        {
+          "topic_id": "glacier_segmentation",
+          "topic_name": "冰川分割与冰湖提取",
+          "score": 0.083,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.CV",
+          "keyword_hits": []
+        }
+      ],
+      "best_match": {
+        "topic_id": "foundation_models_remote_sensing",
+        "topic_name": "遥感基础模型",
+        "score": 0.186,
+        "level": "low",
+        "reason": "关键词命中：foundation model；arXiv 分类重合：cs.CV",
+        "keyword_hits": [
+          "foundation model"
+        ],
+        "llm_reason": "论文在无标注视频正则化中使用了基础模型伪标签，与遥感基础模型研究方向中的基础模型利用和自监督/伪标签学习有方法层面的关联；但论文核心是高速4D重建与CVS传感器，并非遥感大模型、SAM/GeoSAM或多模态遥感模型，因此匹配度较低。"
+      },
+      "chinese_summary": {
+        "problem": "高速场景的4D重建需要高时间分辨率，但标准相机存在曝光运动模糊和帧间大位移，需同时去模糊与时间插值；高速相机则受带宽和功耗限制。",
+        "method": "提出前馈框架，利用互补视觉传感器（CVS）同步采集的RGB流与空间差分（SD）、时间差分（TD）信号，联合重建相机位姿、深度、场景运动和动态3D高斯；特征编码器先用曝光期TD/SD信号对RGB端点去模糊，再用帧间SD流查询以插值密集时间token。",
+        "innovation": "将CVS的硬件同步差分信号直接用于前馈式4D重建，实现去模糊与时间插值的联合处理；利用基础模型伪标签和可微渲染对无标注视频进行正则化，以提升真实场景泛化能力；在合成基准和真实CVS采集上均优于RGB重建基线和CVS引导的多阶段流程。",
+        "evidence": "摘要报告在合成基准和真实CVS采集上取得state-of-the-art性能，并在所有任务上优于RGB重建基线和CVS引导的多阶段流程；未提供具体数值指标或消融细节。",
+        "limitations": "摘要未说明对CVS硬件的依赖程度、计算开销、实时性、泛化到不同传感器配置的能力，以及基础模型伪标签的具体来源和误差影响，需阅读全文确认。",
+        "why_relevant": "论文在无标注视频正则化中使用了基础模型伪标签，与遥感基础模型研究方向中的基础模型利用和自监督/伪标签学习有方法层面的关联；但论文核心是高速4D重建与CVS传感器，并非遥感大模型、SAM/GeoSAM或多模态遥感模型，因此匹配度较低。"
+      },
+      "first_seen_at": "2026-12-24T02:10:57.394413+00:00",
+      "last_seen_at": "2026-12-24T02:10:57.394413+00:00",
+      "retained_from_previous_run": false
+    },
+    {
+      "id": "2612.38240v1",
+      "source": "arXiv",
+      "title": "GRACE: Generalizable Camera-Agnostic Ray Encoding for 3D Reconstruction",
+      "authors": [
+        "Jaehun Kim",
+        "Jungwoon Kang",
+        "Jongyoo Kim"
+      ],
+      "summary": "Feed-forward 3D foundation models pretrained on perspective images rely on image-plane rotary position encoding, yet under fisheye and equirectangular projections, equal pixel offsets map to different viewing directions. In practice, they break scenes and lose consistent camera poses on wide-FoV inputs, which often lack the camera metadata needed to correct them. We present GRACE, an RGB-only framework that adapts a pretrained model to diverse camera projections. GRACE predicts a camera-local ray field from each image, and parallel adapters encode these rays alongside pixel positions in cross-view attention, without camera parameters at inference. Across pinhole, fisheye, and panoramic datasets, GRACE achieves the best results on nearly every metric of 3D reconstruction, depth, and camera pose estimation.",
+      "published": "2026-12-23T03:24:02Z",
+      "updated": "2026-12-23T03:24:02Z",
+      "paper_url": "http://arxiv.org/abs/2612.38240v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.38240v1",
+      "categories": [
+        "cs.CV"
+      ],
+      "seed_topic": "foundation_models_remote_sensing",
+      "matches": [
+        {
+          "topic_id": "foundation_models_remote_sensing",
+          "topic_name": "遥感基础模型",
+          "score": 0.186,
+          "level": "low",
+          "reason": "关键词命中：foundation model；arXiv 分类重合：cs.CV",
+          "keyword_hits": [
+            "foundation model"
+          ],
+          "llm_reason": "论文涉及预训练3D基础模型、视觉基础模型适配和跨视图注意力机制，与遥感基础模型中的视觉基础模型、多模态遥感模型和智能解译方向有方法层面的关联，但未直接涉及遥感数据或SAM/GeoSAM。"
+        },
+        {
+          "topic_id": "remote_sensing_land_use",
+          "topic_name": "遥感土地利用分类",
+          "score": 0.115,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.CV",
+          "keyword_hits": []
+        },
+        {
+          "topic_id": "glacier_segmentation",
+          "topic_name": "冰川分割与冰湖提取",
+          "score": 0.115,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.CV",
+          "keyword_hits": []
+        },
+        {
+          "topic_id": "change_detection",
+          "topic_name": "遥感变化检测",
+          "score": 0.115,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.CV",
+          "keyword_hits": []
+        }
+      ],
+      "best_match": {
+        "topic_id": "foundation_models_remote_sensing",
+        "topic_name": "遥感基础模型",
+        "score": 0.186,
+        "level": "low",
+        "reason": "关键词命中：foundation model；arXiv 分类重合：cs.CV",
+        "keyword_hits": [
+          "foundation model"
+        ],
+        "llm_reason": "论文涉及预训练3D基础模型、视觉基础模型适配和跨视图注意力机制，与遥感基础模型中的视觉基础模型、多模态遥感模型和智能解译方向有方法层面的关联，但未直接涉及遥感数据或SAM/GeoSAM。"
+      },
+      "chinese_summary": {
+        "problem": "预训练于透视图像的前馈3D基础模型依赖图像平面旋转位置编码，在鱼眼和等距柱状投影下等像素偏移对应不同视线方向，导致宽视场输入场景断裂且相机位姿不一致，且这些输入常缺少相机元数据用于校正。",
+        "method": "GRACE是一个仅需RGB的框架，从每张图像预测相机局部射线场，并通过并行适配器在跨视图注意力中将射线与像素位置一起编码，推理时无需相机参数。",
+        "innovation": "提出相机无关的射线编码适配方案，使预训练3D基础模型能泛化到多种相机投影；通过预测相机局部射线场替代对相机参数的依赖；在跨视图注意力中并行编码射线与像素位置，无需推理时相机元数据。",
+        "evidence": "摘要声称在针孔、鱼眼和全景数据集上，GRACE在3D重建、深度和相机位姿估计的几乎所有指标上取得最佳结果；未提供具体数值、消融实验或理论证明。",
+        "limitations": "摘要未说明模型规模、训练数据、计算开销、对极端投影或动态场景的鲁棒性，也未提供与现有方法的定量对比细节；需阅读全文确认泛化边界和实际性能。",
+        "why_relevant": "论文涉及预训练3D基础模型、视觉基础模型适配和跨视图注意力机制，与遥感基础模型中的视觉基础模型、多模态遥感模型和智能解译方向有方法层面的关联，但未直接涉及遥感数据或SAM/GeoSAM。"
+      },
+      "first_seen_at": "2026-12-24T02:10:57.394413+00:00",
+      "last_seen_at": "2026-12-24T02:10:57.394413+00:00",
+      "retained_from_previous_run": false
     },
     {
       "id": "2612.25122v1",
@@ -24032,23 +24358,23 @@
     }
   ],
   "stats": {
-    "paper_count": 288,
-    "new_paper_count": 0,
+    "paper_count": 292,
+    "new_paper_count": 4,
     "days": 1,
     "collection_mode": "incremental",
-    "collection_cutoff_iso": "2026-12-22T02:58:50.642313+00:00",
+    "collection_cutoff_iso": "2026-12-23T01:56:04.561355+00:00",
     "max_per_topic": 25,
     "llm_enabled": true,
     "llm_concurrency": 2,
     "recent_history_days": 45,
-    "successful_fetches": 4,
-    "failed_fetches": 0,
+    "successful_fetches": 3,
+    "failed_fetches": 1,
     "retained_paper_count": 288,
     "retained_recent_low_count": 233,
     "dropped_low_relevance_count": 0,
     "max_stored_papers": 800,
     "max_data_bytes": 8388608,
-    "data_bytes": 1871460,
+    "data_bytes": 1895456,
     "storage_trimmed_count": 0,
     "storage_trimmed_by_level": {
       "high": 0,
