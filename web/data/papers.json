@@ -1,6 +1,6 @@
 {
-  "generated_at": "Thu, 24 Dec 2026 02:10:57 +0000",
-  "generated_at_iso": "2026-12-24T02:10:57.394413+00:00",
+  "generated_at": "Fri, 25 Dec 2026 02:05:57 +0000",
+  "generated_at_iso": "2026-12-25T02:05:57.505274+00:00",
   "config_source": "file",
   "topics": [
     {
@@ -11442,6 +11442,90 @@
       "retained_from_previous_run": true
     },
     {
+      "id": "2612.40294v1",
+      "source": "arXiv",
+      "title": "Should You Train Your Surgical VFM? An Empirical Study of Freezing, Finetuning, and In-Domain Pretraining",
+      "authors": [
+        "John J. Han",
+        "Adam Schmidt",
+        "Muhammad Abdullah Jamal",
+        "Chinedu Nwoye",
+        "Anita Rau",
+        "Jie Ying Wu",
+        "Omid Mohareri"
+      ],
+      "summary": "Practitioners applying vision foundation models (VFMs) to surgical tasks face a growing set of design choices they rarely have the compute to validate: which pretraining recipe to use, whether to freeze the backbone or finetune end-to-end, and whether to train from scratch or adapt an off-the-shelf checkpoint. We present a controlled evaluation of eight vision foundation model backbones, both publicly available and pretrained by us on surgical data, across six benchmarks spanning detection, pose estimation, and segmentation, under both frozen-backbone and end-to-end finetuning regimes. Rather than crowning a single best backbone, we ask how a backbone should be used, and we find that how good a backbone's frozen features already are for the task is a useful guide to how aggressively it should be adapted. On both segmentation benchmarks, the backbones with the strongest linear-probe scores are those for which freezing wins. Given an adequate decoder, freezing beats our finetuning recipe by 3.4 to 13.4 mIoU for the four strongest backbones, a result that standard linear-probe evaluations miss because they conflate decoder capacity with backbone adaptation. In-domain pretraining helps largely in the frozen regime, where it is worth roughly 4x the downstream labels for our matched MAE pair. We further show that continued pretraining on a 100k-image in-domain subset recovers most of the benefit of pretraining a surgical VFM from scratch, but only on the target surgery those images resemble. Code and models will be made available.",
+      "published": "2026-12-24T04:29:36Z",
+      "updated": "2026-12-24T04:29:36Z",
+      "paper_url": "http://arxiv.org/abs/2612.40294v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.40294v1",
+      "categories": [
+        "cs.CV"
+      ],
+      "seed_topic": "foundation_models_remote_sensing",
+      "matches": [
+        {
+          "topic_id": "foundation_models_remote_sensing",
+          "topic_name": "遥感基础模型",
+          "score": 0.277,
+          "level": "low",
+          "reason": "关键词命中：foundation model、vision foundation model；arXiv 分类重合：cs.CV",
+          "keyword_hits": [
+            "foundation model",
+            "vision foundation model"
+          ],
+          "llm_reason": "论文涉及视觉基础模型的预训练、冻结与微调策略评估，与您关注的视觉基础模型、自监督学习和基础模型适配方法有方法学上的关联，但应用领域为手术而非遥感，未涉及SAM、GeoSAM或多模态遥感模型。"
+        },
+        {
+          "topic_id": "remote_sensing_land_use",
+          "topic_name": "遥感土地利用分类",
+          "score": 0.177,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.CV",
+          "keyword_hits": []
+        },
+        {
+          "topic_id": "glacier_segmentation",
+          "topic_name": "冰川分割与冰湖提取",
+          "score": 0.177,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.CV",
+          "keyword_hits": []
+        },
+        {
+          "topic_id": "change_detection",
+          "topic_name": "遥感变化检测",
+          "score": 0.146,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.CV",
+          "keyword_hits": []
+        }
+      ],
+      "best_match": {
+        "topic_id": "foundation_models_remote_sensing",
+        "topic_name": "遥感基础模型",
+        "score": 0.277,
+        "level": "low",
+        "reason": "关键词命中：foundation model、vision foundation model；arXiv 分类重合：cs.CV",
+        "keyword_hits": [
+          "foundation model",
+          "vision foundation model"
+        ],
+        "llm_reason": "论文涉及视觉基础模型的预训练、冻结与微调策略评估，与您关注的视觉基础模型、自监督学习和基础模型适配方法有方法学上的关联，但应用领域为手术而非遥感，未涉及SAM、GeoSAM或多模态遥感模型。"
+      },
+      "chinese_summary": {
+        "problem": "论文研究在手术任务中应用视觉基础模型时，如何选择预训练方案、是否冻结骨干或端到端微调，以及是否从头训练或适配现成检查点等设计决策。",
+        "method": "对八个视觉基础模型骨干（包括公开模型和作者在手术数据上预训练的模型）在六个涵盖检测、姿态估计和分割的基准上进行受控评估，比较冻结骨干与端到端微调两种范式。",
+        "innovation": "论文不追求单一最佳骨干，而是提出骨干冻结特征的任务质量可作为适配强度的指导；发现强线性探针骨干在分割任务上冻结优于微调，且标准线性探针评估因混淆解码器容量与骨干适配而遗漏此结果；还表明域内预训练主要在冻结范式下有益，且继续预训练在100k图像子集上可恢复大部分从头预训练收益，但仅对相似目标手术有效。",
+        "evidence": "摘要报告：在分割基准上，四个最强骨干冻结比微调配方高3.4至13.4 mIoU；域内预训练在冻结范式下约值4倍下游标签（匹配MAE对）；继续预训练在100k图像子集上恢复大部分从头预训练收益，但仅对相似目标手术有效。",
+        "limitations": "研究局限于手术视觉任务，未涉及遥感场景；摘要未说明八个骨干的具体类型、六个基准的详细构成及统计显著性；继续预训练的泛化性仅在同源手术上验证，跨域迁移能力需阅读全文确认。",
+        "why_relevant": "论文涉及视觉基础模型的预训练、冻结与微调策略评估，与您关注的视觉基础模型、自监督学习和基础模型适配方法有方法学上的关联，但应用领域为手术而非遥感，未涉及SAM、GeoSAM或多模态遥感模型。"
+      },
+      "first_seen_at": "2026-12-25T02:05:57.505274+00:00",
+      "last_seen_at": "2026-12-25T02:05:57.505274+00:00",
+      "retained_from_previous_run": false
+    },
+    {
       "id": "2612.02196v1",
       "source": "arXiv",
       "title": "FoundationFlow: Simple, Direct, and Zero-Shot Scene Flow Estimation",
@@ -16346,7 +16430,7 @@
       },
       "first_seen_at": "2026-12-24T02:10:57.394413+00:00",
       "last_seen_at": "2026-12-24T02:10:57.394413+00:00",
-      "retained_from_previous_run": false
+      "retained_from_previous_run": true
     },
     {
       "id": "2612.22310v1",
@@ -16676,7 +16760,7 @@
       },
       "first_seen_at": "2026-12-24T02:10:57.394413+00:00",
       "last_seen_at": "2026-12-24T02:10:57.394413+00:00",
-      "retained_from_previous_run": false
+      "retained_from_previous_run": true
     },
     {
       "id": "2612.24999v1",
@@ -20377,6 +20461,82 @@
       "retained_from_previous_run": true
     },
     {
+      "id": "2612.40264v1",
+      "source": "arXiv",
+      "title": "From Netlist to Schematic: A CDK with AI Reasoning and AI-Native Tools",
+      "authors": [
+        "Nova-Silicon Team"
+      ],
+      "summary": "A netlist specifies which terminals connect, but leaves the drawing to the engineer. GUARD is a circuit design kit (CDK) [1] that turns analog netlists into verified schematics. A deterministic engine places devices, routes wires, and reconstructs connectivity from the drawing. When several layouts are plausible, a foundation model acts as a policy over a constrained set of structural choices. The engine redraws the circuit and checks the result against the input netlist and the verified draft. GUARD passed connectivity and geometry checks on all 152 circuits. On the 85 circuits where both GUARD and Weave passed and drew all eligible connections explicitly, GUARD produced 80.7% fewer crossings and 77.8% fewer bends in total. GPT-6.2-Sol passed on 89.5% of circuits when drawing directly. With deterministic routing, all three models tested in both modes exceeded 91%. On 113 circuits with unresolved choices, the gate prevented 26 regressions and yielded improvements on 23 circuits with GPT-6.3-Astra. GUARD exports interactive SVG and generates editable OpenAccess schematics in Cadence Virtuoso via SKILL given the target PDK symbols.",
+      "published": "2026-12-24T03:53:22Z",
+      "updated": "2026-12-24T03:53:22Z",
+      "paper_url": "http://arxiv.org/abs/2612.40264v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.40264v1",
+      "categories": [
+        "cs.AI"
+      ],
+      "seed_topic": "foundation_models_remote_sensing",
+      "matches": [
+        {
+          "topic_id": "foundation_models_remote_sensing",
+          "topic_name": "遥感基础模型",
+          "score": 0.186,
+          "level": "low",
+          "reason": "关键词命中：foundation model；arXiv 分类重合：cs.AI",
+          "keyword_hits": [
+            "foundation model"
+          ],
+          "llm_reason": "论文关键词命中“foundation model”，且 arXiv 分类为 cs.AI，与研究方向在基础模型概念和 AI 方法层面有弱关联；但论文核心是电子设计自动化中的电路原理图生成，不涉及遥感大模型、视觉基础模型、SAM/GeoSAM、多模态遥感或遥感智能解译，因此与“遥感基础模型”方向的实际相关性很低。"
+        },
+        {
+          "topic_id": "remote_sensing_land_use",
+          "topic_name": "遥感土地利用分类",
+          "score": 0.0,
+          "level": "low",
+          "reason": "文本语义与方向描述存在弱相关，需要人工复核。",
+          "keyword_hits": []
+        },
+        {
+          "topic_id": "glacier_segmentation",
+          "topic_name": "冰川分割与冰湖提取",
+          "score": 0.0,
+          "level": "low",
+          "reason": "文本语义与方向描述存在弱相关，需要人工复核。",
+          "keyword_hits": []
+        },
+        {
+          "topic_id": "change_detection",
+          "topic_name": "遥感变化检测",
+          "score": 0.0,
+          "level": "low",
+          "reason": "文本语义与方向描述存在弱相关，需要人工复核。",
+          "keyword_hits": []
+        }
+      ],
+      "best_match": {
+        "topic_id": "foundation_models_remote_sensing",
+        "topic_name": "遥感基础模型",
+        "score": 0.186,
+        "level": "low",
+        "reason": "关键词命中：foundation model；arXiv 分类重合：cs.AI",
+        "keyword_hits": [
+          "foundation model"
+        ],
+        "llm_reason": "论文关键词命中“foundation model”，且 arXiv 分类为 cs.AI，与研究方向在基础模型概念和 AI 方法层面有弱关联；但论文核心是电子设计自动化中的电路原理图生成，不涉及遥感大模型、视觉基础模型、SAM/GeoSAM、多模态遥感或遥感智能解译，因此与“遥感基础模型”方向的实际相关性很低。"
+      },
+      "chinese_summary": {
+        "problem": "论文旨在解决将模拟电路网表自动转换为经过验证的原理图的问题，即从仅描述端子连接关系的网表生成可绘制、可检查的原理图。",
+        "method": "GUARD 采用确定性引擎完成器件放置、导线布线和从图形重建连接关系；当存在多种合理布局时，使用基础模型在受限结构选择集上作为策略进行决策，随后重绘电路并与输入网表及已验证草稿进行校验。",
+        "innovation": "提出将确定性电路布局布线引擎与基础模型策略相结合的电路设计工具链，在受限结构选择上引入基础模型推理，并支持交互式 SVG 导出及通过 SKILL 在 Cadence Virtuoso 中生成可编辑 OpenAccess 原理图。",
+        "evidence": "摘要报告 GUARD 在全部 152 个电路上通过连接性和几何检查；在 GUARD 与 Weave 均通过且显式绘制所有可连接连接的 85 个电路上，GUARD 总交叉数减少 80.7%、弯折数减少 77.8%；GPT-6.2-Sol 直接绘制通过率为 89.5%，采用确定性布线后测试的三个模型均超过 91%；在 113 个存在未解决选择的电路上，门控机制阻止了 26 次回退并在 23 个电路上带来改进（使用 GPT-6.3-Astra）。",
+        "limitations": "摘要未说明基础模型的具体类型、训练数据与规模，也未说明“foundation model”是否指通用大模型而非遥感视觉基础模型；实验仅涉及模拟电路原理图生成，未提供与遥感任务的直接关联；电路规模、PDK 覆盖范围及泛化性需阅读全文确认。",
+        "why_relevant": "论文关键词命中“foundation model”，且 arXiv 分类为 cs.AI，与研究方向在基础模型概念和 AI 方法层面有弱关联；但论文核心是电子设计自动化中的电路原理图生成，不涉及遥感大模型、视觉基础模型、SAM/GeoSAM、多模态遥感或遥感智能解译，因此与“遥感基础模型”方向的实际相关性很低。"
+      },
+      "first_seen_at": "2026-12-25T02:05:57.505274+00:00",
+      "last_seen_at": "2026-12-25T02:05:57.505274+00:00",
+      "retained_from_previous_run": false
+    },
+    {
       "id": "2612.38305v1",
       "source": "arXiv",
       "title": "4DCVS: Feed-Forward 4D Reconstruction of High-Speed Scenes via Complementary Vision Sensors",
@@ -20458,7 +20618,7 @@
       },
       "first_seen_at": "2026-12-24T02:10:57.394413+00:00",
       "last_seen_at": "2026-12-24T02:10:57.394413+00:00",
-      "retained_from_previous_run": false
+      "retained_from_previous_run": true
     },
     {
       "id": "2612.38240v1",
@@ -20536,7 +20696,7 @@
       },
       "first_seen_at": "2026-12-24T02:10:57.394413+00:00",
       "last_seen_at": "2026-12-24T02:10:57.394413+00:00",
-      "retained_from_previous_run": false
+      "retained_from_previous_run": true
     },
     {
       "id": "2612.25122v1",
@@ -24358,23 +24518,23 @@
     }
   ],
   "stats": {
-    "paper_count": 292,
-    "new_paper_count": 4,
+    "paper_count": 294,
+    "new_paper_count": 2,
     "days": 1,
     "collection_mode": "incremental",
-    "collection_cutoff_iso": "2026-12-23T01:56:04.561355+00:00",
+    "collection_cutoff_iso": "2026-12-24T02:10:57.394413+00:00",
     "max_per_topic": 25,
     "llm_enabled": true,
     "llm_concurrency": 2,
     "recent_history_days": 45,
-    "successful_fetches": 3,
-    "failed_fetches": 1,
-    "retained_paper_count": 288,
-    "retained_recent_low_count": 233,
+    "successful_fetches": 4,
+    "failed_fetches": 0,
+    "retained_paper_count": 292,
+    "retained_recent_low_count": 237,
     "dropped_low_relevance_count": 0,
     "max_stored_papers": 800,
     "max_data_bytes": 8388608,
-    "data_bytes": 1895456,
+    "data_bytes": 1908130,
     "storage_trimmed_count": 0,
     "storage_trimmed_by_level": {
       "high": 0,
