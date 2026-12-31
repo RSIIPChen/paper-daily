@@ -1,6 +1,6 @@
 {
-  "generated_at": "Wed, 30 Dec 2026 02:22:50 +0000",
-  "generated_at_iso": "2026-12-30T02:22:50.300377+00:00",
+  "generated_at": "Thu, 31 Dec 2026 02:06:28 +0000",
+  "generated_at_iso": "2026-12-31T02:06:28.306174+00:00",
   "config_source": "file",
   "topics": [
     {
@@ -5156,6 +5156,87 @@
       "first_seen_at": "2026-10-07T01:11:05.230815+00:00",
       "last_seen_at": "2026-10-07T01:11:05.230815+00:00",
       "retained_from_previous_run": true
+    },
+    {
+      "id": "2612.47753v1",
+      "source": "arXiv",
+      "title": "Predictive Energy-Based Attractors for Open-Ended Streaming Visual Memory",
+      "authors": [
+        "Qing Su",
+        "Jiaxin Yuan",
+        "Shihao Ji"
+      ],
+      "summary": "Long-horizon perception from monocular RGB streams requires organizing observations online into persistent, content-addressable scene memories--without 3D sensors, camera pose, segmentation masks, or a preset scene count. Existing memory mechanisms face three structural bottlenecks: (i) competitive slot models fix the slot count under zero-sum softmax, diluting co-visible scenes and preventing quiescence on unseen places; (ii) flat key-value and Hopfield stores grow linearly as $O(T)$ without scene-level grouping or explaining away shared objects across scenes; and (iii) binding distinct co-occurring landmarks into a shared representation averages retrieved features into blurred \"feature soup.\" We introduce Predictive Energy-Based Attractors (PEBA), an $O(1)$-state streaming visual memory atop frozen backbone patches. Online, PEBA infers non-exclusive scene activations via gradient-free, closed-form relaxation of a Noisy-OR Predictive Energy and spawns new scene registers when unexplained visual surprise remains high. By decoupling learned contextual place keys and foreground weights from frozen appearance values, PEBA routes memory writes across multi-facet registers by visual similarity--preventing feature soup while waking dormant memories across long excursions--and trains its lightweight adapter self-supervised across video streams. Across indoor (ScanNet, HM3D, ScanNet++), egocentric (EPIC-KITCHENS), and urban driving (KITTI) streams, diverse frozen visual backbones, and plug-and-play memory routing for SAM 2.1 and StreamVGGT, PEBA consistently improves long-horizon revisit recall and downstream tracking and 3D consistency.",
+      "published": "2026-12-30T04:51:37Z",
+      "updated": "2026-12-30T04:51:37Z",
+      "paper_url": "http://arxiv.org/abs/2612.47753v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.47753v1",
+      "categories": [
+        "cs.CV",
+        "cs.AI",
+        "cs.LG",
+        "cs.RO"
+      ],
+      "seed_topic": "foundation_models_remote_sensing",
+      "matches": [
+        {
+          "topic_id": "foundation_models_remote_sensing",
+          "topic_name": "遥感基础模型",
+          "score": 0.379,
+          "level": "low",
+          "reason": "关键词命中：SAM；arXiv 分类重合：cs.AI、cs.CV、cs.LG",
+          "keyword_hits": [
+            "SAM"
+          ],
+          "llm_reason": "论文涉及冻结视觉骨干、流式视觉记忆和SAM 2.1即插即用路由，与遥感基础模型中的视觉基础模型、SAM/GeoSAM类分割模型及多模态遥感智能解译存在方法层面的间接关联；但论文场景为室内、自我中心和城市驾驶视频流，并非遥感数据或遥感大模型，因此匹配度有限。"
+        },
+        {
+          "topic_id": "remote_sensing_land_use",
+          "topic_name": "遥感土地利用分类",
+          "score": 0.229,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.CV、cs.LG",
+          "keyword_hits": []
+        },
+        {
+          "topic_id": "change_detection",
+          "topic_name": "遥感变化检测",
+          "score": 0.229,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.CV、cs.LG",
+          "keyword_hits": []
+        },
+        {
+          "topic_id": "glacier_segmentation",
+          "topic_name": "冰川分割与冰湖提取",
+          "score": 0.198,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.CV、cs.LG",
+          "keyword_hits": []
+        }
+      ],
+      "best_match": {
+        "topic_id": "foundation_models_remote_sensing",
+        "topic_name": "遥感基础模型",
+        "score": 0.379,
+        "level": "low",
+        "reason": "关键词命中：SAM；arXiv 分类重合：cs.AI、cs.CV、cs.LG",
+        "keyword_hits": [
+          "SAM"
+        ],
+        "llm_reason": "论文涉及冻结视觉骨干、流式视觉记忆和SAM 2.1即插即用路由，与遥感基础模型中的视觉基础模型、SAM/GeoSAM类分割模型及多模态遥感智能解译存在方法层面的间接关联；但论文场景为室内、自我中心和城市驾驶视频流，并非遥感数据或遥感大模型，因此匹配度有限。"
+      },
+      "chinese_summary": {
+        "problem": "论文旨在解决单目RGB视频流中的长时程感知问题，即在不依赖3D传感器、相机位姿、分割掩码或预设场景数量的情况下，在线组织持久且可按内容寻址的场景记忆。",
+        "method": "提出预测性能量吸引子（PEBA），一种基于冻结骨干网络特征的O(1)状态流式视觉记忆；通过无梯度闭式松弛推断非独占场景激活，并在视觉意外高时生成新场景寄存器，同时解耦上下文位置键、前景权重与冻结外观值以实现多面寄存器路由。",
+        "innovation": "相对现有记忆机制，PEBA以非独占场景激活替代零和softmax固定槽位，避免共视场景稀释并支持未见地点的静默；以O(1)状态和场景级分组替代线性增长的扁平键值/Hopfield存储；通过解耦上下文键与外观值进行多面路由，防止共现地标绑定导致的特征平均化（feature soup），并支持跨长时程唤醒休眠记忆。",
+        "evidence": "摘要声称在ScanNet、HM3D、ScanNet++、EPIC-KITCHENS和KITTI流上，使用多种冻结视觉骨干，并作为SAM 2.1和StreamVGGT的即插即用记忆路由，一致提升长时程重访召回、下游跟踪和3D一致性；但未给出具体数值、消融细节或统计显著性。",
+        "limitations": "摘要未说明PEBA在极端长时程下的状态更新开销、新场景寄存器生成阈值对噪声的敏感性、跨域泛化边界，以及即插即用路由对SAM 2.1/StreamVGGT的具体增益幅度；需阅读全文确认实验设置、基线公平性和失败案例。",
+        "why_relevant": "论文涉及冻结视觉骨干、流式视觉记忆和SAM 2.1即插即用路由，与遥感基础模型中的视觉基础模型、SAM/GeoSAM类分割模型及多模态遥感智能解译存在方法层面的间接关联；但论文场景为室内、自我中心和城市驾驶视频流，并非遥感数据或遥感大模型，因此匹配度有限。"
+      },
+      "first_seen_at": "2026-12-31T02:06:28.306174+00:00",
+      "last_seen_at": "2026-12-31T02:06:28.306174+00:00",
+      "retained_from_previous_run": false
     },
     {
       "id": "2608.08955v1",
@@ -13662,6 +13743,88 @@
       "first_seen_at": "2026-11-19T02:54:41.868537+00:00",
       "last_seen_at": "2026-11-19T02:54:41.868537+00:00",
       "retained_from_previous_run": true
+    },
+    {
+      "id": "2612.47751v1",
+      "source": "arXiv",
+      "title": "Stratified Pixel Supervision for Adapting Pretrained Semantic Segmentation Models",
+      "authors": [
+        "Yi Liu",
+        "Delin Qu",
+        "Taofei Jiang",
+        "Jing Jin",
+        "Jie Liu"
+      ],
+      "summary": "A pretrained segmentation model can assign several different incorrect labels to pixels of the same class. When only a small sample of pixels contributes to the loss, stratifying by ground-truth class alone can leave rare errors unsampled. We propose Pretrained Decision-Guided Stratified Supervision (PreDSS), which allocates samples to pairs of ground-truth and initial predicted classes. The total weight of each stratum is proportional to its area. Within each stratum, we order local groups by their initial classification margins and rotate the sampled locations across visits. To compute the loss, we add the change in scores at each sampled pixel to the mean initial scores of nearby pixels in the same stratum. We adapt the Encoder-only Mask Transformer (EoMT) on 16 fully annotated CamVid frames per run, using 256 loss terms per image. After 192 updates, mean intersection over union (mIoU) reaches 78.52% on the validation video and 69.81% on a held-out video, exceeding class stratification by 0.27 and 0.34 percentage points, respectively. With sample locations and weights fixed, changing the scores used in the loss improves mIoU by about 0.12 percentage points on each video.",
+      "published": "2026-12-30T04:48:00Z",
+      "updated": "2026-12-30T04:48:00Z",
+      "paper_url": "http://arxiv.org/abs/2612.47751v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.47751v1",
+      "categories": [
+        "cs.CV"
+      ],
+      "seed_topic": "remote_sensing_land_use",
+      "matches": [
+        {
+          "topic_id": "remote_sensing_land_use",
+          "topic_name": "遥感土地利用分类",
+          "score": 0.248,
+          "level": "low",
+          "reason": "关键词命中：semantic segmentation；arXiv 分类重合：cs.CV",
+          "keyword_hits": [
+            "semantic segmentation"
+          ],
+          "llm_reason": "论文属于语义分割方法，与研究方向中的语义分割和深度学习方法直接相关；但其实验为自然场景视频分割，未涉及遥感土地利用分类、多光谱或SAR影像，因此与具体遥感应用场景的匹配度有限。"
+        },
+        {
+          "topic_id": "change_detection",
+          "topic_name": "遥感变化检测",
+          "score": 0.208,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.CV",
+          "keyword_hits": []
+        },
+        {
+          "topic_id": "foundation_models_remote_sensing",
+          "topic_name": "遥感基础模型",
+          "score": 0.181,
+          "level": "low",
+          "reason": "关键词命中：SAM；arXiv 分类重合：cs.CV",
+          "keyword_hits": [
+            "SAM"
+          ]
+        },
+        {
+          "topic_id": "glacier_segmentation",
+          "topic_name": "冰川分割与冰湖提取",
+          "score": 0.177,
+          "level": "low",
+          "reason": "arXiv 分类重合：cs.CV",
+          "keyword_hits": []
+        }
+      ],
+      "best_match": {
+        "topic_id": "remote_sensing_land_use",
+        "topic_name": "遥感土地利用分类",
+        "score": 0.248,
+        "level": "low",
+        "reason": "关键词命中：semantic segmentation；arXiv 分类重合：cs.CV",
+        "keyword_hits": [
+          "semantic segmentation"
+        ],
+        "llm_reason": "论文属于语义分割方法，与研究方向中的语义分割和深度学习方法直接相关；但其实验为自然场景视频分割，未涉及遥感土地利用分类、多光谱或SAR影像，因此与具体遥感应用场景的匹配度有限。"
+      },
+      "chinese_summary": {
+        "problem": "预训练语义分割模型会对同一类别的像素给出多种错误标签，而仅按真实类别分层采样可能遗漏稀有错误，导致小样本微调时监督不充分。",
+        "method": "提出PreDSS，按“真实类别-初始预测类别”对分层分配采样，各层总权重与其面积成比例；层内按初始分类间隔排序局部组并轮换采样位置，损失计算时将采样像素的分数变化与同层邻近像素的平均初始分数相加。",
+        "innovation": "将分层监督从仅按真实类别扩展为按真实类别与初始预测类别的联合对进行分层，以覆盖稀有错误；在层内利用初始分类间隔排序并轮换采样位置，提升小样本下错误像素的采样覆盖；在损失中结合采样像素分数变化与同层邻近像素平均初始分数，以稳定小样本监督信号。",
+        "evidence": "摘要报告在每轮16帧全标注CamVid上适配EoMT，每图256个损失项，192次更新后验证视频mIoU为78.52%、留出视频为69.81%，分别比类别分层高0.27和0.34个百分点；固定采样位置和权重时，改变损失中使用的分数使两个视频mIoU各提升约0.12个百分点。",
+        "limitations": "摘要仅报告CamVid上的小样本适配结果，未说明在遥感影像、多光谱/高光谱或SAR数据上的泛化性；分层与轮换采样的计算开销、对初始预测质量的敏感性以及超参数影响需阅读全文确认。",
+        "why_relevant": "论文属于语义分割方法，与研究方向中的语义分割和深度学习方法直接相关；但其实验为自然场景视频分割，未涉及遥感土地利用分类、多光谱或SAR影像，因此与具体遥感应用场景的匹配度有限。"
+      },
+      "first_seen_at": "2026-12-31T02:06:28.306174+00:00",
+      "last_seen_at": "2026-12-31T02:06:28.306174+00:00",
+      "retained_from_previous_run": false
     },
     {
       "id": "2612.25006v1",
@@ -24518,11 +24681,11 @@
     }
   ],
   "stats": {
-    "paper_count": 294,
-    "new_paper_count": 0,
+    "paper_count": 296,
+    "new_paper_count": 2,
     "days": 1,
     "collection_mode": "incremental",
-    "collection_cutoff_iso": "2026-12-29T04:06:17.804187+00:00",
+    "collection_cutoff_iso": "2026-12-30T02:22:50.300377+00:00",
     "max_per_topic": 25,
     "llm_enabled": true,
     "llm_concurrency": 2,
@@ -24534,7 +24697,7 @@
     "dropped_low_relevance_count": 0,
     "max_stored_papers": 800,
     "max_data_bytes": 8388608,
-    "data_bytes": 1908128,
+    "data_bytes": 1920643,
     "storage_trimmed_count": 0,
     "storage_trimmed_by_level": {
       "high": 0,
