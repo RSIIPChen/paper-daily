@@ -1,6 +1,6 @@
 {
-  "generated_at": "Fri, 01 Jan 2027 02:22:01 +0000",
-  "generated_at_iso": "2027-01-01T02:22:01.587944+00:00",
+  "generated_at": "Sat, 02 Jan 2027 02:22:43 +0000",
+  "generated_at_iso": "2027-01-02T02:22:43.271103+00:00",
   "config_source": "file",
   "topics": [
     {
@@ -13824,7 +13824,7 @@
       },
       "first_seen_at": "2027-01-01T02:22:01.587944+00:00",
       "last_seen_at": "2027-01-01T02:22:01.587944+00:00",
-      "retained_from_previous_run": false
+      "retained_from_previous_run": true
     },
     {
       "id": "2612.47751v1",
@@ -17001,7 +17001,7 @@
       },
       "first_seen_at": "2027-01-01T02:22:01.587944+00:00",
       "last_seen_at": "2027-01-01T02:22:01.587944+00:00",
-      "retained_from_previous_run": false
+      "retained_from_previous_run": true
     },
     {
       "id": "2612.38176v1",
@@ -24842,22 +24842,22 @@
   ],
   "stats": {
     "paper_count": 298,
-    "new_paper_count": 2,
+    "new_paper_count": 0,
     "days": 1,
     "collection_mode": "incremental",
-    "collection_cutoff_iso": "2026-12-31T02:06:28.306174+00:00",
+    "collection_cutoff_iso": "2027-01-01T02:22:01.587944+00:00",
     "max_per_topic": 25,
     "llm_enabled": true,
     "llm_concurrency": 2,
     "recent_history_days": 45,
     "successful_fetches": 4,
     "failed_fetches": 0,
-    "retained_paper_count": 296,
-    "retained_recent_low_count": 241,
+    "retained_paper_count": 298,
+    "retained_recent_low_count": 243,
     "dropped_low_relevance_count": 0,
     "max_stored_papers": 800,
     "max_data_bytes": 8388608,
-    "data_bytes": 1933609,
+    "data_bytes": 1933607,
     "storage_trimmed_count": 0,
     "storage_trimmed_by_level": {
       "high": 0,
